@@ -4,8 +4,8 @@ import 'package:work_schedule/data/models/model.dart';
 import 'package:work_schedule/data/models/specialty.dart';
 import 'package:work_schedule/data/repository/employee_repository.dart';
 import 'package:work_schedule/data/repository/specialty_repository.dart';
-import 'package:work_schedule/view/widgets/action_yes_no_index_alert_dialog.dart';
-import 'package:work_schedule/view/widgets/text_container.dart';
+import 'package:work_schedule/view/widgets/common/action_yes_no_index_alert_dialog.dart';
+import 'package:work_schedule/view/widgets/common/text_container.dart';
 
 class EmployeeAddWidget extends StatefulWidget {
   final Employee? employee;
@@ -27,8 +27,8 @@ class _EmployeeAddWidgetState extends State<EmployeeAddWidget> {
   void initState() {
     super.initState();
 
-    fillSpecialties();
-    fillEmployees();
+    _fillSpecialties();
+    _fillEmployees();
   }
 
   @override
@@ -53,7 +53,7 @@ class _EmployeeAddWidgetState extends State<EmployeeAddWidget> {
 
   Future<Widget> _getEmployeeAddForm(BuildContext context, Employee? employee) async {
     if (specialties.isEmpty) {
-      await fillSpecialties();
+      await _fillSpecialties();
     }
 
     return WillPopScope(
@@ -72,7 +72,8 @@ class _EmployeeAddWidgetState extends State<EmployeeAddWidget> {
 
               return ActionYesNoIndexAlertDialog(
                   content: 'Are you sure you want to cancel $dialogContext ?',
-                  falseText: 'Back',
+                  falseText: 'Stay',
+                  trueText: 'Leave',
                   callback: (isApprove) => {}
               );
             },
@@ -156,12 +157,12 @@ class _EmployeeAddWidgetState extends State<EmployeeAddWidget> {
     );
   }
 
-  Future<void> fillSpecialties() async {
+  Future<void> _fillSpecialties() async {
     SpecialtyRepository specialtyRepository = SpecialtyRepository();
     specialties = await specialtyRepository.specialties();
   }
 
-  Future<void> fillEmployees() async {
+  Future<void> _fillEmployees() async {
     _isAddingEmployee = !(widget.employee?.id != null && widget.employee!.id > Model.idForCreating);
 
     if (_isAddingEmployee) {

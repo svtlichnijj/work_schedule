@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 import 'package:work_schedule/bloc/service_bloc.dart';
+import 'package:work_schedule/view/pages/service_add_page.dart';
+import 'package:work_schedule/view/widgets/libraries/extendable_fab/expandable_action_button.dart';
+import 'package:work_schedule/view/widgets/libraries/extendable_fab/expandable_fab.dart';
 import 'package:work_schedule/view/widgets/services_list_widget.dart';
 
 
@@ -18,11 +21,22 @@ class _ServicesListTabState extends State<ServicesListTab> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: ServicesListWidget(_serviceBloc),
-      floatingActionButton: FloatingActionButton(
-        child: const Icon(Icons.search),
-        onPressed: () {
-          _showServiceSearchSheet(context);
-        },
+      floatingActionButton: ExpandableFab(
+        children: [
+          ExpandableActionButton(
+            icon: const Icon(Icons.search),
+            onPressed: () => _showServiceSearchSheet(context),
+          ),
+          ExpandableActionButton(
+            icon: const Icon(Icons.add),
+            onPressed: () async => await Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => const ServiceAddPage(service: null)
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -39,7 +53,7 @@ class _ServicesListTabState extends State<ServicesListTab> {
             child: Container(
               color: Colors.transparent,
               child: Container(
-                height: 230,
+                height: 150,
                 decoration: const BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.only(
@@ -60,7 +74,7 @@ class _ServicesListTabState extends State<ServicesListTab> {
                             child: TextFormField(
                               controller: serviceSearchNameFormController,
                               textInputAction: TextInputAction.newline,
-                              maxLines: 4,
+                              maxLines: 2,
                               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w400),
                               autofocus: true,
                               decoration: const InputDecoration(

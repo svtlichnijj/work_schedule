@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:work_schedule/data/models/specialty.dart';
 import 'package:work_schedule/data/repository/specialty_repository.dart';
-import 'package:work_schedule/view/widgets/action_yes_no_index_alert_dialog.dart';
-import 'package:work_schedule/view/widgets/dismissible_background_builder.dart';
-import 'package:work_schedule/view/widgets/edit_text_alert_dialog.dart';
+import 'package:work_schedule/view/widgets/common/action_yes_no_index_alert_dialog.dart';
+import 'package:work_schedule/view/widgets/common/dismissible_background_builder.dart';
+import 'package:work_schedule/view/widgets/common/edit_text_alert_dialog.dart';
 
 class SpecialtiesListTab extends StatefulWidget {
   const SpecialtiesListTab({Key? key}) : super(key: key);

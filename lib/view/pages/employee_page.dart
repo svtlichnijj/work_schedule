@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:work_schedule/data/models/employee.dart';
 import 'package:work_schedule/data/repository/employee_repository.dart';
-import 'package:work_schedule/view/widgets/text_container.dart';
+import 'package:work_schedule/view/widgets/common/text_container.dart';
 
 class EmployeePage extends StatefulWidget {
   final int employeeId;

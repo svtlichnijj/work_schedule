@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 class ActionYesNoIndexAlertDialog extends StatelessWidget {
-  final String title;
-  final String content;
+  final String? title;
+  final String? content;
   final String falseText;
   final String trueText;
   final Function(bool isTrue) callback;
@@ -10,7 +10,7 @@ class ActionYesNoIndexAlertDialog extends StatelessWidget {
   const ActionYesNoIndexAlertDialog({
     Key? key,
     this.title = 'Are you sure?',
-    this.content = '',
+    this.content,
     this.falseText = 'Cancel',
     this.trueText = 'OK',
     required this.callback
@@ -19,8 +19,8 @@ class ActionYesNoIndexAlertDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(title),
-      content: Text(content),
+      title: title != null ? Text(title!) : null,
+      content: content != null ? Text(content!) : null,
       actions: <Widget>[
         TextButton(
           onPressed: () {

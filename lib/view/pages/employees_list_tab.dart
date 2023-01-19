@@ -5,8 +5,8 @@ import 'package:work_schedule/data/models/employee.dart';
 import 'package:work_schedule/data/repository/employee_repository.dart';
 import 'package:work_schedule/view/pages/employee_add_page.dart';
 import 'package:work_schedule/view/pages/employee_page.dart';
-import 'package:work_schedule/view/widgets/action_yes_no_index_alert_dialog.dart';
-import 'package:work_schedule/view/widgets/dismissible_background_builder.dart';
+import 'package:work_schedule/view/widgets/common/action_yes_no_index_alert_dialog.dart';
+import 'package:work_schedule/view/widgets/common/dismissible_background_builder.dart';
 
 class EmployeesListTab extends StatefulWidget {
   const EmployeesListTab({Key? key}) : super(key: key);
@@ -42,8 +42,6 @@ class _EmployeesListTabState extends State<EmployeesListTab> {
           : RefreshIndicator(
         onRefresh: _refillEmployeesList,
         strokeWidth: 3.0,
-        color: Theme.of(context).colorScheme.inversePrimary,
-        backgroundColor: Theme.of(context).colorScheme.primary,
         child: ListView.builder(
           itemCount: employees.length,
           itemBuilder: (BuildContext context, int index) {
@@ -112,26 +110,21 @@ class _EmployeesListTabState extends State<EmployeesListTab> {
 
                 return null;
               },
-              child: InkWell(
-                onTap: () {
-                  print("${employees[index]} clicked");
-                },
-                child: Card(
-                  child: ListTile(
-                    leading: Text(employees[index].id.toString()),
-                    title: Text(
-                      employees[index].name,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    subtitle: Text(employees[index].specialty.name),
-                    onTap: () {
-                      Navigator.push(context,
-                        MaterialPageRoute(
-                            builder: (context) => EmployeePage(employeeId: employees[index].id)
-                        ),
-                      );
-                    },
+              child: Card(
+                child: ListTile(
+                  leading: Text(employees[index].id.toString()),
+                  title: Text(
+                    employees[index].name,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
+                  subtitle: Text(employees[index].specialty.name),
+                  onTap: () {
+                    Navigator.push(context,
+                      MaterialPageRoute(
+                          builder: (context) => EmployeePage(employeeId: employees[index].id)
+                      ),
+                    );
+                  },
                 ),
               ),
             );

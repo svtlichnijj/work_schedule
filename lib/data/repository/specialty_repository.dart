@@ -24,9 +24,9 @@ class SpecialtyRepository extends WorkScheduleSqfliteDao {
 
   List<Map<String, dynamic>> getSpecialtiesMap() {
     return [
-      { '$joinAlias.$columnId': 1, '$joinAlias.$columnName': 'Beautician' },
-      { '$joinAlias.$columnId': 2, '$joinAlias.$columnName': 'Manicure' },
-      { '$joinAlias.$columnId': 3, '$joinAlias.$columnName': 'Masseur' },
+      { columnId: 1, columnName: 'Beautician' },
+      { columnId: 2, columnName: 'Manicure' },
+      { columnId: 3, columnName: 'Masseur' },
     ];
   }
 

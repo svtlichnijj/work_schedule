@@ -21,13 +21,33 @@ class Service extends Model {
     return service;
   }
 
+  factory Service.empty() {
+    Service service = Service(name: '', duration: const Duration());
+    service._id = Model.idForCreating;
+
+    return service;
+  }
+
   @override
   Map<String, dynamic> toMap() {
-    return {
-      ServiceRepository.columnId: _id,
+    Map<String, dynamic> map = {
       ServiceRepository.columnName: name,
       ServiceRepository.columnDuration: duration.inSeconds,
     };
+
+    if (_id != Model.idForCreating) {
+      map[ServiceRepository.columnId] = _id;
+    }
+
+    return map;
+  }
+
+  bool isEqualsServices(Service other) {
+    return identical(this, other)
+        || runtimeType == other.runtimeType
+            && _id == other.id
+            && name == other.name
+            && duration == other.duration;
   }
 
   @override

@@ -1,12 +1,10 @@
-// import 'dart:mirrors';
 import 'package:flutter/material.dart';
-// import 'package:reflectable/mirrors.dart';
-// import 'package:reflectable/reflectable_builder.dart';
 
 import 'package:work_schedule/bloc/service_bloc.dart';
 import 'package:work_schedule/data/models/service.dart';
 import 'package:work_schedule/enums/crud_menu_items.dart';
-import 'package:work_schedule/view/widgets/action_yes_no_index_alert_dialog.dart';
+import 'package:work_schedule/view/pages/service_add_page.dart';
+import 'package:work_schedule/view/widgets/common/action_yes_no_index_alert_dialog.dart';
 
 class ServicesListWidget extends StatefulWidget {
   final ServiceBloc _serviceBloc;
@@ -91,7 +89,11 @@ class _ServicesListWidgetState extends State<ServicesListWidget> {
     String message = '';
 
     if (crudMenuItem == CrudMenuItems.edit) {
-      message = 'You selected edit for $service';
+      await Navigator.push(context,
+        MaterialPageRoute(
+            builder: (context) => ServiceAddPage(service: service)
+        ),
+      );
     } else if (crudMenuItem == CrudMenuItems.delete) {
       bool isDeleted = await showDialog(
         context: contextIn,
@@ -139,7 +141,7 @@ class _ServicesListWidgetState extends State<ServicesListWidget> {
           CircularProgressIndicator(),
           Text(
               'Loading...',
-              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500)
+              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500),
           ),
         ],
       ),

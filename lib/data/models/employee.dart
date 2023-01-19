@@ -88,7 +88,6 @@ class Employee extends Model {
         'specialtyHashCode: ${specialty.hashCode}, specialty: ${specialty.name}, specialtyId: ${specialty.id}}';
   }
 
-
   bool isEqualsEmployees(Employee other) {
     return identical(this, other)
         || runtimeType == other.runtimeType
