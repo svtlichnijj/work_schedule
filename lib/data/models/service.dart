@@ -2,7 +2,7 @@ import 'package:work_schedule/data/models/model.dart';
 import 'package:work_schedule/data/repository/service_repository.dart';
 
 class Service extends Model {
-  late int _id;
+  int _id = Model.idForCreating;
 
   @override
   get id => _id;
@@ -17,13 +17,6 @@ class Service extends Model {
       duration: Duration(seconds: map[ServiceRepository.columnDuration]),
     );
     service._id = map[ServiceRepository.columnId];
-
-    return service;
-  }
-
-  factory Service.empty() {
-    Service service = Service(name: '', duration: const Duration());
-    service._id = Model.idForCreating;
 
     return service;
   }

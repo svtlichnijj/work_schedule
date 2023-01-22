@@ -2,7 +2,7 @@ import 'package:work_schedule/data/models/model.dart';
 import 'package:work_schedule/data/repository/specialty_repository.dart';
 
 class Specialty extends Model {
-  late int _id;
+  int _id = Model.idForCreating;
 
   @override
   get id => _id;

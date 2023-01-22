@@ -123,8 +123,8 @@ class _ServiceAddWidgetState extends State<ServiceAddWidget> {
     _isAddingService = !(widget.service?.id != null && widget.service!.id > Model.idForCreating);
 
     if (_isAddingService) {
-      _serviceEntering = Service.empty();
-      _serviceUpserting = Service.empty();
+      _serviceEntering = Service(name: '', duration: const Duration());
+      _serviceUpserting = Service(name: '', duration: const Duration());
     } else {
       _serviceEntering = Service.fromMap(widget.service!.toMap());
       _serviceUpserting = Service.fromMap(widget.service!.toMap());

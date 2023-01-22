@@ -4,15 +4,17 @@ import 'package:work_schedule/data/repository/employee_repository.dart';
 import 'package:work_schedule/data/repository/specialty_repository.dart';
 
 class Employee extends Model {
-  late int _id;
+  int _id = Model.idForCreating;
 
   @override
   get id => _id;
   String name;
-  late int _specialtyId;
+  int _specialtyId = Model.idForCreating;
   Specialty specialty;
 
-  Employee({ required this.name, required this.specialty });
+  Employee({ required this.name, required this.specialty }) {
+    _specialtyId = specialty.id;
+  }
 
   factory Employee.fromMap(Map<String, dynamic> map) {
     Employee employee = Employee(
@@ -36,19 +38,6 @@ class Employee extends Model {
     employee._specialtyId = map['${employeeRepository.joinAlias}.${EmployeeRepository.columnSpecialtyId}'];
 
     return employee;
-  }
-
-  factory Employee.empty() {
-    EmployeeRepository employeeRepository = EmployeeRepository();
-    SpecialtyRepository specialtyRepository = SpecialtyRepository();
-
-    return Employee.fromMapWithSpecialty({
-      '${employeeRepository.joinAlias}.${EmployeeRepository.columnId}': Model.idForCreating,
-      '${employeeRepository.joinAlias}.${EmployeeRepository.columnName}': '',
-      '${employeeRepository.joinAlias}.${EmployeeRepository.columnSpecialtyId}': Model.idForCreating,
-      '${specialtyRepository.joinAlias}.${SpecialtyRepository.columnId}': Model.idForCreating,
-      '${specialtyRepository.joinAlias}.${SpecialtyRepository.columnName}': ''
-    });
   }
 
   @override
@@ -96,16 +85,15 @@ class Employee extends Model {
             && specialty.isEqualsSpecialties(other.specialty);
   }
 
-  void setSpecialtyId(int? specialtyId) {
+  void setSpecialtyId(int specialtyId) {
     Map<String, dynamic>? specialtyMap = specialty.toMap();
     specialtyMap[SpecialtyRepository.columnId] = specialtyId;
     specialty = Specialty.fromMap(specialtyMap);
-    _specialtyId = specialtyId!;
+    _specialtyId = specialtyId;
   }
 
   void setSpecialtyFull(int specialtyId) async {
-    SpecialtyRepository specialtyRepository = SpecialtyRepository();
-    specialty = await specialtyRepository.getSpecialty(specialtyId);
+    specialty = await SpecialtyRepository().getSpecialty(specialtyId);
     _specialtyId = specialtyId;
   }
 }

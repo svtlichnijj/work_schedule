@@ -89,38 +89,50 @@ class _SpecialtiesListTabState extends State<SpecialtiesListTab> {
                       }
                   );
                 },
-                child: InkWell(
-                  onTap: () {
-                    print("$specialty clicked");
-                  },
-                  child: Card(
-                    child: ListTile(
-                      leading: Text((index + 1).toString()),
-                      title: Text(
-                        specialty.name,
-                        style: const TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      trailing: const Icon(
-                        Icons.drive_file_rename_outline,
-                      ),
-                      onTap: () {
-                        showDialog<String>(
-                            context: context,
-                            builder: (BuildContext context) {
-                              return EditTextAlertDialog(
-                                  title: 'Rename specialty',
-                                  label: 'Specialty',
-                                  textIn: specialty.name,
-                                  submitText: 'Edit',
-                                  callback: (text, specialtyIndex) => _renameSpecialty(text, index)
-                              );
-                            }
-                        );
-                      },),
+                child: Card(
+                  child: ListTile(
+                    leading: Text((index + 1).toString()),
+                    title: Text(
+                      specialty.name,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    trailing: const Icon(
+                      Icons.drive_file_rename_outline,
+                    ),
+                    onTap: () {
+                      showDialog<String>(
+                          context: context,
+                          builder: (BuildContext context) {
+                            return EditTextAlertDialog(
+                                title: 'Rename specialty',
+                                label: 'Specialty',
+                                textIn: specialty.name,
+                                submitText: 'Edit',
+                                callback: (text, specialtyIndex) => _upsertSpecialty(text, index),
+                            );
+                          }
+                      );
+                    },
                   ),
                 ),
               );
             }),
+      ),
+      floatingActionButton: FloatingActionButton(
+        child: const Icon(Icons.add),
+        onPressed: () {
+          showDialog<String>(
+              context: context,
+              builder: (BuildContext context) {
+                return EditTextAlertDialog(
+                    title: 'Create specialty',
+                    label: 'Specialty',
+                    submitText: 'Create',
+                    callback: (text, specialtyIndex) => _upsertSpecialty(text, specialties.length),
+                );
+              }
+          );
+        },
       ),
     );
   }
@@ -141,13 +153,15 @@ class _SpecialtiesListTabState extends State<SpecialtiesListTab> {
     }
   }
 
-  void _renameSpecialty(String specialtyName, int specialtyIndex) {
-    Specialty specialty = specialties[specialtyIndex];
+  void _upsertSpecialty(String specialtyName, int specialtyIndex) {
+    Specialty specialty = specialties.asMap().containsKey(specialtyIndex)
+        ? specialties[specialtyIndex]
+        : Specialty(name: '');
 
     if (specialtyName != specialty.name) {
       specialty.name = specialtyName;
       specialtyRepository.upsertSpecialty(specialty);
-      setState(() {});
+      _refillSpecialtiesList();
     }
   }
 }

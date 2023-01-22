@@ -166,8 +166,8 @@ class _EmployeeAddWidgetState extends State<EmployeeAddWidget> {
     _isAddingEmployee = !(widget.employee?.id != null && widget.employee!.id > Model.idForCreating);
 
     if (_isAddingEmployee) {
-      _employeeEntering = Employee.empty();
-      _employeeUpserting = Employee.empty();
+      _employeeEntering = Employee(name: '', specialty: Specialty(name: ''));
+      _employeeUpserting = Employee(name: '', specialty: Specialty(name: ''));
     } else {
       _employeeEntering = Employee.fromMapWithSpecialty(widget.employee!.toMapWithSpecialty());
       _employeeUpserting = Employee.fromMapWithSpecialty(widget.employee!.toMapWithSpecialty());
