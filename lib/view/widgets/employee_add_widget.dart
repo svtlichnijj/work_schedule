@@ -56,34 +56,34 @@ class _EmployeeAddWidgetState extends State<EmployeeAddWidget> {
       await _fillSpecialties();
     }
 
-    return WillPopScope(
-      onWillPop: () async {
-        bool? shouldPop = _employeeUpserting.isEqualsEmployees(_employeeEntering);
-
-        if (!shouldPop) {
-          shouldPop = await showDialog<bool>(
-            context: context,
-            builder: (context) {
-              String dialogContext = 'the continuation of the creation of the Employee';
-
-              if (!_isAddingEmployee) {
-                dialogContext = 'continuing to edit ${_employeeUpserting.name} (${_employeeUpserting.specialty.name})';
-              }
-
-              return ActionYesNoIndexAlertDialog(
-                  content: 'Are you sure you want to cancel $dialogContext ?',
-                  falseText: 'Stay',
-                  trueText: 'Leave',
-                  callback: (isApprove) => {}
-              );
-            },
-          );
-        }
-
-        return shouldPop!;
-      },
-      child: Form(
+    return Scaffold(
+      body: Form(
         key: _formKey,
+        onWillPop: () async {
+          bool? shouldPop = _employeeUpserting.isEqualsEmployees(_employeeEntering);
+
+          if (!shouldPop) {
+            shouldPop = await showDialog<bool>(
+              context: context,
+              builder: (context) {
+                String dialogContext = 'the continuation of the creation of the Employee';
+
+                if (!_isAddingEmployee) {
+                  dialogContext = 'continuing to edit ${_employeeUpserting.name} (${_employeeUpserting.specialty.name})';
+                }
+
+                return ActionYesNoIndexAlertDialog(
+                    content: 'Are you sure you want to cancel $dialogContext ?',
+                    falseText: 'Stay',
+                    trueText: 'Leave',
+                    callback: (isApprove) => {}
+                );
+              },
+            );
+          }
+
+          return shouldPop!;
+        },
         child: Column(
           children: <Widget>[
             Expanded(
@@ -158,8 +158,7 @@ class _EmployeeAddWidgetState extends State<EmployeeAddWidget> {
   }
 
   Future<void> _fillSpecialties() async {
-    SpecialtyRepository specialtyRepository = SpecialtyRepository();
-    specialties = await specialtyRepository.specialties();
+    specialties = await SpecialtyRepository().getAllSpecialties();
   }
 
   Future<void> _fillEmployees() async {
@@ -188,7 +187,7 @@ class _EmployeeAddWidgetState extends State<EmployeeAddWidget> {
     String successSnackMessage = '';
 
     if (_isAddingEmployee) {
-      employeeIdOrUpdateCount = await employeeRepository.insertEmployee(_employeeUpserting);
+      employeeIdOrUpdateCount = await employeeRepository.createEmployee(_employeeUpserting);
       successSnackMessage = 'Created Employee #$employeeIdOrUpdateCount';
     } else {
       employeeIdOrUpdateCount = await employeeRepository.updateEmployee(_employeeUpserting);

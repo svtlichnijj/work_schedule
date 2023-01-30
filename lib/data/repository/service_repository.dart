@@ -12,7 +12,7 @@ class ServiceRepository {
 
   Future getAllServices({String? nameLike}) => serviceDao.getServices(nameLike: nameLike);
 
-  Future insertService(Service service) => serviceDao.createService(service);
+  Future createService(Service service) => serviceDao.insertService(service);
 
   Future updateService(Service service) => serviceDao.updateService(service);
 

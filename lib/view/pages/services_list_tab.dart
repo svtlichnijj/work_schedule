@@ -6,7 +6,6 @@ import 'package:work_schedule/view/widgets/libraries/extendable_fab/expandable_a
 import 'package:work_schedule/view/widgets/libraries/extendable_fab/expandable_fab.dart';
 import 'package:work_schedule/view/widgets/services_list_widget.dart';
 
-
 class ServicesListTab extends StatefulWidget {
   const ServicesListTab({Key? key}) : super(key: key);
 

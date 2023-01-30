@@ -6,7 +6,7 @@ class EditTextAlertDialog extends StatelessWidget {
   final String textIn;
   final String cancelText;
   final String submitText;
-  final Function(String text, int index) callback;
+  final Function(String text) callback;
 
   const EditTextAlertDialog({
     Key? key,
@@ -37,14 +37,14 @@ class EditTextAlertDialog extends StatelessWidget {
       actions: <Widget>[
         TextButton(
           onPressed: () {
-            callback(textIn, 0);
+            callback(textIn);
             Navigator.pop(context, textIn);
           },
           child: Text(cancelText),
         ),
         TextButton(
           onPressed: () {
-            callback(callbackText, 0);
+            callback(callbackText);
             Navigator.pop(context, callbackText);
           },
           child: Text(submitText),

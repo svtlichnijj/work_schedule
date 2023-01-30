@@ -31,7 +31,7 @@ class ServiceBloc {
   }
 
   void addService(Service service) async {
-    await _serviceRepository.insertService(service);
+    await _serviceRepository.createService(service);
     getServices();
   }
 

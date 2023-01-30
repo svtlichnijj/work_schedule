@@ -30,7 +30,6 @@ class _ServiceAddWidgetState extends State<ServiceAddWidget> {
     _fillServices();
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -141,7 +140,6 @@ class _ServiceAddWidgetState extends State<ServiceAddWidget> {
       _serviceBloc.runMethod(CrudMenuItems.edit, [_serviceUpserting]);
       successSnackMessage = 'Edited Service ${_serviceUpserting.name}';
     }
-
 
     if (mounted) {
       Navigator.pop(context, _serviceUpserting != _serviceEntering);

@@ -1,4 +1,4 @@
-mixin SoftDeleteRepository {
+mixin SoftDeleteSql {
   static const columnDeletedAt = 'deleted_at';
 
   get rowCreateSoftDeleteColumn {

@@ -44,8 +44,7 @@ class _EmployeePageState extends State<EmployeePage> {
   }
 
   Future<Widget> _getEmployeeCard(int employeeId) async {
-    EmployeeRepository employeeRepository = EmployeeRepository();
-    employee = await employeeRepository.employeeWithSpecialty(employeeId);
+    employee = await EmployeeRepository().getEmployeeWithSpecialty(employeeId);
 
     if (employee == null) {
       return const Text('Employee is null');

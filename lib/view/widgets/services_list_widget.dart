@@ -9,7 +9,7 @@ import 'package:work_schedule/view/widgets/common/action_yes_no_index_alert_dial
 class ServicesListWidget extends StatefulWidget {
   final ServiceBloc _serviceBloc;
 
-  const ServicesListWidget(this._serviceBloc, {Key? key}) : super(key: key);
+  const ServicesListWidget(this._serviceBloc, { Key? key }) : super(key: key);
 
   @override
   State<ServicesListWidget> createState() => _ServicesListWidgetState();
@@ -29,14 +29,12 @@ class _ServicesListWidgetState extends State<ServicesListWidget> {
 
   Widget _getServiceCardWidget(AsyncSnapshot<List<Service>> snapshot) {
     if (snapshot.hasData) {
-      return snapshot.data!.isEmpty ?
-      Center(
-        child: noServiceMessageWidget(),
-      ) :
-      ListView.builder(
+      return snapshot.data!.isEmpty
+          ? Center(child: noServiceMessageWidget(),)
+          : ListView.builder(
           itemCount: snapshot.data!.length,
-          itemBuilder: (context, itemPosition) {
-            Service service = snapshot.data![itemPosition];
+          itemBuilder: (BuildContext context, int index) {
+            Service service = snapshot.data![index];
             return Card(
               child: ListTile(
                 title: Text(
@@ -140,8 +138,8 @@ class _ServicesListWidgetState extends State<ServicesListWidget> {
         children: const <Widget>[
           CircularProgressIndicator(),
           Text(
-              'Loading...',
-              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500),
+            'Loading...',
+            style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500),
           ),
         ],
       ),
