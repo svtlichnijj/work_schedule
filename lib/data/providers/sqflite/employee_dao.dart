@@ -19,7 +19,7 @@ class EmployeeDao extends WorkScheduleSqfliteDao {
 
   EmployeeDao._();
 
-  List<Map<String, dynamic>> getEmployeesMap() {
+  List<Map<String, dynamic>> _getEmployeesMap() {
     return [
       {
         'employee.id': 1,
@@ -104,7 +104,7 @@ class EmployeeDao extends WorkScheduleSqfliteDao {
 
   Future<List<List<Object?>>> fillEmployees({ Database? databaseIn }) async {
     Set<Employee> employees = {};
-    getEmployeesMap().forEach((Map<String, dynamic> employeeMap) {
+    _getEmployeesMap().forEach((Map<String, dynamic> employeeMap) {
       employees.add(Employee.fromMapWithSpecialty(employeeMap));
     });
     List<List<Object?>> result = await insertBatchEmployees(employees, databaseIn: databaseIn);

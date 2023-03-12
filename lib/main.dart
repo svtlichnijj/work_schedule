@@ -1,6 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
+import 'package:work_schedule/data/providers/firebase/cloud_firestore/work_schedule_firestore_collection.dart';
 import 'package:work_schedule/firebase_options.dart';
 import 'package:work_schedule/navigation/navigation.dart';
 
@@ -11,7 +12,12 @@ Future<void> main() async {
 
 class MainApp extends StatelessWidget {
   MainApp({Key? key}) : super(key: key);
-  final Future<FirebaseApp> _fbApp = Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform,);
+  final Future<FirebaseApp> _fbApp = Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform,)
+      .then((FirebaseApp fbApp) async {
+    await WorkScheduleFirestoreCollection().onCreate();
+
+    return fbApp;
+  });
 
   @override
   Widget build(BuildContext context) {

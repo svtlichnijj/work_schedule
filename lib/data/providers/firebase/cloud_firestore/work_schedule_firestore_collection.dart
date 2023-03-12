@@ -1,0 +1,11 @@
+import 'package:work_schedule/data/providers/firebase/cloud_firestore/mixins/soft_delete_firestore.dart';
+import 'package:work_schedule/data/providers/firebase/cloud_firestore/service_cfs_collection.dart';
+
+class WorkScheduleFirestoreCollection with SoftDeleteFirestore {
+  Future onCreate() async {
+    await ServiceCfsCollection().fillServices();
+  }
+
+  String toSnakeCase(String stringIn) =>
+      stringIn.toLowerCase().replaceAll(RegExp(r'\W+'), ' ').trim().replaceAll(' ', '_');
+}

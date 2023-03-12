@@ -137,7 +137,7 @@ class _ServiceAddWidgetState extends State<ServiceAddWidget> {
       _serviceBloc.runMethod(CrudMenuItems.create, [_serviceUpserting]);
       successSnackMessage = 'Created Service ${_serviceUpserting.toString()}';
     } else {
-      _serviceBloc.runMethod(CrudMenuItems.edit, [_serviceUpserting]);
+      _serviceBloc.runMethod(CrudMenuItems.edit, [_serviceUpserting, _serviceEntering]);
       successSnackMessage = 'Edited Service ${_serviceUpserting.name}';
     }
 
@@ -145,5 +145,11 @@ class _ServiceAddWidgetState extends State<ServiceAddWidget> {
       Navigator.pop(context, _serviceUpserting != _serviceEntering);
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(successSnackMessage)));
     }
+  }
+
+  @override
+  dispose() {
+    _serviceBloc.dispose();
+    super.dispose();
   }
 }

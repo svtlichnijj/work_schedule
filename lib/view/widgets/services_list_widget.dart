@@ -87,11 +87,9 @@ class _ServicesListWidgetState extends State<ServicesListWidget> {
     String message = '';
 
     if (crudMenuItem == CrudMenuItems.edit) {
-      await Navigator.push(context,
-        MaterialPageRoute(
-            builder: (context) => ServiceAddPage(service: service)
-        ),
-      );
+      await Navigator.of(context).push(MaterialPageRoute(
+          builder: (context) => ServiceAddPage(service: service)
+      ));
     } else if (crudMenuItem == CrudMenuItems.delete) {
       bool isDeleted = await showDialog(
         context: contextIn,
@@ -101,7 +99,7 @@ class _ServicesListWidgetState extends State<ServicesListWidget> {
             trueText: 'Delete',
             callback: (bool isApprove) async {
               if (isApprove) {
-                await widget._serviceBloc.runMethod(crudMenuItem, [service.id]);
+                await widget._serviceBloc.runMethod(crudMenuItem, [service.name]);
               }
             },
           );

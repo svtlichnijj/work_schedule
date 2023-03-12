@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:work_schedule/bloc/employee_bloc.dart';
 import 'package:work_schedule/data/models/employee.dart';
-import 'package:work_schedule/data/repository/employee_repository.dart';
 import 'package:work_schedule/view/pages/employee_add_page.dart';
 import 'package:work_schedule/view/pages/employee_page.dart';
 import 'package:work_schedule/view/widgets/common/action_yes_no_index_alert_dialog.dart';
@@ -105,11 +104,9 @@ class _EmployeesListWidgetState extends State<EmployeesListWidget> {
                         );
                       });
                 } else {
-                  await Navigator.push(context,
-                    MaterialPageRoute(
-                        builder: (context) => EmployeeAddPage(employee: employee)
-                    ),
-                  ).then((isAdded) async {
+                  await Navigator.of(context).push(MaterialPageRoute(
+                      builder: (context) => EmployeeAddPage(employee: employee)
+                  )).then((isAdded) async {
                     if (isAdded) {
                       await widget._employeeBloc.getEmployees();
                     }
@@ -126,13 +123,9 @@ class _EmployeesListWidgetState extends State<EmployeesListWidget> {
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                   subtitle: Text(employee.specialty.name),
-                  onTap: () {
-                    Navigator.push(context,
-                      MaterialPageRoute(
-                          builder: (context) => EmployeePage(employeeId: employee.id)
-                      ),
-                    );
-                  },
+                  onTap: () async => await Navigator.of(context).push(MaterialPageRoute(
+                      builder: (context) => EmployeePage(employeeId: employee.id)
+                  )),
                 ),
               ),
             );

@@ -17,7 +17,7 @@ class SpecialtyDao extends WorkScheduleSqfliteDao {
 
   SpecialtyDao._();
 
-  List<Map<String, dynamic>> getSpecialtiesMap() {
+  List<Map<String, dynamic>> _getSpecialtiesMap() {
     return [
       { SpecialtyRepository.columnId: 1, SpecialtyRepository.columnName: 'Beautician'},
       { SpecialtyRepository.columnId: 2, SpecialtyRepository.columnName: 'Manicure'},
@@ -39,7 +39,7 @@ class SpecialtyDao extends WorkScheduleSqfliteDao {
 
   Future<List<List<Object?>>> fillSpecialties({ Database? databaseIn }) async {
     Set<Specialty> specialties = {};
-    getSpecialtiesMap().forEach((Map<String, dynamic> employeeMap) {
+    _getSpecialtiesMap().forEach((Map<String, dynamic> employeeMap) {
       specialties.add(Specialty.fromMap(employeeMap));
     });
     List<List<Object?>> result = await insertBatchSpecialties(specialties, databaseIn: databaseIn);

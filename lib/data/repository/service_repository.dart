@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:work_schedule/data/providers/firebase/cloud_firestore/service_cfs_collection.dart';
 import 'package:work_schedule/data/providers/sqflite/service_dao.dart';
 import 'package:work_schedule/data/models/service.dart';
 
@@ -7,16 +10,34 @@ class ServiceRepository {
   static const columnDuration = 'duration';
 
   final serviceDao = ServiceDao();
-  // ToDo Implement
-  // final serviceWeb = ServiceWeb();
+  final serviceCfsCollection = ServiceCfsCollection();
 
-  Future getAllServices({String? nameLike}) => serviceDao.getServices(nameLike: nameLike);
+  Stream<List<Service>> getStreamOfServices({ String? name }) {
+    return serviceCfsCollection.getStreamOfServices(name: name);
+  }
 
-  Future createService(Service service) => serviceDao.insertService(service);
+  Future getAllServices({ String? nameLike }) {
+    return serviceCfsCollection.getServices(name: nameLike);
+    // return serviceDao.getServices(nameLike: nameLike);
+  }
 
-  Future updateService(Service service) => serviceDao.updateService(service);
+  Future createService(Service service) {
+    return serviceCfsCollection.insertService(service);
+    // return serviceDao.insertService(service);
+  }
 
-  Future softDeleteService(int serviceId) => serviceDao.softDeleteService(serviceId);
+  Future updateService(Service service, Service prevService) {
+    return serviceCfsCollection.updateService(service, prevService);
+    // return serviceDao.updateService(service);
+  }
 
-  Future deleteService(int serviceId) => serviceDao.deleteService(serviceId);
+  Future softDeleteService(String serviceName) {
+    return serviceCfsCollection.softDeleteService(serviceName);
+    // return serviceDao.softDeleteService(serviceName);
+  }
+
+  Future deleteService(String serviceName) {
+    return serviceCfsCollection.deleteService(serviceName);
+    // return serviceDao.deleteService(serviceName);
+  }
 }

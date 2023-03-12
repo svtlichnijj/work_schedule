@@ -17,7 +17,7 @@ class ServiceDao extends WorkScheduleSqfliteDao {
 
   ServiceDao._();
 
-  List<Map<String, dynamic>> getServicesMap() {
+  List<Map<String, dynamic>> _getServicesMap() {
     return [
       {
         ServiceRepository.columnId: 1,
@@ -52,7 +52,7 @@ class ServiceDao extends WorkScheduleSqfliteDao {
 
   Future<List<List<Object?>>> fillServices({ Database? databaseIn }) async {
     Set<Service> services = {};
-    getServicesMap().forEach((Map<String, dynamic> employeeMap) {
+    _getServicesMap().forEach((Map<String, dynamic> employeeMap) {
       services.add(Service.fromMap(employeeMap));
     });
     List<List<Object?>> result = await insertBatchServices(services, databaseIn: databaseIn);
@@ -126,22 +126,22 @@ class ServiceDao extends WorkScheduleSqfliteDao {
     );
   }
 
-  Future<int> softDeleteService(int serviceId) async {
+  Future<int> softDeleteService(String serviceName) async {
     Database db = await _instance.database;
     return await db.update(
         tableName,
         { SoftDeleteSql.columnDeletedAt: DateTime.now().millisecondsSinceEpoch },
-        where: '${ServiceRepository.columnId} = ?',
-        whereArgs: [serviceId]
+        where: '${ServiceRepository.columnName} = ?',
+        whereArgs: [serviceName]
     );
   }
 
-  Future<int> deleteService(int serviceId) async {
+  Future<int> deleteService(String serviceName) async {
     Database db = await _instance.database;
     return await db.delete(
         tableName,
-        where: '${ServiceRepository.columnId} = ?',
-        whereArgs: [serviceId]
+        where: '${ServiceRepository.columnName} = ?',
+        whereArgs: [serviceName]
     );
   }
 }

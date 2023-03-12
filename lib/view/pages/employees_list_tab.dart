@@ -20,11 +20,9 @@ class _EmployeesListTabState extends State<EmployeesListTab> {
       floatingActionButton: FloatingActionButton(
         child: const Icon(Icons.add),
         onPressed: () async {
-          await Navigator.push(context,
-              MaterialPageRoute(
-                  builder: (context) => const EmployeeAddPage(employee: null,)
-              )
-          ).then((value) async {
+          await Navigator.of(context).push(MaterialPageRoute(
+              builder: (context) => const EmployeeAddPage(employee: null,)
+          )).then((value) async {
             if (value) {
               await _employeeBloc.getEmployees();
             }
