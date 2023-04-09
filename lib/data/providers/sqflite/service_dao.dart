@@ -41,7 +41,7 @@ class ServiceDao extends WorkScheduleSqfliteDao {
     await db.execute('''
       CREATE TABLE $tableName (
         ${ServiceRepository.columnId} INTEGER PRIMARY KEY AUTOINCREMENT,
-        ${ServiceRepository.columnName} TEXT NOT NULL,
+        ${ServiceRepository.columnName} TEXT NOT NULL UNIQUE,
         ${ServiceRepository.columnDuration} INT UNSIGNED NOT NULL DEFAULT '0',
         $rowCreateSoftDeleteColumn
       );

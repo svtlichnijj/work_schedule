@@ -1,4 +1,5 @@
 import 'package:work_schedule/data/models/specialty.dart';
+import 'package:work_schedule/data/providers/firebase/cloud_firestore/specialty_cfs_collection.dart';
 import 'package:work_schedule/data/providers/sqflite/specialty_dao.dart';
 import 'package:work_schedule/data/repository/mixins/foreign_repository.dart';
 
@@ -9,17 +10,40 @@ class SpecialtyRepository with ForeignRepository {
   @override
   String get joinAlias => 'specialty';
 
-  final SpecialtyDao specialtyDao = SpecialtyDao();
+  final SpecialtyDao _specialtyDao = SpecialtyDao();
+  final SpecialtyCfsCollection _specialtyCfsCollection = SpecialtyCfsCollection();
 
-  Future getAllSpecialties({String? nameLike}) => specialtyDao.getSpecialties(nameLike: nameLike);
+  Stream<List<Specialty>> getStreamOfSpecialties({ String? name }) {
+    return _specialtyCfsCollection.getStreamOfSpecialties(name: name);
+  }
 
-  Future getSpecialty(int specialtyId) => specialtyDao.getSpecialty(specialtyId);
+  Future getAllSpecialties({String? nameLike}) {
+    return _specialtyCfsCollection.getSpecialties(name: nameLike);
+    // return _specialtyDao.getSpecialties(nameLike: nameLike);
+  }
 
-  Future createSpecialty(Specialty specialty) => specialtyDao.upsertSpecialty(specialty);
+  Future getSpecialty(int specialtyId) {
+    return _specialtyCfsCollection.getSpecialty(specialtyId);
+    // return _specialtyDao.getSpecialty(specialtyId);
+  }
 
-  Future updateSpecialty(Specialty specialty) => specialtyDao.upsertSpecialty(specialty);
+  Future createSpecialty(Specialty specialty) {
+    return _specialtyCfsCollection.insertSpecialty(specialty);
+    // return _specialtyDao.upsertSpecialty(specialty);
+  }
 
-  Future softDeleteSpecialty(int specialtyId) => specialtyDao.softDeleteSpecialty(specialtyId);
+  Future updateSpecialty(Specialty specialty) {
+    return _specialtyCfsCollection.updateSpecialty(specialty);
+    // return _specialtyDao.upsertSpecialty(specialty);
+  }
 
-  Future deleteSpecialty(int specialtyId) => specialtyDao.deleteSpecialty(specialtyId);
+  Future softDeleteSpecialty(String specialtyName) {
+    return _specialtyCfsCollection.softDeleteSpecialty(specialtyName);
+    // return _specialtyDao.softDeleteSpecialty(specialtyName);
+  }
+
+  Future deleteSpecialty(String specialtyName) {
+    return _specialtyCfsCollection.deleteSpecialty(specialtyName);
+    // return _specialtyDao.deleteSpecialty(specialtyName);
+  }
 }

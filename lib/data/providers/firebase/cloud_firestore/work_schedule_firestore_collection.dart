@@ -1,9 +1,11 @@
 import 'package:work_schedule/data/providers/firebase/cloud_firestore/mixins/soft_delete_firestore.dart';
 import 'package:work_schedule/data/providers/firebase/cloud_firestore/service_cfs_collection.dart';
+import 'package:work_schedule/data/providers/firebase/cloud_firestore/specialty_cfs_collection.dart';
 
 class WorkScheduleFirestoreCollection with SoftDeleteFirestore {
   Future onCreate() async {
     await ServiceCfsCollection().fillServices();
+    await SpecialtyCfsCollection().fillSpecialties();
   }
 
   String toSnakeCase(String stringIn) =>

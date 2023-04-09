@@ -29,7 +29,7 @@ class SpecialtyDao extends WorkScheduleSqfliteDao {
     await db.execute('''
       CREATE TABLE $tableName (
         ${SpecialtyRepository.columnId} INTEGER PRIMARY KEY AUTOINCREMENT,
-        ${SpecialtyRepository.columnName} TEXT NOT NULL,
+        ${SpecialtyRepository.columnName} TEXT NOT NULL UNIQUE,
         $rowCreateSoftDeleteColumn
       );
     ''');
@@ -137,22 +137,22 @@ class SpecialtyDao extends WorkScheduleSqfliteDao {
     );
   }
 
-  Future<int> softDeleteSpecialty(int specialtyId) async {
+  Future<int> softDeleteSpecialty(String specialtyName) async {
     Database db = await _instance.database;
     return await db.update(
         tableName,
-        { SoftDeleteSql.columnDeletedAt: DateTime.now().millisecondsSinceEpoch},
-        where: '${SpecialtyRepository.columnId} = ?',
-        whereArgs: [specialtyId]
+        { SoftDeleteSql.columnDeletedAt: DateTime.now().millisecondsSinceEpoch },
+        where: '${SpecialtyRepository.columnName} = ?',
+        whereArgs: [specialtyName]
     );
   }
 
-  Future<int> deleteSpecialty(int specialtyId) async {
+  Future<int> deleteSpecialty(String specialtyName) async {
     Database db = await _instance.database;
     return await db.delete(
         tableName,
-        where: '${SpecialtyRepository.columnId} = ?',
-        whereArgs: [specialtyId]
+        where: '${SpecialtyRepository.columnName} = ?',
+        whereArgs: [specialtyName]
     );
   }
 }

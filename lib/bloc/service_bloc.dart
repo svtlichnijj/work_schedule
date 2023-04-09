@@ -27,6 +27,10 @@ class ServiceBloc {
   void getServices({String? nameLike}) async {
     if (!await _getStreamOfServices(name: nameLike).isEmpty) {
       streamSubscription = _getStreamOfServices(name: nameLike).listen((listOfServicesEvent) {
+        if (_serviceController.isClosed) {
+          _serviceController = StreamController<List<Service>>.broadcast();
+        }
+
         _serviceController.sink.add(listOfServicesEvent);
       },
           onError: (e, _) => print("Error adding listen of Stream of Services to Service controller: $e")
@@ -49,8 +53,8 @@ class ServiceBloc {
     getServices();
   }
 
-  void updateService(Service service, Service prevService) async {
-    await _serviceRepository.updateService(service, prevService);
+  void updateService(Service service) async {
+    await _serviceRepository.updateService(service);
     getServices();
   }
 
@@ -73,7 +77,7 @@ class ServiceBloc {
         getServices(nameLike: positionalArguments!.first as String);
         break;
       case CrudMenuItems.edit:
-        updateService(positionalArguments!.first as Service, positionalArguments.elementAt(1) as Service);
+        updateService(positionalArguments!.first as Service);
         break;
       case CrudMenuItems.delete:
         softDeleteService(positionalArguments!.first as String);

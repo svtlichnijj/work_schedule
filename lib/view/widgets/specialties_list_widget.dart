@@ -90,7 +90,7 @@ class _SpecialtiesListWidgetState extends State<SpecialtiesListWidget> {
                         trueText: 'Delete',
                         callback: (bool isApprove) async {
                           if (isApprove) {
-                            widget._specialtyBloc.deleteSpecialty(specialty.id);
+                            widget._specialtyBloc.softDeleteSpecialty(specialty.name);
                           }
                         },
                       );
@@ -116,7 +116,7 @@ class _SpecialtiesListWidgetState extends State<SpecialtiesListWidget> {
                               label: 'Specialty',
                               textIn: specialty.name,
                               submitText: 'Edit',
-                              callback: (text) => (text, index) {
+                              callback: (text) {
                                 if (specialty.name != text) {
                                   specialty.name = text;
                                   widget._specialtyBloc.updateSpecialty(specialty);

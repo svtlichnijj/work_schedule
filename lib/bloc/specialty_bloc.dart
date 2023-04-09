@@ -7,8 +7,12 @@ import 'package:work_schedule/enums/crud_menu_items.dart';
 class SpecialtyBloc {
   static final _specialtyRepository = SpecialtyRepository();
 
-  static StreamController<List<Specialty>> _specialtyController = StreamController<List<Specialty>>.broadcast();
+  StreamController<List<Specialty>> _specialtyController = StreamController<List<Specialty>>.broadcast();
+  late StreamSubscription<List<Specialty>> streamSubscription;
 
+  Stream<List<Specialty>> _getStreamOfSpecialties({ String? name }) {
+    return _specialtyRepository.getStreamOfSpecialties(name: name).asBroadcastStream();
+  }
   Stream<List<Specialty>> get specialties => _specialtyController.stream;
 
   SpecialtyBloc() {
@@ -16,6 +20,20 @@ class SpecialtyBloc {
   }
 
   Future<void> getSpecialties({String? nameLike}) async {
+    if (!await _getStreamOfSpecialties(name: nameLike).isEmpty) {
+      streamSubscription = _getStreamOfSpecialties(name: nameLike).listen((listOfSpecialtiesEvent) {
+        if (_specialtyController.isClosed) {
+          _specialtyController = StreamController<List<Specialty>>.broadcast();
+        }
+
+        _specialtyController.sink.add(listOfSpecialtiesEvent);
+      },
+          onError: (e, _) => print("Error adding listen of Stream of Specialties to Specialty controller: $e")
+      );
+
+      return;
+    }
+
     if (_specialtyController.isClosed) {
       _specialtyController = StreamController<List<Specialty>>.broadcast();
     }
@@ -33,13 +51,13 @@ class SpecialtyBloc {
     getSpecialties();
   }
 
-  void softDeleteSpecialty(int id) async {
-    await _specialtyRepository.softDeleteSpecialty(id);
+  void softDeleteSpecialty(String name) async {
+    await _specialtyRepository.softDeleteSpecialty(name);
     getSpecialties();
   }
 
-  void deleteSpecialty(int id) async {
-    await _specialtyRepository.deleteSpecialty(id);
+  void deleteSpecialty(String name) async {
+    await _specialtyRepository.deleteSpecialty(name);
     getSpecialties();
   }
 
@@ -55,7 +73,7 @@ class SpecialtyBloc {
         updateSpecialty(positionalArguments!.first as Specialty);
         break;
       case CrudMenuItems.delete:
-        softDeleteSpecialty(positionalArguments!.first as int);
+        softDeleteSpecialty(positionalArguments!.first as String);
         break;
       default:
         throw ArgumentError.value(crudMenuItem, 'name');

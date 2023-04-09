@@ -137,7 +137,7 @@ class _ServiceAddWidgetState extends State<ServiceAddWidget> {
       _serviceBloc.runMethod(CrudMenuItems.create, [_serviceUpserting]);
       successSnackMessage = 'Created Service ${_serviceUpserting.toString()}';
     } else {
-      _serviceBloc.runMethod(CrudMenuItems.edit, [_serviceUpserting, _serviceEntering]);
+      _serviceBloc.runMethod(CrudMenuItems.edit, [_serviceUpserting]);
       successSnackMessage = 'Edited Service ${_serviceUpserting.name}';
     }
 
