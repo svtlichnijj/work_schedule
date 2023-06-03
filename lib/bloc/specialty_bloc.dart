@@ -10,9 +10,10 @@ class SpecialtyBloc {
   StreamController<List<Specialty>> _specialtyController = StreamController<List<Specialty>>.broadcast();
   late StreamSubscription<List<Specialty>> streamSubscription;
 
-  Stream<List<Specialty>> _getStreamOfSpecialties({ String? name }) {
+  Stream<List<Specialty>> _getStreamOfSpecialties({String? name}) {
     return _specialtyRepository.getStreamOfSpecialties(name: name).asBroadcastStream();
   }
+
   Stream<List<Specialty>> get specialties => _specialtyController.stream;
 
   SpecialtyBloc() {
@@ -27,9 +28,7 @@ class SpecialtyBloc {
         }
 
         _specialtyController.sink.add(listOfSpecialtiesEvent);
-      },
-          onError: (e, _) => print("Error adding listen of Stream of Specialties to Specialty controller: $e")
-      );
+      }, onError: (e, _) => print("Error adding listen of Stream of Specialties to Specialty controller: $e"));
 
       return;
     }
@@ -41,22 +40,22 @@ class SpecialtyBloc {
     _specialtyController.sink.add(await _specialtyRepository.getAllSpecialties(nameLike: nameLike));
   }
 
-  void addSpecialty(Specialty specialty) async {
+  Future<void> addSpecialty(Specialty specialty) async {
     await _specialtyRepository.createSpecialty(specialty);
     getSpecialties();
   }
 
-  void updateSpecialty(Specialty specialty) async {
+  Future<void> updateSpecialty(Specialty specialty) async {
     await _specialtyRepository.updateSpecialty(specialty);
     getSpecialties();
   }
 
-  void softDeleteSpecialty(String name) async {
+  Future<void> softDeleteSpecialty(String name) async {
     await _specialtyRepository.softDeleteSpecialty(name);
     getSpecialties();
   }
 
-  void deleteSpecialty(String name) async {
+  Future<void> deleteSpecialty(String name) async {
     await _specialtyRepository.deleteSpecialty(name);
     getSpecialties();
   }

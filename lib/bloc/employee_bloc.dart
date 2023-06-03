@@ -8,6 +8,11 @@ class EmployeeBloc {
   static final _employeeRepository = EmployeeRepository();
 
   static StreamController<List<Employee>> _employeeController = StreamController<List<Employee>>.broadcast();
+  late StreamSubscription<List<Employee>> streamSubscription;
+
+  Stream<List<Employee>> _getStreamOfEmployees({String? name}) {
+    return _employeeRepository.getStreamOfEmployees(name: name).asBroadcastStream();
+  }
 
   Stream<List<Employee>> get employees => _employeeController.stream;
 
@@ -16,6 +21,18 @@ class EmployeeBloc {
   }
 
   Future<void> getEmployees({String? nameLike}) async {
+    if (!await _getStreamOfEmployees(name: nameLike).isEmpty) {
+      streamSubscription = _getStreamOfEmployees(name: nameLike).listen((listOfEmployeesEvent) {
+        if (_employeeController.isClosed) {
+          _employeeController = StreamController<List<Employee>>.broadcast();
+        }
+
+        _employeeController.sink.add(listOfEmployeesEvent);
+      }, onError: (e, _) => print("Error adding listen of Stream of Employees to Employee controller: $e"));
+
+      return;
+    }
+
     if (_employeeController.isClosed) {
       _employeeController = StreamController<List<Employee>>.broadcast();
     }
@@ -33,12 +50,12 @@ class EmployeeBloc {
     getEmployees();
   }
 
-  void softDeleteEmployee(int id) async {
-    await _employeeRepository.softDeleteEmployee(id);
+  void softDeleteEmployee(String employeeName) async {
+    await _employeeRepository.softDeleteEmployee(employeeName);
     getEmployees();
   }
 
-  void deleteEmployee(int id) async {
+  void deleteEmployee(String id) async {
     await _employeeRepository.deleteEmployee(id);
     getEmployees();
   }
@@ -55,7 +72,7 @@ class EmployeeBloc {
         updateEmployee(positionalArguments!.first as Employee);
         break;
       case CrudMenuItems.delete:
-        softDeleteEmployee(positionalArguments!.first as int);
+        softDeleteEmployee(positionalArguments!.first as String);
         break;
       default:
         throw ArgumentError.value(crudMenuItem, 'name');

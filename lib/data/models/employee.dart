@@ -12,7 +12,7 @@ class Employee extends Model {
   int _specialtyId = Model.idForCreating;
   Specialty specialty;
 
-  Employee({ required this.name, required this.specialty }) {
+  Employee({required this.name, required this.specialty}) {
     _specialtyId = specialty.id;
   }
 
@@ -28,14 +28,21 @@ class Employee extends Model {
   }
 
   factory Employee.fromMapWithSpecialty(Map<String, dynamic> map) {
-    Specialty specialty = Specialty.fromMapWithAlias(map);
     EmployeeRepository employeeRepository = EmployeeRepository();
     Employee employee = Employee(
         name: map['${employeeRepository.joinAlias}.${EmployeeRepository.columnName}'],
-        specialty: specialty
-    );
+        specialty: Specialty.fromMapWithAlias(map));
     employee._id = map['${employeeRepository.joinAlias}.${EmployeeRepository.columnId}'];
     employee._specialtyId = map['${employeeRepository.joinAlias}.${EmployeeRepository.columnSpecialtyId}'];
+
+    return employee;
+  }
+
+  factory Employee.fromNoSqlWithSpecialty(Map<String, dynamic> map) {
+    Employee employee = Employee(
+        name: map[EmployeeRepository.columnName], specialty: Specialty.fromMap(map[SpecialtyRepository().joinAlias]));
+    employee._id = map[EmployeeRepository.columnId];
+    employee._specialtyId = map[EmployeeRepository.columnSpecialtyId];
 
     return employee;
   }
@@ -67,6 +74,22 @@ class Employee extends Model {
     if (_id != Model.idForCreating) {
       map['${employeeRepository.joinAlias}.${EmployeeRepository.columnId}'] = _id;
     }
+    return map;
+  }
+
+  Map<String, dynamic> toNoSqlWithSpecialty() {
+    Map<String, dynamic> map = {
+      EmployeeRepository.columnName: name,
+      EmployeeRepository.columnSpecialtyId: _specialtyId,
+      SpecialtyRepository().joinAlias: {
+        SpecialtyRepository.columnId: specialty.id,
+        SpecialtyRepository.columnName: specialty.name,
+      }
+    };
+
+    if (_id != Model.idForCreating) {
+      map[EmployeeRepository.columnId] = _id;
+    }
 
     return map;
   }
@@ -78,22 +101,17 @@ class Employee extends Model {
   }
 
   bool isEqualsEmployees(Employee other) {
-    return identical(this, other)
-        || runtimeType == other.runtimeType
-            && _id == other.id
-            && name == other.name
-            && specialty.isEqualsSpecialties(other.specialty);
+    return identical(this, other) ||
+        runtimeType == other.runtimeType &&
+            _id == other.id &&
+            name == other.name &&
+            specialty.isEqualsSpecialties(other.specialty);
   }
 
   void setSpecialtyId(int specialtyId) {
     Map<String, dynamic>? specialtyMap = specialty.toMap();
     specialtyMap[SpecialtyRepository.columnId] = specialtyId;
     specialty = Specialty.fromMap(specialtyMap);
-    _specialtyId = specialtyId;
-  }
-
-  void setSpecialtyFull(int specialtyId) async {
-    specialty = await SpecialtyRepository().getSpecialty(specialtyId);
     _specialtyId = specialtyId;
   }
 }

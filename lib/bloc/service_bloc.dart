@@ -15,16 +15,17 @@ class ServiceBloc {
   StreamController<List<Service>> _serviceController = StreamController<List<Service>>.broadcast();
   late StreamSubscription<List<Service>> streamSubscription;
 
-  Stream<List<Service>> _getStreamOfServices({ String? name }) {
+  Stream<List<Service>> _getStreamOfServices({String? name}) {
     return _serviceRepository.getStreamOfServices(name: name).asBroadcastStream();
   }
+
   Stream<List<Service>> get services => _serviceController.stream;
 
   ServiceBloc() {
     getServices();
   }
 
-  void getServices({String? nameLike}) async {
+  Future<void> getServices({String? nameLike}) async {
     if (!await _getStreamOfServices(name: nameLike).isEmpty) {
       streamSubscription = _getStreamOfServices(name: nameLike).listen((listOfServicesEvent) {
         if (_serviceController.isClosed) {
@@ -32,9 +33,7 @@ class ServiceBloc {
         }
 
         _serviceController.sink.add(listOfServicesEvent);
-      },
-          onError: (e, _) => print("Error adding listen of Stream of Services to Service controller: $e")
-      );
+      }, onError: (e, _) => print("Error adding listen of Stream of Services to Service controller: $e"));
 
       return;
     }
@@ -48,22 +47,22 @@ class ServiceBloc {
     _serviceController.sink.add(await _serviceRepository.getAllServices(nameLike: nameLike));
   }
 
-  void addService(Service service) async {
+  Future<void> addService(Service service) async {
     await _serviceRepository.createService(service);
     getServices();
   }
 
-  void updateService(Service service) async {
+  Future<void> updateService(Service service) async {
     await _serviceRepository.updateService(service);
     getServices();
   }
 
-  void softDeleteService(String serviceName) async {
+  Future<void> softDeleteService(String serviceName) async {
     await _serviceRepository.softDeleteService(serviceName);
     getServices();
   }
 
-  void deleteService(String serviceName) async {
+  Future<void> deleteService(String serviceName) async {
     await _serviceRepository.deleteService(serviceName);
     getServices();
   }

@@ -102,7 +102,7 @@ class EmployeeDao extends WorkScheduleSqfliteDao {
     await fillEmployees(databaseIn: db);
   }
 
-  Future<List<List<Object?>>> fillEmployees({ Database? databaseIn }) async {
+  Future<List<List<Object?>>> fillEmployees({Database? databaseIn}) async {
     Set<Employee> employees = {};
     _getEmployeesMap().forEach((Map<String, dynamic> employeeMap) {
       employees.add(Employee.fromMapWithSpecialty(employeeMap));
@@ -117,7 +117,7 @@ class EmployeeDao extends WorkScheduleSqfliteDao {
     return await db.insert(tableName, employee.toMap());
   }
 
-  Future<List<List<Object?>>> insertBatchEmployees(Set<Employee> employees, { Database? databaseIn }) async {
+  Future<List<List<Object?>>> insertBatchEmployees(Set<Employee> employees, {Database? databaseIn}) async {
     Database db = databaseIn ?? await _instance.database;
     List<List<Object?>> results = [];
     db.transaction((txn) async {
@@ -132,7 +132,7 @@ class EmployeeDao extends WorkScheduleSqfliteDao {
     return results;
   }
 
-  Future<List<Employee>> getEmployees({ String? nameLike, int? limitIn = 100, String? orderByIn = 'id DESC' }) async {
+  Future<List<Employee>> getEmployees({String? nameLike, int? limitIn = 100, String? orderByIn = 'id DESC'}) async {
     Database db = await _instance.database;
     final List<Map<String, dynamic>> result;
 
@@ -173,7 +173,7 @@ class EmployeeDao extends WorkScheduleSqfliteDao {
     ''';
   }
 
-  Future<List<Employee>> fetchEmployeesWithSpecialties({ String? nameLike }) async {
+  Future<List<Employee>> fetchEmployeesWithSpecialties({String? nameLike}) async {
     Database db = await _instance.database;
     String rawQuery = '''
       ${_querySelectWithSpecialties()}
@@ -231,22 +231,14 @@ class EmployeeDao extends WorkScheduleSqfliteDao {
     );
   }
 
-  Future<int> softDeleteEmployee(int employeeId) async {
+  Future<int> softDeleteEmployee(String employeeName) async {
     Database db = await _instance.database;
-    return await db.update(
-        tableName,
-        { SoftDeleteSql.columnDeletedAt: DateTime.now().millisecondsSinceEpoch },
-        where: '${EmployeeRepository.columnId} = ?',
-        whereArgs: [employeeId]
-    );
+    return await db.update(tableName, {SoftDeleteSql.columnDeletedAt: DateTime.now().millisecondsSinceEpoch},
+        where: '${EmployeeRepository.columnName} = ?', whereArgs: [employeeName]);
   }
 
-  Future<int> deleteEmployee(int employeeId) async {
+  Future<int> deleteEmployee(String employeeName) async {
     Database db = await _instance.database;
-    return await db.delete(
-        tableName,
-        where: '${EmployeeRepository.columnId} = ?',
-        whereArgs: [employeeId]
-    );
+    return await db.delete(tableName, where: '${EmployeeRepository.columnName} = ?', whereArgs: [employeeName]);
   }
 }

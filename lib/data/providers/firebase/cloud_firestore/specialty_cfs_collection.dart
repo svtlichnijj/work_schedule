@@ -8,13 +8,14 @@ import 'package:work_schedule/data/repository/specialty_repository.dart';
 class SpecialtyCfsCollection extends WorkScheduleFirestoreCollection {
   static String get collectionName => 'specialties';
 
-  final CollectionReference<Map<String, dynamic>> _specialtyCollection = FirebaseFirestore.instance.collection(collectionName);
+  final CollectionReference<Map<String, dynamic>> _specialtyCollection =
+      FirebaseFirestore.instance.collection(collectionName);
 
   List<Map<String, dynamic>> _getSpecialtiesCollection() {
     return [
-      { SpecialtyRepository.columnId: 1, SpecialtyRepository.columnName: 'Beautician'},
-      { SpecialtyRepository.columnId: 2, SpecialtyRepository.columnName: 'Manicure'},
-      { SpecialtyRepository.columnId: 3, SpecialtyRepository.columnName: 'Masseur'},
+      {SpecialtyRepository.columnId: 1, SpecialtyRepository.columnName: 'Beautician'},
+      {SpecialtyRepository.columnId: 2, SpecialtyRepository.columnName: 'Manicure'},
+      {SpecialtyRepository.columnId: 3, SpecialtyRepository.columnName: 'Masseur'},
     ];
   }
 
@@ -33,7 +34,9 @@ class SpecialtyCfsCollection extends WorkScheduleFirestoreCollection {
 
   Future<String> insertSpecialty(Specialty specialty) async {
     String specialtyKey = toSnakeCase(specialty.name);
-    _specialtyCollection.doc(specialtyKey).set(mergeDefaultDeleteAtColumn(specialty.toMap()))
+    _specialtyCollection
+        .doc(specialtyKey)
+        .set(mergeDefaultDeleteAtColumn(specialty.toMap()))
         .onError((e, _) => print("Error inserting Specialty document: $e"));
 
     return specialtyKey;
@@ -50,11 +53,8 @@ class SpecialtyCfsCollection extends WorkScheduleFirestoreCollection {
     batch.commit().then((_) {});
   }
 
-  Query<Map<String, dynamic>> prepareSpecialtyCollectionQuery({
-    String? name,
-    int? limitIn = 100,
-    String? orderByIn = 'id DESC'
-  }) {
+  Query<Map<String, dynamic>> prepareSpecialtyCollectionQuery(
+      {String? name, int? limitIn = 100, String? orderByIn = 'id DESC'}) {
     Query<Map<String, dynamic>> specialtyCollection = _specialtyCollection;
     specialtyCollection = onWhereNotDeleted(specialtyCollection);
 
@@ -76,59 +76,68 @@ class SpecialtyCfsCollection extends WorkScheduleFirestoreCollection {
     return specialtyCollection;
   }
 
-  Future<List<Specialty>> getSpecialties({ String? name, int? limitIn = 100, String? orderByIn = 'id DESC' }) async {
-    Query<Map<String, dynamic>> specialtyCollection = prepareSpecialtyCollectionQuery(
-        name: name, limitIn: limitIn, orderByIn: orderByIn);
+  Future<List<Specialty>> getSpecialties({String? name, int? limitIn = 100, String? orderByIn = 'id DESC'}) async {
+    Query<Map<String, dynamic>> specialtyCollection =
+        prepareSpecialtyCollectionQuery(name: name, limitIn: limitIn, orderByIn: orderByIn);
 
-    return specialtyCollection.get().then((QuerySnapshot<Map<String, dynamic>> specialtySnapshot) =>
-        specialtySnapshot.docs.map((QueryDocumentSnapshot<Map<String, dynamic>> specialtyDocumentSnapshot) =>
-            Specialty.fromMap(specialtyDocumentSnapshot.data())
-        ).toList()
-    );
+    return await specialtyCollection.get().then((QuerySnapshot<Map<String, dynamic>> specialtySnapshot) =>
+        specialtySnapshot
+            .docs
+            .map((QueryDocumentSnapshot<Map<String, dynamic>> specialtyDocumentSnapshot) =>
+                Specialty.fromMap(specialtyDocumentSnapshot.data()))
+            .toList());
   }
 
-  Stream<List<Specialty>> getStreamOfSpecialties({ String? name, int? limitIn = 100, String? orderByIn = 'id DESC' }) async* {
-    Query<Map<String, dynamic>> specialtyStreamCollection = prepareSpecialtyCollectionQuery(
-        name: name, limitIn: limitIn, orderByIn: orderByIn);
+  Stream<List<Specialty>> getStreamOfSpecialties(
+      {String? name, int? limitIn = 100, String? orderByIn = 'id DESC'}) async* {
+    Query<Map<String, dynamic>> specialtyStreamCollection =
+        prepareSpecialtyCollectionQuery(name: name, limitIn: limitIn, orderByIn: orderByIn);
 
     Stream<QuerySnapshot<Map<String, dynamic>>> specialtySnapshots = specialtyStreamCollection.snapshots();
 
-    yield* specialtySnapshots.map((QuerySnapshot<Map<String, dynamic>> specialtySnapshot) =>
-        specialtySnapshot.docs.map((QueryDocumentSnapshot<Map<String, dynamic>> specialtyDocumentSnapshot) =>
-            Specialty.fromMap(specialtyDocumentSnapshot.data())
-        ).toList()
-    );
+    yield* specialtySnapshots.map((QuerySnapshot<Map<String, dynamic>> specialtySnapshot) => specialtySnapshot.docs
+        .map((QueryDocumentSnapshot<Map<String, dynamic>> specialtyDocumentSnapshot) =>
+            Specialty.fromMap(specialtyDocumentSnapshot.data()))
+        .toList());
   }
 
   Future<Specialty> getSpecialty(int specialtyId) async {
-    Query<Map<String, dynamic>> specialtyCollection = prepareSpecialtyCollectionQuery(limitIn: 1);
+    Query<Map<String, dynamic>> specialtyCollection = prepareSpecialtyCollectionQuery(limitIn: 1, orderByIn: null);
     specialtyCollection = specialtyCollection.where('id', isEqualTo: specialtyId);
 
-    return specialtyCollection.get().then((QuerySnapshot<Map<String, dynamic>> specialtySnapshot) =>
-        specialtySnapshot.docs.map((QueryDocumentSnapshot<Map<String, dynamic>> specialtyDocumentSnapshot) =>
-            Specialty.fromMap(specialtyDocumentSnapshot.data())
-        ).toList().first
-    );
+    return await specialtyCollection.get().then((QuerySnapshot<Map<String, dynamic>> specialtySnapshot) =>
+        specialtySnapshot
+            .docs
+            .map((QueryDocumentSnapshot<Map<String, dynamic>> specialtyDocumentSnapshot) =>
+                Specialty.fromMap(specialtyDocumentSnapshot.data()))
+            .toList()
+            .first);
   }
 
   Future<Specialty> updateSpecialty(Specialty specialty) async {
-    final String docId = await _specialtyCollection.where(SpecialtyRepository.columnId, isEqualTo: specialty.id)
-        .get().then((specialtySnapshot) => specialtySnapshot.docs.first.id);
-    _specialtyCollection.doc(docId).update(specialty.toMap())
+    final String docId = await _specialtyCollection
+        .where(SpecialtyRepository.columnId, isEqualTo: specialty.id)
+        .get()
+        .then((specialtySnapshot) => specialtySnapshot.docs.first.id);
+    _specialtyCollection
+        .doc(docId)
+        .update(specialty.toMap())
         .onError((e, _) => print("Error update Specialty document: $e"));
 
     return specialty;
   }
 
   softDeleteSpecialty(String specialtyName) async {
-    _specialtyCollection.doc(toSnakeCase(specialtyName)).update({
-      SoftDeleteFirestore.columnDeletedAt: Timestamp.now()
-    })
-        .onError((e, _) => print("Error soft delete Specialty document: $e"));
+    _specialtyCollection
+        .doc(toSnakeCase(specialtyName))
+        .update({SoftDeleteFirestore.columnDeletedAt: Timestamp.now()}).onError(
+            (e, _) => print("Error soft delete Specialty document: $e"));
   }
 
   deleteSpecialty(String specialtyName) async {
-    _specialtyCollection.doc(toSnakeCase(specialtyName)).delete()
+    _specialtyCollection
+        .doc(toSnakeCase(specialtyName))
+        .delete()
         .onError((e, _) => print("Error delete Specialty document: $e"));
   }
 }

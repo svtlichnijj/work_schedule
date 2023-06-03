@@ -10,32 +10,32 @@ class ServiceRepository {
   final _serviceDao = ServiceDao();
   final _serviceCfsCollection = ServiceCfsCollection();
 
-  Stream<List<Service>> getStreamOfServices({ String? name }) {
+  Stream<List<Service>> getStreamOfServices({String? name}) {
     return _serviceCfsCollection.getStreamOfServices(name: name);
   }
 
-  Future getAllServices({ String? nameLike }) {
-    return _serviceCfsCollection.getServices(name: nameLike);
+  Future<List<Service>> getAllServices({String? nameLike}) async {
+    return await _serviceCfsCollection.getServices(name: nameLike);
     // return _serviceDao.getServices(nameLike: nameLike);
   }
 
-  Future createService(Service service) {
-    return _serviceCfsCollection.insertService(service);
+  Future<String> createService(Service service) async {
+    return await _serviceCfsCollection.insertService(service);
     // return _serviceDao.insertService(service);
   }
 
-  Future updateService(Service service) {
-    return _serviceCfsCollection.updateService(service);
+  Future<String> updateService(Service service) async {
+    return await _serviceCfsCollection.updateService(service);
     // return _serviceDao.updateService(service);
   }
 
-  Future softDeleteService(String serviceName) {
+  Future<void> softDeleteService(String serviceName) async {
     return _serviceCfsCollection.softDeleteService(serviceName);
-    // return _serviceDao.softDeleteService(serviceName);
+    // return await _serviceDao.softDeleteService(serviceName);
   }
 
-  Future deleteService(String serviceName) {
-    return _serviceCfsCollection.deleteService(serviceName);
-    // return _serviceDao.deleteService(serviceName);
+  Future<void> deleteService(String serviceName) async {
+    return await _serviceCfsCollection.deleteService(serviceName);
+    // return await _serviceDao.deleteService(serviceName);
   }
 }

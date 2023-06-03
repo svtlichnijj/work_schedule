@@ -39,8 +39,7 @@ class _EmployeePageState extends State<EmployeePage> {
               );
             }
           },
-        )
-    );
+        ));
   }
 
   Future<Widget> _getEmployeeCard(int employeeId) async {
@@ -50,8 +49,6 @@ class _EmployeePageState extends State<EmployeePage> {
       return const Text('Employee is null');
     }
 
-    return Center(
-        child: Text('#$employee')
-    );
+    return Center(child: Text('#$employee'));
   }
 }
