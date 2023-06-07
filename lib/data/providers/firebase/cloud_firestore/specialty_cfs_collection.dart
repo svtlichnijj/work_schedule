@@ -127,17 +127,27 @@ class SpecialtyCfsCollection extends WorkScheduleFirestoreCollection {
     return specialty;
   }
 
-  softDeleteSpecialty(String specialtyName) async {
-    _specialtyCollection
-        .doc(toSnakeCase(specialtyName))
-        .update({SoftDeleteFirestore.columnDeletedAt: Timestamp.now()}).onError(
-            (e, _) => print("Error soft delete Specialty document: $e"));
+  softDeleteSpecialty(int specialtyId) async {
+    final QuerySnapshot specialtySnapshot =
+        await _specialtyCollection.where(SpecialtyRepository.columnId, isEqualTo: specialtyId).limit(1).get();
+
+    if (specialtySnapshot.docs.isNotEmpty) {
+      _specialtyCollection
+          .doc(toSnakeCase(specialtySnapshot.docs.first.id))
+          .update({SoftDeleteFirestore.columnDeletedAt: Timestamp.now()}).onError(
+              (e, _) => print("Error soft delete Specialty document: $e"));
+    }
   }
 
-  deleteSpecialty(String specialtyName) async {
-    _specialtyCollection
-        .doc(toSnakeCase(specialtyName))
-        .delete()
-        .onError((e, _) => print("Error delete Specialty document: $e"));
+  deleteSpecialty(int specialtyId) async {
+    final QuerySnapshot specialtySnapshot =
+        await _specialtyCollection.where(SpecialtyRepository.columnId, isEqualTo: specialtyId).limit(1).get();
+
+    if (specialtySnapshot.docs.isNotEmpty) {
+      _specialtyCollection
+          .doc(toSnakeCase(specialtySnapshot.docs.first.id))
+          .delete()
+          .onError((e, _) => print("Error delete Specialty document: $e"));
+    }
   }
 }

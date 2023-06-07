@@ -57,13 +57,13 @@ class ServiceBloc {
     getServices();
   }
 
-  Future<void> softDeleteService(String serviceName) async {
-    await _serviceRepository.softDeleteService(serviceName);
+  Future<void> softDeleteService(int id) async {
+    await _serviceRepository.softDeleteService(id);
     getServices();
   }
 
-  Future<void> deleteService(String serviceName) async {
-    await _serviceRepository.deleteService(serviceName);
+  Future<void> deleteService(int id) async {
+    await _serviceRepository.deleteService(id);
     getServices();
   }
 
@@ -79,7 +79,7 @@ class ServiceBloc {
         updateService(positionalArguments!.first as Service);
         break;
       case CrudMenuItems.delete:
-        softDeleteService(positionalArguments!.first as String);
+        softDeleteService(positionalArguments!.first as int);
         break;
       default:
         throw ArgumentError.value(crudMenuItem, 'name');

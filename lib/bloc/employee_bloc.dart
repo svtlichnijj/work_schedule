@@ -7,7 +7,7 @@ import 'package:work_schedule/enums/crud_menu_items.dart';
 class EmployeeBloc {
   static final _employeeRepository = EmployeeRepository();
 
-  static StreamController<List<Employee>> _employeeController = StreamController<List<Employee>>.broadcast();
+  StreamController<List<Employee>> _employeeController = StreamController<List<Employee>>.broadcast();
   late StreamSubscription<List<Employee>> streamSubscription;
 
   Stream<List<Employee>> _getStreamOfEmployees({String? name}) {
@@ -50,12 +50,12 @@ class EmployeeBloc {
     getEmployees();
   }
 
-  void softDeleteEmployee(String employeeName) async {
-    await _employeeRepository.softDeleteEmployee(employeeName);
+  void softDeleteEmployee(int id) async {
+    await _employeeRepository.softDeleteEmployee(id);
     getEmployees();
   }
 
-  void deleteEmployee(String id) async {
+  void deleteEmployee(int id) async {
     await _employeeRepository.deleteEmployee(id);
     getEmployees();
   }
@@ -72,7 +72,7 @@ class EmployeeBloc {
         updateEmployee(positionalArguments!.first as Employee);
         break;
       case CrudMenuItems.delete:
-        softDeleteEmployee(positionalArguments!.first as String);
+        softDeleteEmployee(positionalArguments!.first as int);
         break;
       default:
         throw ArgumentError.value(crudMenuItem, 'name');

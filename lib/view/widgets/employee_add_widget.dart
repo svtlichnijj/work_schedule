@@ -180,11 +180,10 @@ class _EmployeeAddWidgetState extends State<EmployeeAddWidget> {
   }
 
   void _showSnackBar(BuildContext context, String text) {
-    final snackBar = SnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(text),
       duration: const Duration(seconds: 5),
-    );
-    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+    ));
   }
 
   Future<void> _upsertEmployee(BuildContext context) async {

@@ -93,7 +93,7 @@ class _ServicesListWidgetState extends State<ServicesListWidget> {
             trueText: 'Delete',
             callback: (bool isApprove) async {
               if (isApprove) {
-                await widget._serviceBloc.runMethod(crudMenuItem, [service.name]);
+                await widget._serviceBloc.runMethod(crudMenuItem, [service.id]);
               }
             },
           );

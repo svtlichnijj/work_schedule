@@ -191,17 +191,27 @@ class EmployeeCfsCollection extends WorkScheduleFirestoreCollection {
     return employee.id;
   }
 
-  Future<void> softDeleteEmployee(String employeeName) async {
-    await _employeeCollection
-        .doc(toSnakeCase(employeeName))
-        .update({SoftDeleteFirestore.columnDeletedAt: DateTime.now()}).onError(
-            (e, _) => print("Error soft delete Employee document: $e"));
+  Future<void> softDeleteEmployee(int employeeId) async {
+    final QuerySnapshot employeeSnapshot =
+        await _employeeCollection.where(EmployeeRepository.columnId, isEqualTo: employeeId).limit(1).get();
+
+    if (employeeSnapshot.docs.isNotEmpty) {
+      _employeeCollection
+          .doc(employeeSnapshot.docs.first.id)
+          .update({SoftDeleteFirestore.columnDeletedAt: DateTime.now()}).onError(
+              (e, _) => print("Error soft delete Employee document: $e"));
+    }
   }
 
-  deleteEmployee(String employeeName) async {
-    _employeeCollection
-        .doc(toSnakeCase(employeeName))
-        .delete()
-        .onError((e, _) => print("Error delete Employee document: $e"));
+  deleteEmployee(int employeeId) async {
+    final QuerySnapshot employeeSnapshot =
+        await _employeeCollection.where(EmployeeRepository.columnId, isEqualTo: employeeId).limit(1).get();
+
+    if (employeeSnapshot.docs.isNotEmpty) {
+      _employeeCollection
+          .doc(employeeSnapshot.docs.first.id)
+          .delete()
+          .onError((e, _) => print("Error delete Employee document: $e"));
+    }
   }
 }

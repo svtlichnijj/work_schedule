@@ -231,14 +231,14 @@ class EmployeeDao extends WorkScheduleSqfliteDao {
     );
   }
 
-  Future<int> softDeleteEmployee(String employeeName) async {
+  Future<int> softDeleteEmployee(int employeeId) async {
     Database db = await _instance.database;
     return await db.update(tableName, {SoftDeleteSql.columnDeletedAt: DateTime.now().millisecondsSinceEpoch},
-        where: '${EmployeeRepository.columnName} = ?', whereArgs: [employeeName]);
+        where: '${EmployeeRepository.columnId} = ?', whereArgs: [employeeId]);
   }
 
-  Future<int> deleteEmployee(String employeeName) async {
+  Future<int> deleteEmployee(int employeeId) async {
     Database db = await _instance.database;
-    return await db.delete(tableName, where: '${EmployeeRepository.columnName} = ?', whereArgs: [employeeName]);
+    return await db.delete(tableName, where: '${EmployeeRepository.columnId} = ?', whereArgs: [employeeId]);
   }
 }

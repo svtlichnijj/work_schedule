@@ -37,13 +37,13 @@ class SpecialtyRepository with ForeignRepository {
     // return await _specialtyDao.upsertSpecialty(specialty);
   }
 
-  Future<void> softDeleteSpecialty(String specialtyName) async {
-    return await _specialtyCfsCollection.softDeleteSpecialty(specialtyName);
-    // return await _specialtyDao.softDeleteSpecialty(specialtyName);
+  Future<void> softDeleteSpecialty(int specialtyId) async {
+    return await _specialtyCfsCollection.softDeleteSpecialty(specialtyId);
+    // return await _specialtyDao.softDeleteSpecialty(specialtyId);
   }
 
-  Future<void> deleteSpecialty(String specialtyName) async {
-    return await _specialtyCfsCollection.deleteSpecialty(specialtyName);
-    // return await _specialtyDao.deleteSpecialty(specialtyName);
+  Future<void> deleteSpecialty(int specialtyId) async {
+    return await _specialtyCfsCollection.deleteSpecialty(specialtyId);
+    // return await _specialtyDao.deleteSpecialty(specialtyId);
   }
 }

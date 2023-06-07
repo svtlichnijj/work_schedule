@@ -19,9 +19,9 @@ class SpecialtyDao extends WorkScheduleSqfliteDao {
 
   List<Map<String, dynamic>> _getSpecialtiesMap() {
     return [
-      { SpecialtyRepository.columnId: 1, SpecialtyRepository.columnName: 'Beautician'},
-      { SpecialtyRepository.columnId: 2, SpecialtyRepository.columnName: 'Manicure'},
-      { SpecialtyRepository.columnId: 3, SpecialtyRepository.columnName: 'Masseur'},
+      {SpecialtyRepository.columnId: 1, SpecialtyRepository.columnName: 'Beautician'},
+      {SpecialtyRepository.columnId: 2, SpecialtyRepository.columnName: 'Manicure'},
+      {SpecialtyRepository.columnId: 3, SpecialtyRepository.columnName: 'Masseur'},
     ];
   }
 
@@ -37,7 +37,7 @@ class SpecialtyDao extends WorkScheduleSqfliteDao {
     await fillSpecialties(databaseIn: db);
   }
 
-  Future<List<List<Object?>>> fillSpecialties({ Database? databaseIn }) async {
+  Future<List<List<Object?>>> fillSpecialties({Database? databaseIn}) async {
     Set<Specialty> specialties = {};
     _getSpecialtiesMap().forEach((Map<String, dynamic> employeeMap) {
       specialties.add(Specialty.fromMap(employeeMap));
@@ -52,7 +52,7 @@ class SpecialtyDao extends WorkScheduleSqfliteDao {
     return await db.insert(tableName, specialty.toMap());
   }
 
-  Future<List<List<Object?>>> insertBatchSpecialties(Set<Specialty> specialties, { Database? databaseIn }) async {
+  Future<List<List<Object?>>> insertBatchSpecialties(Set<Specialty> specialties, {Database? databaseIn}) async {
     Database db = databaseIn ?? await _instance.database;
     List<List<Object?>> results = [];
     db.transaction((txn) async {
@@ -67,8 +67,7 @@ class SpecialtyDao extends WorkScheduleSqfliteDao {
     return results;
   }
 
-  Future<List<Specialty>> getSpecialties(
-      { String? nameLike, int? limitIn = 100, String? orderByIn = 'id DESC' }) async {
+  Future<List<Specialty>> getSpecialties({String? nameLike, int? limitIn = 100, String? orderByIn = 'id DESC'}) async {
     Database db = await _instance.database;
     final List<Map<String, dynamic>> result;
 
@@ -137,22 +136,14 @@ class SpecialtyDao extends WorkScheduleSqfliteDao {
     );
   }
 
-  Future<int> softDeleteSpecialty(String specialtyName) async {
+  Future<void> softDeleteSpecialty(int specialtyId) async {
     Database db = await _instance.database;
-    return await db.update(
-        tableName,
-        { SoftDeleteSql.columnDeletedAt: DateTime.now().millisecondsSinceEpoch },
-        where: '${SpecialtyRepository.columnName} = ?',
-        whereArgs: [specialtyName]
-    );
+    await db.update(tableName, {SoftDeleteSql.columnDeletedAt: DateTime.now().millisecondsSinceEpoch},
+        where: '${SpecialtyRepository.columnId} = ?', whereArgs: [specialtyId]);
   }
 
-  Future<int> deleteSpecialty(String specialtyName) async {
+  Future<void> deleteSpecialty(int specialtyId) async {
     Database db = await _instance.database;
-    return await db.delete(
-        tableName,
-        where: '${SpecialtyRepository.columnName} = ?',
-        whereArgs: [specialtyName]
-    );
+    await db.delete(tableName, where: '${SpecialtyRepository.columnId} = ?', whereArgs: [specialtyId]);
   }
 }

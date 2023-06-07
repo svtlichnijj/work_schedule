@@ -121,17 +121,27 @@ class ServiceCfsCollection extends WorkScheduleFirestoreCollection {
     return docId;
   }
 
-  softDeleteService(String serviceName) async {
-    _serviceCollection
-        .doc(toSnakeCase(serviceName))
-        .update({SoftDeleteFirestore.columnDeletedAt: FieldValue.serverTimestamp()}).onError(
-            (e, _) => print("Error soft delete Service document: $e"));
+  softDeleteService(int serviceId) async {
+    final QuerySnapshot serviceSnapshot =
+        await _serviceCollection.where(ServiceRepository.columnId, isEqualTo: serviceId).limit(1).get();
+
+    if (serviceSnapshot.docs.isNotEmpty) {
+      _serviceCollection
+          .doc(toSnakeCase(serviceSnapshot.docs.first.id))
+          .update({SoftDeleteFirestore.columnDeletedAt: FieldValue.serverTimestamp()}).onError(
+              (e, _) => print("Error soft delete Service document: $e"));
+    }
   }
 
-  deleteService(String serviceName) async {
-    _serviceCollection
-        .doc(toSnakeCase(serviceName))
-        .delete()
-        .onError((e, _) => print("Error delete Service document: $e"));
+  deleteService(int serviceId) async {
+    final QuerySnapshot serviceSnapshot =
+        await _serviceCollection.where(ServiceRepository.columnId, isEqualTo: serviceId).limit(1).get();
+
+    if (serviceSnapshot.docs.isNotEmpty) {
+      _serviceCollection
+          .doc(toSnakeCase(serviceSnapshot.docs.first.id))
+          .delete()
+          .onError((e, _) => print("Error delete Service document: $e"));
+    }
   }
 }

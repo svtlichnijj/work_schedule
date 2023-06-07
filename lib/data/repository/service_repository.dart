@@ -29,13 +29,13 @@ class ServiceRepository {
     // return _serviceDao.updateService(service);
   }
 
-  Future<void> softDeleteService(String serviceName) async {
-    return _serviceCfsCollection.softDeleteService(serviceName);
-    // return await _serviceDao.softDeleteService(serviceName);
+  Future<void> softDeleteService(int serviceId) async {
+    return _serviceCfsCollection.softDeleteService(serviceId);
+    // return await _serviceDao.softDeleteService(serviceId);
   }
 
-  Future<void> deleteService(String serviceName) async {
-    return await _serviceCfsCollection.deleteService(serviceName);
-    // return await _serviceDao.deleteService(serviceName);
+  Future<void> deleteService(int serviceId) async {
+    return await _serviceCfsCollection.deleteService(serviceId);
+    // return await _serviceDao.deleteService(serviceId);
   }
 }

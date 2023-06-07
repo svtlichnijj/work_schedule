@@ -92,7 +92,7 @@ class _EmployeesListWidgetState extends State<EmployeesListWidget> {
                                   trueText: 'Delete',
                                   callback: (bool isApprove) async {
                                     if (isApprove) {
-                                      _employeeBloc.softDeleteEmployee(employee.name);
+                                      _employeeBloc.softDeleteEmployee(employee.id);
 
                                       ScaffoldMessenger.of(context)
                                         ..hideCurrentSnackBar()

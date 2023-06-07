@@ -46,13 +46,13 @@ class EmployeeRepository with ForeignRepository {
     // return await _employeeDao.updateEmployee(employee);
   }
 
-  Future<void> softDeleteEmployee(String employeeName) async {
-    return await _employeeCfsCollection.softDeleteEmployee(employeeName);
-    // return await _employeeDao.softDeleteEmployee(employeeName);
+  Future<void> softDeleteEmployee(int employeeId) async {
+    return await _employeeCfsCollection.softDeleteEmployee(employeeId);
+    // return await _employeeDao.softDeleteEmployee(employeeId);
   }
 
-  Future<void> deleteEmployee(String employeeName) async {
-    return await _employeeCfsCollection.deleteEmployee(employeeName);
-    // return await _employeeDao.deleteEmployee(employeeName);
+  Future<void> deleteEmployee(int employeeId) async {
+    return await _employeeCfsCollection.deleteEmployee(employeeId);
+    // return await _employeeDao.deleteEmployee(employeeId);
   }
 }

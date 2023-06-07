@@ -50,13 +50,13 @@ class SpecialtyBloc {
     getSpecialties();
   }
 
-  Future<void> softDeleteSpecialty(String name) async {
-    await _specialtyRepository.softDeleteSpecialty(name);
+  Future<void> softDeleteSpecialty(int id) async {
+    await _specialtyRepository.softDeleteSpecialty(id);
     getSpecialties();
   }
 
-  Future<void> deleteSpecialty(String name) async {
-    await _specialtyRepository.deleteSpecialty(name);
+  Future<void> deleteSpecialty(int id) async {
+    await _specialtyRepository.deleteSpecialty(id);
     getSpecialties();
   }
 
@@ -72,7 +72,7 @@ class SpecialtyBloc {
         updateSpecialty(positionalArguments!.first as Specialty);
         break;
       case CrudMenuItems.delete:
-        softDeleteSpecialty(positionalArguments!.first as String);
+        softDeleteSpecialty(positionalArguments!.first as int);
         break;
       default:
         throw ArgumentError.value(crudMenuItem, 'name');
