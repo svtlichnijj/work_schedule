@@ -7,7 +7,12 @@ import 'package:work_schedule/enums/crud_menu_items.dart';
 class SpecialtyBloc {
   static final _specialtyRepository = SpecialtyRepository();
 
-  static StreamController<List<Specialty>> _specialtyController = StreamController<List<Specialty>>.broadcast();
+  StreamController<List<Specialty>> _specialtyController = StreamController<List<Specialty>>.broadcast();
+  late StreamSubscription<List<Specialty>> streamSubscription;
+
+  Stream<List<Specialty>> _getStreamOfSpecialties({String? name}) {
+    return _specialtyRepository.getStreamOfSpecialties(name: name).asBroadcastStream();
+  }
 
   Stream<List<Specialty>> get specialties => _specialtyController.stream;
 
@@ -16,6 +21,18 @@ class SpecialtyBloc {
   }
 
   Future<void> getSpecialties({String? nameLike}) async {
+    if (!await _getStreamOfSpecialties(name: nameLike).isEmpty) {
+      streamSubscription = _getStreamOfSpecialties(name: nameLike).listen((listOfSpecialtiesEvent) {
+        if (_specialtyController.isClosed) {
+          _specialtyController = StreamController<List<Specialty>>.broadcast();
+        }
+
+        _specialtyController.sink.add(listOfSpecialtiesEvent);
+      }, onError: (e, _) => print("Error adding listen of Stream of Specialties to Specialty controller: $e"));
+
+      return;
+    }
+
     if (_specialtyController.isClosed) {
       _specialtyController = StreamController<List<Specialty>>.broadcast();
     }
@@ -23,22 +40,22 @@ class SpecialtyBloc {
     _specialtyController.sink.add(await _specialtyRepository.getAllSpecialties(nameLike: nameLike));
   }
 
-  void addSpecialty(Specialty specialty) async {
+  Future<void> addSpecialty(Specialty specialty) async {
     await _specialtyRepository.createSpecialty(specialty);
     getSpecialties();
   }
 
-  void updateSpecialty(Specialty specialty) async {
+  Future<void> updateSpecialty(Specialty specialty) async {
     await _specialtyRepository.updateSpecialty(specialty);
     getSpecialties();
   }
 
-  void softDeleteSpecialty(int id) async {
+  Future<void> softDeleteSpecialty(int id) async {
     await _specialtyRepository.softDeleteSpecialty(id);
     getSpecialties();
   }
 
-  void deleteSpecialty(int id) async {
+  Future<void> deleteSpecialty(int id) async {
     await _specialtyRepository.deleteSpecialty(id);
     getSpecialties();
   }

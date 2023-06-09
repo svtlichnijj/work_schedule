@@ -12,7 +12,12 @@ class ServiceBloc {
   //the state of our stream of data like adding
   //new data, change the state of the stream
   //and broadcast it to observers/subscribers
-  static StreamController<List<Service>> _serviceController = StreamController<List<Service>>.broadcast();
+  StreamController<List<Service>> _serviceController = StreamController<List<Service>>.broadcast();
+  late StreamSubscription<List<Service>> streamSubscription;
+
+  Stream<List<Service>> _getStreamOfServices({String? name}) {
+    return _serviceRepository.getStreamOfServices(name: name).asBroadcastStream();
+  }
 
   Stream<List<Service>> get services => _serviceController.stream;
 
@@ -20,7 +25,19 @@ class ServiceBloc {
     getServices();
   }
 
-  void getServices({String? nameLike}) async {
+  Future<void> getServices({String? nameLike}) async {
+    if (!await _getStreamOfServices(name: nameLike).isEmpty) {
+      streamSubscription = _getStreamOfServices(name: nameLike).listen((listOfServicesEvent) {
+        if (_serviceController.isClosed) {
+          _serviceController = StreamController<List<Service>>.broadcast();
+        }
+
+        _serviceController.sink.add(listOfServicesEvent);
+      }, onError: (e, _) => print("Error adding listen of Stream of Services to Service controller: $e"));
+
+      return;
+    }
+
     if (_serviceController.isClosed) {
       _serviceController = StreamController<List<Service>>.broadcast();
     }
@@ -30,27 +47,27 @@ class ServiceBloc {
     _serviceController.sink.add(await _serviceRepository.getAllServices(nameLike: nameLike));
   }
 
-  void addService(Service service) async {
+  Future<void> addService(Service service) async {
     await _serviceRepository.createService(service);
     getServices();
   }
 
-  void updateService(Service service) async {
+  Future<void> updateService(Service service) async {
     await _serviceRepository.updateService(service);
     getServices();
   }
 
-  void softDeleteService(int id) async {
+  Future<void> softDeleteService(int id) async {
     await _serviceRepository.softDeleteService(id);
     getServices();
   }
 
-  void deleteService(int id) async {
+  Future<void> deleteService(int id) async {
     await _serviceRepository.deleteService(id);
     getServices();
   }
 
-  Future<void> runMethod(/*ServiceBloc serviceBloc, */CrudMenuItems crudMenuItem, Iterable<Object?>? positionalArguments/*, [Map<Symbol, Object?>? namedArguments]*/) async {
+  Future<void> runMethod(CrudMenuItems crudMenuItem, Iterable<Object?>? positionalArguments) async {
     switch (crudMenuItem) {
       case CrudMenuItems.create:
         addService(positionalArguments!.first as Service);

@@ -9,73 +9,69 @@ import 'package:work_schedule/view/widgets/common/action_yes_no_index_alert_dial
 class ServicesListWidget extends StatefulWidget {
   final ServiceBloc _serviceBloc;
 
-  const ServicesListWidget(this._serviceBloc, { Key? key }) : super(key: key);
+  const ServicesListWidget(this._serviceBloc, {Key? key}) : super(key: key);
 
   @override
   State<ServicesListWidget> createState() => _ServicesListWidgetState();
 }
 
 class _ServicesListWidgetState extends State<ServicesListWidget> {
-
   @override
   Widget build(BuildContext context) {
     return StreamBuilder(
         stream: widget._serviceBloc.services,
         builder: (BuildContext context, AsyncSnapshot<List<Service>> snapshot) {
           return _getServiceCardWidget(snapshot);
-        }
-    );
+        });
   }
 
   Widget _getServiceCardWidget(AsyncSnapshot<List<Service>> snapshot) {
     if (snapshot.hasData) {
       return snapshot.data!.isEmpty
-          ? Center(child: noServiceMessageWidget(),)
+          ? Center(
+              child: noServiceMessageWidget(),
+            )
           : ListView.builder(
-          itemCount: snapshot.data!.length,
-          itemBuilder: (BuildContext context, int index) {
-            Service service = snapshot.data![index];
-            return Card(
-              child: ListTile(
-                title: Text(
-                  service.name,
-                ),
-                trailing: PopupMenuButton<CrudMenuItems>(
-                  icon: const Icon(Icons.more_vert),
-                  itemBuilder: (BuildContext context) {
-                    return <PopupMenuEntry<CrudMenuItems>>[
-                      PopupMenuItem(
-                        value: CrudMenuItems.edit,
-                        child: Row(
-                          children: const [
-                            Icon(
-                              Icons.edit,
-                              color: Colors.green,
+              itemCount: snapshot.data!.length,
+              itemBuilder: (BuildContext context, int index) {
+                Service service = snapshot.data![index];
+                return Card(
+                  child: ListTile(
+                    title: Text(service.name),
+                    trailing: PopupMenuButton<CrudMenuItems>(
+                      icon: const Icon(Icons.more_vert),
+                      itemBuilder: (BuildContext context) {
+                        return <PopupMenuEntry<CrudMenuItems>>[
+                          PopupMenuItem(
+                            value: CrudMenuItems.edit,
+                            child: Row(
+                              children: const [
+                                Icon(
+                                  Icons.edit,
+                                  color: Colors.green,
+                                ),
+                                Text('Edit'),
+                              ],
                             ),
-                            Text('Edit'),
-                          ],
-                        ),
-                      ),
-                      PopupMenuItem(
-                          value: CrudMenuItems.delete,
-                          child: Row(
-                            children: const [
-                              Icon(
-                                Icons.delete,
-                                color: Colors.red,
-                              ),
-                              Text('Delete'),
-                            ],
-                          )
-                      ),
-                    ];
-                  },
-                  onSelected: (CrudMenuItems value) => actionPopUpItemSelected(context, value, service),
-                ),
-              ),
-            );
-          }
-      );
+                          ),
+                          PopupMenuItem(
+                              value: CrudMenuItems.delete,
+                              child: Row(
+                                children: const [
+                                  Icon(
+                                    Icons.delete,
+                                    color: Colors.red,
+                                  ),
+                                  Text('Delete'),
+                                ],
+                              )),
+                        ];
+                      },
+                      onSelected: (CrudMenuItems value) => actionPopUpItemSelected(context, value, service),
+                    ),
+                  ),
+                );
+              });
     } else {
       return Center(
         child: loadingData(),
@@ -87,11 +83,7 @@ class _ServicesListWidgetState extends State<ServicesListWidget> {
     String message = '';
 
     if (crudMenuItem == CrudMenuItems.edit) {
-      await Navigator.push(context,
-        MaterialPageRoute(
-            builder: (context) => ServiceAddPage(service: service)
-        ),
-      );
+      await Navigator.of(context).push(MaterialPageRoute(builder: (context) => ServiceAddPage(service: service)));
     } else if (crudMenuItem == CrudMenuItems.delete) {
       bool isDeleted = await showDialog(
         context: contextIn,

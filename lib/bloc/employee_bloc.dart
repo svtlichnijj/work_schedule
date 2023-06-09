@@ -7,7 +7,12 @@ import 'package:work_schedule/enums/crud_menu_items.dart';
 class EmployeeBloc {
   static final _employeeRepository = EmployeeRepository();
 
-  static StreamController<List<Employee>> _employeeController = StreamController<List<Employee>>.broadcast();
+  StreamController<List<Employee>> _employeeController = StreamController<List<Employee>>.broadcast();
+  late StreamSubscription<List<Employee>> streamSubscription;
+
+  Stream<List<Employee>> _getStreamOfEmployees({String? name}) {
+    return _employeeRepository.getStreamOfEmployees(name: name).asBroadcastStream();
+  }
 
   Stream<List<Employee>> get employees => _employeeController.stream;
 
@@ -16,6 +21,18 @@ class EmployeeBloc {
   }
 
   Future<void> getEmployees({String? nameLike}) async {
+    if (!await _getStreamOfEmployees(name: nameLike).isEmpty) {
+      streamSubscription = _getStreamOfEmployees(name: nameLike).listen((listOfEmployeesEvent) {
+        if (_employeeController.isClosed) {
+          _employeeController = StreamController<List<Employee>>.broadcast();
+        }
+
+        _employeeController.sink.add(listOfEmployeesEvent);
+      }, onError: (e, _) => print("Error adding listen of Stream of Employees to Employee controller: $e"));
+
+      return;
+    }
+
     if (_employeeController.isClosed) {
       _employeeController = StreamController<List<Employee>>.broadcast();
     }

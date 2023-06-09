@@ -1,4 +1,5 @@
 import 'package:work_schedule/data/models/employee.dart';
+import 'package:work_schedule/data/providers/firebase/cloud_firestore/employee_cfs_collection.dart';
 import 'package:work_schedule/data/providers/sqflite/employee_dao.dart';
 import 'package:work_schedule/data/repository/mixins/foreign_repository.dart';
 
@@ -13,19 +14,45 @@ class EmployeeRepository with ForeignRepository {
   @override
   String get foreignKeyColumnName => columnSpecialtyId;
 
-  final employeeDao = EmployeeDao();
+  final EmployeeDao _employeeDao = EmployeeDao();
+  final EmployeeCfsCollection _employeeCfsCollection = EmployeeCfsCollection();
 
-  Future getAllEmployees({String? nameLike}) => employeeDao.fetchEmployeesWithSpecialties(nameLike: nameLike);
+  Stream<List<Employee>> getStreamOfEmployees({String? name}) {
+    return _employeeCfsCollection.getStreamOfEmployees(name: name);
+  }
 
-  Future getEmployee(int employeeId) => employeeDao.getEmployee(employeeId);
+  Future<List<Employee>> getAllEmployees({String? nameLike}) async {
+    return await _employeeCfsCollection.getEmployees(name: nameLike);
+    // return await _employeeDao.fetchEmployeesWithSpecialties(nameLike: nameLike);
+  }
 
-  Future getEmployeeWithSpecialty(int employeeId) => employeeDao.getEmployeeWithSpecialty(employeeId);
+  Future<Employee> getEmployee(int employeeId) async {
+    return await _employeeCfsCollection.getEmployee(employeeId);
+    // return await _employeeDao.getEmployee(employeeId);
+  }
 
-  Future createEmployee(Employee employee) => employeeDao.insertEmployee(employee);
+  Future<Employee> getEmployeeWithSpecialty(int employeeId) async {
+    return await _employeeCfsCollection.getEmployee(employeeId);
+    // return await _employeeDao.getEmployeeWithSpecialty(employeeId);
+  }
 
-  Future updateEmployee(Employee employee) => employeeDao.updateEmployee(employee);
+  Future<int> createEmployee(Employee employee) async {
+    return await _employeeCfsCollection.insertEmployee(employee);
+    // return await _employeeDao.insertEmployee(employee);
+  }
 
-  Future softDeleteEmployee(int employeeId) => employeeDao.softDeleteEmployee(employeeId);
+  Future<int> updateEmployee(Employee employee) async {
+    return await _employeeCfsCollection.updateEmployee(employee);
+    // return await _employeeDao.updateEmployee(employee);
+  }
 
-  Future deleteEmployee(int employeeId) => employeeDao.deleteEmployee(employeeId);
+  Future<void> softDeleteEmployee(int employeeId) async {
+    return await _employeeCfsCollection.softDeleteEmployee(employeeId);
+    // return await _employeeDao.softDeleteEmployee(employeeId);
+  }
+
+  Future<void> deleteEmployee(int employeeId) async {
+    return await _employeeCfsCollection.deleteEmployee(employeeId);
+    // return await _employeeDao.deleteEmployee(employeeId);
+  }
 }

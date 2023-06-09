@@ -14,7 +14,13 @@ class Specialty extends Model {
     Specialty specialty = Specialty(
       name: map[SpecialtyRepository.columnName],
     );
-    specialty._id = map[SpecialtyRepository.columnId];
+    dynamic specialtyId = map[SpecialtyRepository.columnId];
+
+    if (specialtyId.runtimeType != int) {
+      specialtyId = int.parse(map[SpecialtyRepository.columnId]);
+    }
+
+    specialty._id = specialtyId;
 
     return specialty;
   }

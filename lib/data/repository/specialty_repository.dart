@@ -1,4 +1,5 @@
 import 'package:work_schedule/data/models/specialty.dart';
+import 'package:work_schedule/data/providers/firebase/cloud_firestore/specialty_cfs_collection.dart';
 import 'package:work_schedule/data/providers/sqflite/specialty_dao.dart';
 import 'package:work_schedule/data/repository/mixins/foreign_repository.dart';
 
@@ -9,17 +10,40 @@ class SpecialtyRepository with ForeignRepository {
   @override
   String get joinAlias => 'specialty';
 
-  final SpecialtyDao specialtyDao = SpecialtyDao();
+  final SpecialtyDao _specialtyDao = SpecialtyDao();
+  final SpecialtyCfsCollection _specialtyCfsCollection = SpecialtyCfsCollection();
 
-  Future getAllSpecialties({String? nameLike}) => specialtyDao.getSpecialties(nameLike: nameLike);
+  Stream<List<Specialty>> getStreamOfSpecialties({String? name}) {
+    return _specialtyCfsCollection.getStreamOfSpecialties(name: name);
+  }
 
-  Future getSpecialty(int specialtyId) => specialtyDao.getSpecialty(specialtyId);
+  Future<List<Specialty>> getAllSpecialties({String? nameLike}) async {
+    return await _specialtyCfsCollection.getSpecialties(name: nameLike);
+    // return await _specialtyDao.getSpecialties(nameLike: nameLike);
+  }
 
-  Future createSpecialty(Specialty specialty) => specialtyDao.upsertSpecialty(specialty);
+  Future<Specialty> getSpecialty(int specialtyId) async {
+    return await _specialtyCfsCollection.getSpecialty(specialtyId);
+    // return await _specialtyDao.getSpecialty(specialtyId);
+  }
 
-  Future updateSpecialty(Specialty specialty) => specialtyDao.upsertSpecialty(specialty);
+  Future<String> createSpecialty(Specialty specialty) async {
+    return _specialtyCfsCollection.insertSpecialty(specialty);
+    // return await _specialtyDao.upsertSpecialty(specialty);
+  }
 
-  Future softDeleteSpecialty(int specialtyId) => specialtyDao.softDeleteSpecialty(specialtyId);
+  Future<Specialty> updateSpecialty(Specialty specialty) async {
+    return _specialtyCfsCollection.updateSpecialty(specialty);
+    // return await _specialtyDao.upsertSpecialty(specialty);
+  }
 
-  Future deleteSpecialty(int specialtyId) => specialtyDao.deleteSpecialty(specialtyId);
+  Future<void> softDeleteSpecialty(int specialtyId) async {
+    return await _specialtyCfsCollection.softDeleteSpecialty(specialtyId);
+    // return await _specialtyDao.softDeleteSpecialty(specialtyId);
+  }
+
+  Future<void> deleteSpecialty(int specialtyId) async {
+    return await _specialtyCfsCollection.deleteSpecialty(specialtyId);
+    // return await _specialtyDao.deleteSpecialty(specialtyId);
+  }
 }

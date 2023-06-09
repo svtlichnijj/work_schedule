@@ -146,4 +146,10 @@ class _ServiceAddWidgetState extends State<ServiceAddWidget> {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(successSnackMessage)));
     }
   }
+
+  @override
+  dispose() {
+    _serviceBloc.dispose();
+    super.dispose();
+  }
 }

@@ -28,12 +28,9 @@ class _ServicesListTabState extends State<ServicesListTab> {
           ),
           ExpandableActionButton(
             icon: const Icon(Icons.add),
-            onPressed: () async => await Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => const ServiceAddPage(service: null)
-              ),
-            ),
+            onPressed: () async => await Navigator.of(context).push(MaterialPageRoute(
+                builder: (context) => const ServiceAddPage(service: null)
+            )),
           ),
         ],
       ),
@@ -55,14 +52,10 @@ class _ServicesListTabState extends State<ServicesListTab> {
                 height: 150,
                 decoration: const BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(10.0),
-                        topRight: Radius.circular(10.0)
-                    ),
+                    borderRadius: BorderRadius.only(topLeft: Radius.circular(10.0), topRight: Radius.circular(10.0)),
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.only(
-                      left: 15, top: 25.0, right: 15, bottom: 30),
+                  padding: const EdgeInsets.only(left: 15, top: 25.0, right: 15, bottom: 30),
                   child: ListView(
                     children: <Widget>[
                       Row(

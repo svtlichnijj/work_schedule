@@ -10,7 +10,7 @@ import 'package:work_schedule/view/widgets/common/text_container.dart';
 class EmployeeAddWidget extends StatefulWidget {
   final Employee? employee;
 
-  const EmployeeAddWidget({ Key? key, required this.employee }) : super(key: key);
+  const EmployeeAddWidget({Key? key, required this.employee}) : super(key: key);
 
   @override
   State<EmployeeAddWidget> createState() => _EmployeeAddWidgetState();
@@ -44,8 +44,9 @@ class _EmployeeAddWidgetState extends State<EmployeeAddWidget> {
           );
         } else {
           return const Center(
-              child: CircularProgressIndicator(backgroundColor: Colors.blueAccent,)
-          );
+              child: CircularProgressIndicator(
+            backgroundColor: Colors.blueAccent,
+          ));
         }
       },
     );
@@ -69,15 +70,15 @@ class _EmployeeAddWidgetState extends State<EmployeeAddWidget> {
                 String dialogContext = 'the continuation of the creation of the Employee';
 
                 if (!_isAddingEmployee) {
-                  dialogContext = 'continuing to edit ${_employeeUpserting.name} (${_employeeUpserting.specialty.name})';
+                  dialogContext =
+                      'continuing to edit ${_employeeUpserting.name} (${_employeeUpserting.specialty.name})';
                 }
 
                 return ActionYesNoIndexAlertDialog(
                     content: 'Are you sure you want to cancel $dialogContext ?',
                     falseText: 'Stay',
                     trueText: 'Leave',
-                    callback: (isApprove) => {}
-                );
+                    callback: (isApprove) => {});
               },
             );
           }
@@ -87,68 +88,73 @@ class _EmployeeAddWidgetState extends State<EmployeeAddWidget> {
         child: Column(
           children: <Widget>[
             Expanded(
-                child: ListView(
-                    children: [
-                      TextFormField(
-                        initialValue: _employeeUpserting.name,
-                        decoration: const InputDecoration(
-                          label: Text('Name'),
-                        ),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter Name';
-                          }
+                child: ListView(children: [
+              TextFormField(
+                initialValue: _employeeUpserting.name,
+                decoration: const InputDecoration(
+                  label: Text('Name'),
+                ),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Please enter Name';
+                  }
 
-                          return null;
-                        },
-                        onChanged: (String? value) {
-                          setState(() {
-                            _employeeUpserting.name = value!;
-                          });
-                        },
-                        onSaved: (String? value) {
-                          _employeeUpserting.name = value!;
-                        },
-                      ),
-                      DropdownButtonFormField(
-                        value: _employeeUpserting.specialty.id != Model.idForCreating ? _employeeUpserting.specialty.id : null,
-                        items: specialties.map<DropdownMenuItem<int>>((Specialty specialty) {
-                          return DropdownMenuItem<int>(
-                            value: specialty.id,
-                            child: Text(specialty.name),
-                          );
-                        }).toList(),
-                        decoration: const InputDecoration(
-                          label: Text('Specialty'),
-                        ),
-                        validator: (value) {
-                          if (value == null) {
-                            return 'Please choice Specialty';
-                          }
+                  return null;
+                },
+                onChanged: (String? value) {
+                  setState(() {
+                    _employeeUpserting.name = value!;
+                  });
+                },
+                onSaved: (String? value) {
+                  _employeeUpserting.name = value!;
+                },
+              ),
+              DropdownButtonFormField(
+                value: _employeeUpserting.specialty.id != Model.idForCreating ? _employeeUpserting.specialty.id : null,
+                items: specialties.map<DropdownMenuItem<int>>((Specialty specialty) {
+                  return DropdownMenuItem<int>(
+                    value: specialty.id,
+                    child: Text(specialty.name),
+                  );
+                }).toList(),
+                decoration: const InputDecoration(
+                  label: Text('Specialty'),
+                ),
+                validator: (int? value) {
+                  if (value == null) {
+                    return 'Please choice Specialty';
+                  }
 
-                          return null;
-                        },
-                        onChanged: (int? value) {
-                          setState(() {
-                            _employeeUpserting.setSpecialtyId(value!);
-                          });
-                        },
-                        onSaved: (int? value) {
-                          _employeeUpserting.setSpecialtyFull(value!);
-                        },
-                      ),
-                    ])
-            ),
-            ElevatedButton(
-              onPressed: () async {
-                if (_formKey.currentState!.validate()) {
-                  _formKey.currentState?.save();
-                  _showSnackBar(context, 'Processing Data');
-                  _upsertEmployee(context);
-                }
-              },
-              child: Text(
-                _isAddingEmployee ? 'Add employee' : 'Edit employee',
+                  if (!specialties.any((specialty) => specialty.id == value)) {
+                    return 'Please choice correct Specialty';
+                  }
+
+                  return null;
+                },
+                onChanged: (int? value) {
+                  setState(() {
+                    _employeeUpserting.setSpecialtyId(value!);
+                  });
+                },
+                onSaved: (int? value) {
+                  _employeeUpserting.specialty = specialties.firstWhere((specialty) => specialty.id == value);
+                },
+              ),
+            ])),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 45.0),
+              child: ElevatedButton(
+                onPressed: () async {
+                  if (_formKey.currentState!.validate()) {
+                    _formKey.currentState?.save();
+                    _showSnackBar(context, 'Processing Data');
+                    await _upsertEmployee(context);
+                  }
+                },
+                child: Text(
+                  _isAddingEmployee ? 'Add employee' : 'Edit employee',
+                ),
               ),
             ),
           ],
@@ -174,14 +180,13 @@ class _EmployeeAddWidgetState extends State<EmployeeAddWidget> {
   }
 
   void _showSnackBar(BuildContext context, String text) {
-    final snackBar = SnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(text),
       duration: const Duration(seconds: 5),
-    );
-    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+    ));
   }
 
-  _upsertEmployee(BuildContext context) async {
+  Future<void> _upsertEmployee(BuildContext context) async {
     int employeeIdOrUpdateCount;
     EmployeeRepository employeeRepository = EmployeeRepository();
     String successSnackMessage = '';
