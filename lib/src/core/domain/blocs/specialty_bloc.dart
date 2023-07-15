@@ -81,5 +81,6 @@ class SpecialtyBloc {
 
   dispose() {
     _specialtyController.close();
+    streamSubscription.cancel();
   }
 }

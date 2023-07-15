@@ -29,7 +29,7 @@ class TextContainer extends StatelessWidget {
           textError.toString(),
           textAlign: TextAlign.center,
           style: TextStyle(
-            color: Theme.of(context).errorColor,
+            color: Theme.of(context).colorScheme.error,
             fontSize: 18.0,
           ),
         )
@@ -41,7 +41,7 @@ class TextContainer extends StatelessWidget {
       Center(
         child: Icon(
           iconData,
-          color: Theme.of(context).errorColor,
+          color: Theme.of(context).colorScheme.error,
           size: 60,
         ),
       ),

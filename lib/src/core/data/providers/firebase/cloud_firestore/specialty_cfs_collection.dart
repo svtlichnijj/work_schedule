@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-
+import 'package:work_schedule/src/core/data/models/model.dart';
 import 'package:work_schedule/src/core/data/models/specialty.dart';
 import 'package:work_schedule/src/core/data/providers/firebase/cloud_firestore/mixins/soft_delete_firestore.dart';
 import 'package:work_schedule/src/core/data/providers/firebase/cloud_firestore/work_schedule_firestore_collection.dart';
@@ -32,14 +32,19 @@ class SpecialtyCfsCollection extends WorkScheduleFirestoreCollection {
     }
   }
 
-  Future<String> insertSpecialty(Specialty specialty) async {
+  Future<int> insertSpecialty(Specialty specialty) async {
     String specialtyKey = toSnakeCase(specialty.name);
-    _specialtyCollection
-        .doc(specialtyKey)
-        .set(mergeDefaultDeleteAtColumn(specialty.toMap()))
-        .onError((e, _) => print("Error inserting Specialty document: $e"));
+    _specialtyCollection.doc(specialtyKey).set(mergeDefaultDeleteAtColumn(specialty.toMap()));
+    int specialtyId = Model.idForCreating;
 
-    return specialtyKey;
+    while (specialtyId == Model.idForCreating) {
+      await Future.delayed(const Duration(seconds: 3));
+      specialtyId = await _specialtyCollection.doc(specialtyKey).get().then(
+          (DocumentSnapshot<Map<String, dynamic>> specialtySnapshot) =>
+              Specialty.fromMap(specialtySnapshot.data() ?? specialty.toMap()).id);
+    }
+
+    return specialtyId;
   }
 
   Future<void> insertBatchSpecialties(Set<Specialty> specialties) async {
@@ -119,35 +124,28 @@ class SpecialtyCfsCollection extends WorkScheduleFirestoreCollection {
         .where(SpecialtyRepository.columnId, isEqualTo: specialty.id)
         .get()
         .then((specialtySnapshot) => specialtySnapshot.docs.first.id);
-    _specialtyCollection
-        .doc(docId)
-        .update(specialty.toMap())
-        .onError((e, _) => print("Error update Specialty document: $e"));
+    _specialtyCollection.doc(docId).update(specialty.toMap());
 
     return specialty;
   }
 
-  softDeleteSpecialty(int specialtyId) async {
+  Future<void> softDeleteSpecialty(int specialtyId) async {
     final QuerySnapshot specialtySnapshot =
         await _specialtyCollection.where(SpecialtyRepository.columnId, isEqualTo: specialtyId).limit(1).get();
 
     if (specialtySnapshot.docs.isNotEmpty) {
       _specialtyCollection
           .doc(toSnakeCase(specialtySnapshot.docs.first.id))
-          .update({SoftDeleteFirestore.columnDeletedAt: Timestamp.now()}).onError(
-              (e, _) => print("Error soft delete Specialty document: $e"));
+          .update({SoftDeleteFirestore.columnDeletedAt: Timestamp.now()});
     }
   }
 
-  deleteSpecialty(int specialtyId) async {
+  Future<void> deleteSpecialty(int specialtyId) async {
     final QuerySnapshot specialtySnapshot =
         await _specialtyCollection.where(SpecialtyRepository.columnId, isEqualTo: specialtyId).limit(1).get();
 
     if (specialtySnapshot.docs.isNotEmpty) {
-      _specialtyCollection
-          .doc(toSnakeCase(specialtySnapshot.docs.first.id))
-          .delete()
-          .onError((e, _) => print("Error delete Specialty document: $e"));
+      _specialtyCollection.doc(toSnakeCase(specialtySnapshot.docs.first.id)).delete();
     }
   }
 }

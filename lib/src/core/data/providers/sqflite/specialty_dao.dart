@@ -111,7 +111,7 @@ class SpecialtyDao extends WorkScheduleSqfliteDao {
     ));
 
     if (count == 0) {
-      specialtyMap[SpecialtyRepository.columnId] = await db.insert(tableName, specialtyMap);
+      specialtyMap[SpecialtyRepository.columnId] = await insertSpecialty(specialty);
       specialty = Specialty.fromMap(specialtyMap);
     } else {
       await db.update(

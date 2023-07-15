@@ -7,6 +7,8 @@ class EditTextAlertDialog extends StatelessWidget {
   final String cancelText;
   final String submitText;
   final Function(String text) callback;
+  final bool autoClose;
+  final bool processing;
 
   const EditTextAlertDialog({
     Key? key,
@@ -15,24 +17,23 @@ class EditTextAlertDialog extends StatelessWidget {
     this.textIn = '',
     this.cancelText = 'Cancel',
     this.submitText = 'Submit',
-    required this.callback
+    required this.callback,
+    this.autoClose = true,
+    this.processing = false,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    String callbackText = '';
+    TextEditingController textEditingController = TextEditingController(text: textIn);
 
     return AlertDialog(
       title: Text(title),
       content: TextField(
-        controller: TextEditingController()..text = textIn,
+        controller: textEditingController,
         autofocus: true,
         decoration: InputDecoration(
-            labelText: label,
+          labelText: label,
         ),
-        onChanged: (value) {
-          callbackText = value;
-        },
       ),
       actions: <Widget>[
         TextButton(
@@ -44,10 +45,10 @@ class EditTextAlertDialog extends StatelessWidget {
         ),
         TextButton(
           onPressed: () {
-            callback(callbackText);
-            Navigator.pop(context, callbackText);
+            callback(textEditingController.text);
+            if (autoClose) Navigator.pop(context, textEditingController.text);
           },
-          child: Text(submitText),
+          child: processing ? const CircularProgressIndicator() : Text(submitText),
         ),
       ],
     );
