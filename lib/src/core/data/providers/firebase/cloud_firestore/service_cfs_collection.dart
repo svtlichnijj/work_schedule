@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-
+import 'package:work_schedule/src/core/data/models/model.dart';
 import 'package:work_schedule/src/core/data/models/service.dart';
 import 'package:work_schedule/src/core/data/providers/firebase/cloud_firestore/mixins/soft_delete_firestore.dart';
 import 'package:work_schedule/src/core/data/providers/firebase/cloud_firestore/work_schedule_firestore_collection.dart';
@@ -40,14 +40,19 @@ class ServiceCfsCollection extends WorkScheduleFirestoreCollection {
     }
   }
 
-  Future<String> insertService(Service service) async {
+  Future<int> insertService(Service service) async {
     String serviceKey = toSnakeCase(service.name);
-    _serviceCollection
-        .doc(serviceKey)
-        .set(mergeDefaultDeleteAtColumn(service.toMap()))
-        .onError((e, _) => print("Error inserting Service document: $e"));
+    _serviceCollection.doc(serviceKey).set(mergeDefaultDeleteAtColumn(service.toMap()));
+    int serviceId = Model.idForCreating;
 
-    return serviceKey;
+    while (serviceId == Model.idForCreating) {
+      await Future.delayed(const Duration(seconds: 3));
+      serviceId = await _serviceCollection.doc(serviceKey).get().then(
+          (DocumentSnapshot<Map<String, dynamic>> serviceSnapshot) =>
+              Service.fromMap(serviceSnapshot.data() ?? service.toMap()).id);
+    }
+
+    return serviceId;
   }
 
   Future<void> insertBatchServices(Set<Service> services) async {
@@ -96,6 +101,14 @@ class ServiceCfsCollection extends WorkScheduleFirestoreCollection {
             .toList());
   }
 
+  Stream<QuerySnapshot<Map<String, dynamic>>> getStreamOfSnapshots(
+      {String? name, int? limitIn = 100, String? orderByIn = 'id DESC'}) async* {
+    Query<Map<String, dynamic>> serviceStreamCollection =
+        prepareServiceCollectionQuery(name: name, limitIn: limitIn, orderByIn: orderByIn);
+
+    yield* serviceStreamCollection.snapshots();
+  }
+
   Stream<List<Service>> getStreamOfServices({String? name, int? limitIn = 100, String? orderByIn = 'id DESC'}) async* {
     Query<Map<String, dynamic>> serviceStreamCollection =
         prepareServiceCollectionQuery(name: name, limitIn: limitIn, orderByIn: orderByIn);
@@ -108,40 +121,44 @@ class ServiceCfsCollection extends WorkScheduleFirestoreCollection {
         .toList());
   }
 
-  Future<String> updateService(Service service) async {
+  Future<Service> updateService(Service service) async {
     final String docId = await _serviceCollection
         .where(ServiceRepository.columnId, isEqualTo: service.id)
         .get()
         .then((serviceSnapshot) => serviceSnapshot.docs.first.id);
-    _serviceCollection
-        .doc(docId)
-        .update(service.toMap())
-        .onError((e, _) => print("Error updating Service document: $e"));
+    _serviceCollection.doc(docId).update(service.toMap());
 
-    return docId;
+    return service;
   }
 
-  softDeleteService(int serviceId) async {
+  Future<void> softDeleteService(int serviceId) async {
     final QuerySnapshot serviceSnapshot =
         await _serviceCollection.where(ServiceRepository.columnId, isEqualTo: serviceId).limit(1).get();
 
     if (serviceSnapshot.docs.isNotEmpty) {
       _serviceCollection
           .doc(toSnakeCase(serviceSnapshot.docs.first.id))
-          .update({SoftDeleteFirestore.columnDeletedAt: FieldValue.serverTimestamp()}).onError(
-              (e, _) => print("Error soft delete Service document: $e"));
+          .update({SoftDeleteFirestore.columnDeletedAt: FieldValue.serverTimestamp()});
     }
   }
 
-  deleteService(int serviceId) async {
+  Future<void> softUndeleteService(int serviceId) async {
     final QuerySnapshot serviceSnapshot =
         await _serviceCollection.where(ServiceRepository.columnId, isEqualTo: serviceId).limit(1).get();
 
     if (serviceSnapshot.docs.isNotEmpty) {
       _serviceCollection
           .doc(toSnakeCase(serviceSnapshot.docs.first.id))
-          .delete()
-          .onError((e, _) => print("Error delete Service document: $e"));
+          .update({SoftDeleteFirestore.columnDeletedAt: null});
+    }
+  }
+
+  Future<void> deleteService(int serviceId) async {
+    final QuerySnapshot serviceSnapshot =
+        await _serviceCollection.where(ServiceRepository.columnId, isEqualTo: serviceId).limit(1).get();
+
+    if (serviceSnapshot.docs.isNotEmpty) {
+      _serviceCollection.doc(toSnakeCase(serviceSnapshot.docs.first.id)).delete();
     }
   }
 }

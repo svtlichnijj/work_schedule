@@ -5,10 +5,10 @@ class Specialty extends Model {
   int _id = Model.idForCreating;
 
   @override
-  get id => _id;
+  int get id => _id;
   String name;
 
-  Specialty({ required this.name });
+  Specialty({required this.name});
 
   factory Specialty.fromMap(Map<String, dynamic> map) {
     Specialty specialty = Specialty(
@@ -48,15 +48,12 @@ class Specialty extends Model {
     return map;
   }
 
+  bool isEqualsSpecialties(Specialty other) {
+    return identical(this, other) || runtimeType == other.runtimeType && _id == other.id && name == other.name;
+  }
+
   @override
   String toString() {
     return 'Specialty{hashCode: $hashCode, id: $_id, name: $name}';
-  }
-
-  bool isEqualsSpecialties(Specialty other) {
-    return identical(this, other)
-        || runtimeType == other.runtimeType
-            && _id == other.id
-            && name == other.name;
   }
 }

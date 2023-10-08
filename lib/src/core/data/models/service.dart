@@ -5,11 +5,11 @@ class Service extends Model {
   int _id = Model.idForCreating;
 
   @override
-  get id => _id;
+  int get id => _id;
   String name;
   Duration duration;
 
-  Service({ required this.name, required this.duration });
+  Service({required this.name, required this.duration});
 
   factory Service.fromMap(Map<String, dynamic> map) {
     Service service = Service(
@@ -36,11 +36,8 @@ class Service extends Model {
   }
 
   bool isEqualsServices(Service other) {
-    return identical(this, other)
-        || runtimeType == other.runtimeType
-            && _id == other.id
-            && name == other.name
-            && duration == other.duration;
+    return identical(this, other) ||
+        runtimeType == other.runtimeType && _id == other.id && name == other.name && duration == other.duration;
   }
 
   @override

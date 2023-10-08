@@ -1,5 +1,4 @@
 import 'package:sqflite/sqflite.dart';
-
 import 'package:work_schedule/src/core/data/models/service.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/mixins/soft_delete_sql.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/work_schedule_sqflite_dao.dart';
@@ -111,15 +110,17 @@ class ServiceDao extends WorkScheduleSqfliteDao {
     return Service.fromMap(map.last);
   }
 
-  Future<int> updateService(Service service) async {
+  Future<Service> updateService(Service service) async {
     final db = await _instance.database;
 
-    return await db.update(
+    await db.update(
       tableName,
       service.toMap(),
       where: '${ServiceRepository.columnId} = ?',
       whereArgs: [service.id],
     );
+
+    return service;
   }
 
   Future<void> softDeleteService(int serviceId) async {

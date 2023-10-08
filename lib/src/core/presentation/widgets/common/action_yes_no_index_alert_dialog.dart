@@ -33,12 +33,15 @@ class ActionYesNoIndexAlertDialog extends StatelessWidget {
           },
           child: Text(falseText),
         ),
-        TextButton(
-          onPressed: () {
-            callback(true);
-            if (autoClose) Navigator.pop(context, true);
-          },
-          child: processing ? const CircularProgressIndicator() : Text(trueText),
+        SizedBox(
+          height: 51,
+          child: TextButton(
+            onPressed: () {
+              callback(true);
+              if (autoClose) Navigator.pop(context, true);
+            },
+            child: processing ? const CircularProgressIndicator() : Text(trueText),
+          ),
         ),
       ],
     );

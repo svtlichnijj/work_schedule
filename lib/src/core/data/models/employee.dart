@@ -7,7 +7,7 @@ class Employee extends Model {
   int _id = Model.idForCreating;
 
   @override
-  get id => _id;
+  int get id => _id;
   String name;
   int _specialtyId = Model.idForCreating;
   Specialty specialty;
@@ -94,12 +94,6 @@ class Employee extends Model {
     return map;
   }
 
-  @override
-  String toString() {
-    return 'Employee{hashCode: $hashCode, id: $_id, name: $name, '
-        'specialtyHashCode: ${specialty.hashCode}, specialty: ${specialty.name}, specialtyId: ${specialty.id}}';
-  }
-
   bool isEqualsEmployees(Employee other) {
     return identical(this, other) ||
         runtimeType == other.runtimeType &&
@@ -113,5 +107,11 @@ class Employee extends Model {
     specialtyMap[SpecialtyRepository.columnId] = specialtyId;
     specialty = Specialty.fromMap(specialtyMap);
     _specialtyId = specialtyId;
+  }
+
+  @override
+  String toString() {
+    return 'Employee{hashCode: $hashCode, id: $_id, name: $name, specialtyHashCode: ${specialty.hashCode}, '
+        'specialty: ${specialty.name}, specialtyId: ${specialty.id}}';
   }
 }

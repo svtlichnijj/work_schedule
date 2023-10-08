@@ -19,8 +19,9 @@ class SpecialtiesListCubit extends Cubit<SpecialtiesListState> {
 
   void startListening({String? nameLike}) async {
     if (!await _getStreamOfSpecialties(name: nameLike).isEmpty) {
+      emit(const SpecialtiesListLoading());
       _streamSubscription = _getStreamOfSpecialties(name: nameLike).listen((listOfSpecialtiesEvent) {
-        _emitListOfSpecialties(listOfSpecialtiesEvent);
+        emit(SpecialtiesListLoaded(listOfSpecialtiesEvent));
       });
     } else {
       await getSpecialtiesList(nameLike);
@@ -29,15 +30,12 @@ class SpecialtiesListCubit extends Cubit<SpecialtiesListState> {
 
   Future<void> getSpecialtiesList(String? nameLike) async {
     try {
-      _emitListOfSpecialties(await _specialtyRepository.getAllSpecialties(nameLike: nameLike));
+      emit(const SpecialtiesListLoading());
+      List<Specialty> listOfSpecialties = await _specialtyRepository.getAllSpecialties(nameLike: nameLike);
+      emit(SpecialtiesListLoaded(listOfSpecialties));
     } catch (_) {
       emit(const SpecialtiesListError('Can\'t get specialties'));
     }
-  }
-
-  void _emitListOfSpecialties(List<Specialty> listOfSpecialties) {
-    emit(const SpecialtiesListLoading());
-    emit(SpecialtiesListLoaded(listOfSpecialties));
   }
 
   @override

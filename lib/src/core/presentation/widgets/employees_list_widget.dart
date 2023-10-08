@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import 'package:work_schedule/src/core/data/models/employee.dart';
 import 'package:work_schedule/src/core/domain/blocs/employee_bloc.dart';
 import 'package:work_schedule/src/core/presentation/pages/employee_add_page.dart';
@@ -97,7 +96,7 @@ class _EmployeesListWidgetState extends State<EmployeesListWidget> {
                                       ScaffoldMessenger.of(context)
                                         ..hideCurrentSnackBar()
                                         ..showSnackBar(SnackBar(
-                                          content: Text('You deleted service ${employee.toString()}'),
+                                          content: Text('You deleted employee ${employee.toString()}'),
                                           duration: const Duration(seconds: 5),
                                         ));
                                     }

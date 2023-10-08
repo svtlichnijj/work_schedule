@@ -26,37 +26,42 @@ class _SpecialtiesListTabState extends State<SpecialtiesListTab> {
         ),
       ],
       child: Scaffold(
-          body: const SpecialtiesListWidget(),
-          floatingActionButton: BlocConsumer<SpecialtyCubit, SpecialtyState>(
-            listener: (context, state) {
-              if (state is SpecialtyStateMessage) {
-                _showSnackBar(context, state.message);
-              } else if (state is SpecialtyCreateSuccess) {
-                _showSnackBar(context, 'Created specialty with id #${state.specialtyId.toString()}');
-              }
-            },
-            builder: (specialtyContext, specialtyState) {
-              return FloatingActionButton(
-                child: const Icon(Icons.add),
-                onPressed: () {
-                  showDialog<String>(
-                      context: context,
-                      builder: (_) {
-                        return BlocProvider.value(
-                            value: specialtyContext.read<SpecialtyCubit>(),
-                            child: BlocBuilder<SpecialtyCubit, SpecialtyState>(builder: (context, state) {
-                              return EditTextAlertDialog(
-                                title: 'Create specialty',
-                                label: 'Specialty',
-                                submitText: 'Create',
-                                callback: (text) => _insertSpecialty(context, text),
-                              );
-                            }));
-                      });
-                },
-              );
-            },
-          )),
+        body: const SpecialtiesListWidget(),
+        floatingActionButton: BlocConsumer<SpecialtyCubit, SpecialtyState>(
+          listener: (context, state) {
+            if (state is SpecialtyStateMessage) {
+              _showSnackBar(context, state.message);
+            } else if (state is SpecialtyCreateSuccess) {
+              _showSnackBar(context, 'Created specialty with id #${state.specialtyId.toString()}');
+            }
+          },
+          builder: (specialtyContext, specialtyState) {
+            return FloatingActionButton(
+              child: const Icon(Icons.add),
+              onPressed: () {
+                showDialog<String>(
+                  context: context,
+                  builder: (_) {
+                    return BlocProvider.value(
+                      value: specialtyContext.read<SpecialtyCubit>(),
+                      child: BlocBuilder<SpecialtyCubit, SpecialtyState>(
+                        builder: (context, state) {
+                          return EditTextAlertDialog(
+                            title: 'Create specialty',
+                            label: 'Specialty',
+                            submitText: 'Create',
+                            callback: (text) => _insertSpecialty(context, text),
+                          );
+                        },
+                      ),
+                    );
+                  },
+                );
+              },
+            );
+          },
+        ),
+      ),
     );
   }
 

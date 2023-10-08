@@ -12,8 +12,9 @@ Future<void> main() async {
 
 class MainApp extends StatelessWidget {
   MainApp({Key? key}) : super(key: key);
-  final Future<FirebaseApp> _fbApp = Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform,)
-      .then((FirebaseApp fbApp) async {
+  final Future<FirebaseApp> _fbApp = Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  ).then((FirebaseApp fbApp) async {
     await WorkScheduleFirestoreCollection().onCreate();
 
     return fbApp;
@@ -24,19 +25,19 @@ class MainApp extends StatelessWidget {
     return MaterialApp(
       // debugShowCheckedModeBanner: false,
       home: FutureBuilder(
-          future: _fbApp,
-          builder: (BuildContext context, AsyncSnapshot<FirebaseApp> snapshot) {
-            if (snapshot.hasError) {
-              print('You have an error! ${snapshot.error.toString()}');
-              return Text('Something went wrong with FirebaseApp! Error: ${snapshot.error.toString()}');
-            } else if (snapshot.hasData) {
-              return const Navigation();
-            } else {
-              return const Center(
-                child: CircularProgressIndicator(),
-              );
-            }
+        future: _fbApp,
+        builder: (BuildContext context, AsyncSnapshot<FirebaseApp> snapshot) {
+          if (snapshot.hasError) {
+            print('You have an error! ${snapshot.error.toString()}');
+            return Text('Something went wrong with FirebaseApp! Error: ${snapshot.error.toString()}');
+          } else if (snapshot.hasData) {
+            return const Navigation();
+          } else {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
           }
+        },
       ),
       theme: ThemeData(
         useMaterial3: true,
