@@ -18,7 +18,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"
+  sdk: ">=3.2.0 <4.0.0"
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -35,20 +35,24 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.2
 
-  table_calendar: ^3.0.8
+  table_calendar: ^3.1.2
   sqflite: ^2.2.0+3
   path: ^1.8.2
-  equatable: ^2.0.0
-  firebase_core: ^2.4.1
-  cloud_firestore: ^4.3.1
+  equatable: ^2.0.5
+  firebase_core: ^3.8.0
+  cloud_firestore: ^5.5.0
   bloc_concurrency: ^0.2.2
   flutter_bloc: ^8.1.3
 
   # ToDo remove
   # example
   calendar_view: ^1.0.0
-  intl: ^0.17.0 # for calendar_view/extension.dart
+  intl: ^0.19.0 # for calendar_view/extension.dart
   flutter_colorpicker: ^1.0.3 # for calendar_view/extension.dart
+
+  freezed_annotation: ^2.4.0
+  #  freezed_annotation: ^3.1.0
+  json_annotation: ^4.9.0
 
 dev_dependencies:
   flutter_test:
@@ -60,6 +64,10 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^2.0.0
+  build_runner: ^2.4.13
+  freezed: ^2.5.7
+  #  freezed: ^3.0.0-0.0.dev
+  json_serializable: ^6.9.0
 
 # For information on the generic Dart part of this file, see the
 # following pages: https://dart.dev/tools/pub/pubspec
