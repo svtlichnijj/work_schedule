@@ -1,149 +1,103 @@
 import 'dart:async';
 
 import 'package:bloc_concurrency/bloc_concurrency.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:work_schedule/src/core/data/models/service.dart';
-import 'package:work_schedule/src/core/data/repositories/service_repository.dart';
 import 'package:work_schedule/src/core/domain/blocs/common/bloc_transformer.dart';
+import 'package:work_schedule/src/core/domain/entities/service.dart';
+import 'package:work_schedule/src/core/domain/repositories/service_repository.dart';
 
 part 'services_list_event.dart';
 part 'services_list_state.dart';
 
 class ServicesListBloc extends Bloc<ServicesListEvent, ServicesListState> {
-  static final _serviceRepository = ServiceRepository();
-
-  StreamSubscription<List<Service>>? _streamSubscription;
-  List<Service> _listOfServices = [];
-
-  // How long to wait after the last keypress event before checking username availability.
+  final ServiceRepository _serviceRepository;
   static const Duration debounceUsernameDuration = Duration(milliseconds: 400);
 
-  ServicesListBloc() : super(const ServicesListInitial()) {
-    on<ServicesListStarted>(_startListening);
-    on<ServicesListGot>(_getServicesList);
+  ServicesListBloc(this._serviceRepository) : super(const ServicesListInitial(includeDeleted: false)) {
+    on<ServicesListStarted>(_onStarted);
     on<ServicesListFilterNameChanged>(
-      _getServicesListFiltered,
+      _onFilterNameChanged,
       transformer: BlocTransformer.debounceRestartable(
         ServicesListBloc.debounceUsernameDuration,
       ),
     );
     on<ServicesListFilterSubmitted>(
-      _getServicesListSubmitted,
+      _onFilterSubmitted,
       transformer: sequential(),
     );
+    on<ServicesListToggleIncludeDeleted>(_onToggleIncludeDeleted);
   }
 
-  Stream<QuerySnapshot<Map<String, dynamic>>> _getStreamOfSnapshots({String? name}) {
-    return _serviceRepository.getStreamOfSnapshots(name: name).asBroadcastStream();
-  }
-
-  Stream<List<Service>> _getStreamOfServices({String? name}) {
-    return _serviceRepository.getStreamOfServices(name: name).asBroadcastStream();
-  }
-
-  Future<void> _startListening(ServicesListStarted event, Emitter<ServicesListState> emit) async {
-    if (!await _getStreamOfSnapshots(name: event.nameLike).isEmpty) {
-      emit(const ServicesListLoading());
-      Stream<List<Service>> streamListOfServices = _getStreamOfServices(name: event.nameLike);
-      try {
-        _listOfServices = [];
-        await for (final listOfServices in streamListOfServices) {
-          _listOfServices.addAll(listOfServices);
-          emit(ServicesListLoaded(listOfServices));
-        }
-      } catch (e) {
-        emit(const ServicesListError('Failed to fetch services'));
-      }
-
-      _streamSubscription = streamListOfServices.listen((listOfServicesEvent) {
-        if (emit.isDone) {
-          emit(ServicesListLoaded(listOfServicesEvent));
-        }
-      });
-    } else {
-      await _getServicesList(ServicesListGot(nameLike: event.nameLike), emit);
+  Future<void> _onStarted(ServicesListStarted event, Emitter<ServicesListState> emit) async {
+    emit(ServicesListLoading(includeDeleted: state.includeDeleted));
+    try {
+      final services = await _serviceRepository.getAllServices(
+        nameLike: event.nameLike,
+        includeDeleted: state.includeDeleted,
+      );
+      emit(ServicesListLoaded(services, includeDeleted: state.includeDeleted));
+    } catch (e) {
+      emit(ServicesListError('Failed to fetch services', includeDeleted: state.includeDeleted));
     }
   }
 
-  Future<void> _getServicesList(ServicesListGot event, Emitter<ServicesListState> emit) async {
-    emit(const ServicesListLoading());
-
-    if (event.nameLike!.isNotEmpty) {
-      String? validateResult = await _validateSearch(event.nameLike);
-
-      if (validateResult != null && validateResult.isNotEmpty) {
-        emit(ServicesListError(validateResult));
-        return;
-      }
-    }
-
-    List<Service> listOfServices;
-
-    if (event.nameLike!.isNotEmpty) {
-      listOfServices = await _serviceRepository.getAllServices(nameLike: event.nameLike);
-    } else {
-      listOfServices = await _serviceRepository.getAllServices(nameLike: null);
-    }
-
-    emit(ServicesListLoaded(listOfServices));
-  }
-
-  Future<void> _getServicesListFiltered(ServicesListFilterNameChanged event, Emitter<ServicesListState> emit) async {
+  Future<void> _onFilterNameChanged(ServicesListFilterNameChanged event, Emitter<ServicesListState> emit) async {
     String serviceName = event.serviceName;
+    List<Service> currentServices = _getCurrentServices();
+
     emit(ServicesListFilterState(
       serviceName: serviceName,
-      services: _listOfServices,
+      services: currentServices,
+      includeDeleted: state.includeDeleted,
       isCheckingServiceName: true,
       status: ServicesListFilterStatus.editing,
       errorText: '',
     ));
     String? validateText = await _validateSearch(serviceName);
 
-    if (validateText == null) {
-      emit(ServicesListFilterState(
-        serviceName: serviceName,
-        services: _listOfServices,
-        isCheckingServiceName: false,
-        status: ServicesListFilterStatus.editing,
-        errorText: '',
-      ));
-    } else {
-      emit(ServicesListFilterState(
-        serviceName: serviceName,
-        services: _listOfServices,
-        isCheckingServiceName: false,
-        status: ServicesListFilterStatus.failed,
-        errorText: validateText,
-      ));
-    }
-  }
-
-  Future<void> _getServicesListSubmitted(ServicesListFilterSubmitted event, Emitter<ServicesListState> emit) async {
-    String serviceName = event.serviceName;
     emit(ServicesListFilterState(
       serviceName: serviceName,
-      services: _listOfServices,
+      services: currentServices,
+      includeDeleted: state.includeDeleted,
+      isCheckingServiceName: false,
+      status: validateText == null ? ServicesListFilterStatus.editing : ServicesListFilterStatus.failed,
+      errorText: validateText ?? '',
+    ));
+  }
+
+  Future<void> _onFilterSubmitted(ServicesListFilterSubmitted event, Emitter<ServicesListState> emit) async {
+    final String serviceName = event.serviceName;
+    List<Service> currentServices = _getCurrentServices();
+
+    emit(ServicesListFilterState(
+      serviceName: serviceName,
+      services: currentServices,
+      includeDeleted: state.includeDeleted,
       isCheckingServiceName: false,
       status: ServicesListFilterStatus.submitting,
       errorText: '',
     ));
 
     try {
-      List<Service> listOfServices = await _serviceRepository.getAllServices(nameLike: event.serviceName);
+      final List<Service> filteredServices = await _serviceRepository.getAllServices(
+        nameLike: event.serviceName,
+        includeDeleted: state.includeDeleted,
+      );
       emit(ServicesListFilterState(
-        services: listOfServices,
         serviceName: serviceName,
+        services: filteredServices,
+        includeDeleted: state.includeDeleted,
         isCheckingServiceName: false,
         status: ServicesListFilterStatus.filtered,
         errorText: '',
       ));
-      _listOfServices = listOfServices;
     } catch (e) {
       emit(ServicesListFilterState(
         serviceName: serviceName,
-        services: _listOfServices,
+        services: currentServices,
+        includeDeleted: state.includeDeleted,
         isCheckingServiceName: false,
         status: ServicesListFilterStatus.failed,
         errorText: e.toString(),
@@ -151,13 +105,48 @@ class ServicesListBloc extends Bloc<ServicesListEvent, ServicesListState> {
     }
   }
 
-  Future<String?> _validateSearch(String? nameLike) async {
-    return nameLike!.contains('@') ? 'Do not use the @ char.' : null;
+  List<Service> _getCurrentServices() {
+    List<Service> currentServices = [];
+
+    if (state is ServicesListLoaded) {
+      currentServices = (state as ServicesListLoaded).services;
+    } else if (state is ServicesListFilterState) {
+      currentServices = (state as ServicesListFilterState).services;
+    }
+
+    return currentServices;
   }
 
-  @override
-  Future<void> close() {
-    _streamSubscription?.cancel();
-    return super.close();
+  Future<String?> _validateSearch(String? nameLike) async {
+    if (nameLike == null || nameLike.isEmpty) return null;
+    return nameLike.contains('@') ? 'Do not use the @ char.' : null;
+  }
+
+  Future<void> _onToggleIncludeDeleted(ServicesListToggleIncludeDeleted event, Emitter<ServicesListState> emit) async {
+    final previousState = state;
+    final reverseIncludeDeleted = !state.includeDeleted;
+
+    emit(ServicesListLoading(includeDeleted: reverseIncludeDeleted));
+    try {
+      final services = await _serviceRepository.getAllServices(
+        nameLike: previousState is ServicesListFilterState ? previousState.serviceName : null,
+        includeDeleted: reverseIncludeDeleted,
+      );
+
+      if (previousState is ServicesListLoaded) {
+        emit(ServicesListLoaded(services, includeDeleted: reverseIncludeDeleted));
+      } else if (previousState is ServicesListFilterState) {
+        emit(ServicesListFilterState(
+          serviceName: previousState.serviceName,
+          services: services,
+          includeDeleted: reverseIncludeDeleted,
+          isCheckingServiceName: previousState.isCheckingServiceName,
+          status: previousState.status,
+          errorText: previousState.errorText,
+        ));
+      }
+    } catch (e) {
+      emit(ServicesListError(e.toString(), includeDeleted: reverseIncludeDeleted));
+    }
   }
 }

@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:work_schedule/src/core/data/models/specialty.dart';
 import 'package:work_schedule/src/core/domain/blocs/specialties_list_cubit/specialties_list_cubit.dart';
 import 'package:work_schedule/src/core/domain/blocs/specialty_cubit/specialty_cubit.dart';
+import 'package:work_schedule/src/core/domain/entities/specialty.dart';
 import 'package:work_schedule/src/core/presentation/widgets/common/action_yes_no_index_alert_dialog.dart';
+import 'package:work_schedule/src/core/presentation/widgets/common/delete_or_restore_action.dart';
+import 'package:work_schedule/src/core/presentation/widgets/common/deleted_at_list_label.dart';
 import 'package:work_schedule/src/core/presentation/widgets/common/dismissible_background_builder.dart';
 import 'package:work_schedule/src/core/presentation/widgets/common/edit_text_alert_dialog.dart';
+import 'package:work_schedule/src/core/presentation/widgets/common/filter_header.dart';
+import 'package:work_schedule/src/core/presentation/widgets/common/loading_data.dart';
+import 'package:work_schedule/src/core/presentation/widgets/common/show_snack_bar.dart';
 
 class SpecialtiesListWidget extends StatefulWidget {
   const SpecialtiesListWidget({Key? key}) : super(key: key);
@@ -15,149 +20,93 @@ class SpecialtiesListWidget extends StatefulWidget {
 }
 
 class _SpecialtiesListWidgetState extends State<SpecialtiesListWidget> {
+  double _swipeProgress = 0.0;
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<SpecialtiesListCubit, SpecialtiesListState>(
       listener: (context, state) {
         if (state is SpecialtiesListError) {
-          _showSnackBar(context, state.message);
+          showSnackBar(context, state.message);
         }
       },
       builder: (context, specialtiesListState) {
         if (specialtiesListState is SpecialtiesListInitial) {
           context.read<SpecialtiesListCubit>().startListening();
-          return _getSpecialtyCardWidget(context, []);
+          return _getSpecialtyCardWidget(context);
         } else if (specialtiesListState is SpecialtiesListLoading) {
           return loadingData();
         } else if (specialtiesListState is SpecialtiesListLoaded) {
-          return _getSpecialtyCardWidget(context, specialtiesListState.specialties);
+          return _getSpecialtyCardWidget(context, specialties: specialtiesListState.specialties);
         } else {
-          return _getSpecialtyCardWidget(context, []);
+          return _getSpecialtyCardWidget(context);
         }
       },
     );
   }
 
-  Widget _getSpecialtyCardWidget(BuildContext context, List<Specialty> specialties) {
+  Widget _getSpecialtyCardWidget(BuildContext context, {List<Specialty> specialties = const []}) {
     return RefreshIndicator(
-      onRefresh: () async {
-        await context.read<SpecialtiesListCubit>().getSpecialtiesList(null);
-      },
+      onRefresh: () async => await context.read<SpecialtiesListCubit>().getSpecialtiesList(null, null),
       strokeWidth: 3.0,
       child: _buildList(context, specialties),
     );
   }
 
-  Widget loadingData() {
-    return const Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          CircularProgressIndicator(),
-          Text(
-            'Loading...',
-            style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500),
-          )
-        ],
-      ),
-    );
-  }
-
   Widget _buildList(BuildContext context, List<Specialty> specialties) {
-    double detailsProgress = 0.0;
-
     return ListView.builder(
-      itemCount: specialties.length,
+      itemCount: specialties.length + 1,
       itemBuilder: (BuildContext context, int index) {
-        Specialty specialty = specialties[index];
-        return BlocConsumer<SpecialtyCubit, SpecialtyState>(
-          listener: (context, state) {
-            if (state is SpecialtyStateMessage) {
-              _showSnackBar(context, state.message);
-            }
-          },
+        if (index == 0) {
+          return FilterHeader(
+            includeDeleted: context.read<SpecialtiesListCubit>().state.includeDeleted,
+            toggleIncludeDeleted: (_) => context.read<SpecialtiesListCubit>().toggleIncludeDeleted(),
+          );
+        }
+        Specialty specialty = specialties[index - 1];
+        return BlocBuilder<SpecialtyCubit, SpecialtyState>(
           builder: (specialtyContext, specialtyState) {
             return Dismissible(
               key: ValueKey<Specialty>(specialty),
-              onUpdate: (DismissUpdateDetails details) {
-                setState(() {
-                  detailsProgress = details.progress;
-                });
-              },
+              direction: DismissDirection.endToStart,
+              onUpdate: (DismissUpdateDetails details) => setState(() => _swipeProgress = details.progress),
               background: DismissibleBackgroundBuilder(
-                detailsProgress: detailsProgress,
-                children: const <Widget>[
-                  Icon(
-                    Icons.delete,
-                    color: Colors.white,
-                  ),
-                  Text(
-                    'Delete',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
-              secondaryBackground: DismissibleBackgroundBuilder(
-                detailsProgress: detailsProgress,
+                swipeProgress: _swipeProgress,
+                color: specialty.isDeleted ? Colors.orange : Colors.red,
                 direction: DismissDirection.endToStart,
-                children: const <Widget>[
-                  Icon(
-                    Icons.delete,
-                    color: Colors.white,
-                  ),
-                  Text(
-                    'Delete',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
+                contentColumn: DeleteOrRestoreAction.dismissible(isDeleted: specialty.isDeleted),
               ),
-              confirmDismiss: (direction) async {
-                return await showDialog(
-                  context: context,
-                  builder: (_) {
-                    return BlocProvider.value(
-                      value: specialtyContext.read<SpecialtyCubit>(),
-                      child: BlocBuilder<SpecialtyCubit, SpecialtyState>(
-                        builder: (context, state) {
-                          return ActionYesNoIndexAlertDialog(
-                            content: 'Are you sure you want to delete specialty ${specialty.name}?',
-                            trueText: 'Delete',
-                            callback: (bool isApprove) async {
-                              if (isApprove) {
-                                await context.read<SpecialtyCubit>().deleteSpecialty(specialty.id);
-                              }
-                            },
-                            processing: state is SpecialtyDeleteInProgress,
-                          );
-                        },
-                      ),
-                    );
-                  },
-                );
-              },
+              confirmDismiss: (direction) async => await showDialog(
+                context: context,
+                builder: (_) => BlocProvider.value(
+                  value: specialtyContext.read<SpecialtyCubit>(),
+                  child: BlocBuilder<SpecialtyCubit, SpecialtyState>(
+                    builder: (context, state) => specialty.isDeleted
+                        ? _yesNoRestoreDialog(context, specialty)
+                        : _yesNoDeleteDialog(context, specialty),
+                  ),
+                ),
+              ),
               child: Card(
                 child: ListTile(
                   leading: Text(specialty.id.toString()),
-                  title: Text(
-                    specialty.name,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  trailing: const Icon(
-                    Icons.drive_file_rename_outline,
-                  ),
+                  title: Row(children: [
+                    Expanded(child: Text(specialty.name, style: const TextStyle(fontWeight: FontWeight.bold))),
+                    if (specialty.isDeleted) DeletedAtListLabel(deletedAt: specialty.deletedAt)
+                  ]),
+                  trailing: const Icon(Icons.drive_file_rename_outline),
                   onTap: () {
-                    showDialog<String>(
+                    showDialog(
                       context: context,
                       builder: (_) {
                         return BlocProvider.value(
                           value: specialtyContext.read<SpecialtyCubit>(),
-                          child: BlocBuilder<SpecialtyCubit, SpecialtyState>(
+                          child: BlocConsumer<SpecialtyCubit, SpecialtyState>(
+                            listener: (context, state) {
+                              if (state is SpecialtyUpdateSuccess) {
+                                Navigator.pop(context);
+                              }
+                            },
                             builder: (context, state) {
                               return EditTextAlertDialog(
                                 title: 'Rename specialty',
@@ -166,12 +115,8 @@ class _SpecialtiesListWidgetState extends State<SpecialtiesListWidget> {
                                 submitText: 'Edit',
                                 callback: (text) async {
                                   if (specialty.name != text) {
-                                    specialty.name = text;
-                                    await context.read<SpecialtyCubit>().updateSpecialty(specialty);
-
-                                    if (context.mounted && state is SpecialtyUpdateSuccess) {
-                                      Navigator.pop(context);
-                                    }
+                                    final renamed = specialty.copyWith(name: text);
+                                    await context.read<SpecialtyCubit>().updateSpecialty(renamed);
                                   }
                                 },
                                 autoClose: false,
@@ -192,10 +137,31 @@ class _SpecialtiesListWidgetState extends State<SpecialtiesListWidget> {
     );
   }
 
-  void _showSnackBar(BuildContext context, String text) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(text),
-      duration: const Duration(seconds: 5),
-    ));
+  Widget _yesNoDeleteDialog(BuildContext context, Specialty specialty) {
+    return ActionYesNoIndexAlertDialog(
+      title: 'Delete specialty',
+      content: 'Are you sure you want to delete specialty "${specialty.name}" ?',
+      trueText: 'Delete',
+      callback: (bool isApprove) async {
+        if (isApprove) {
+          await context.read<SpecialtyCubit>().softDeleteSpecialty(specialty.id as int);
+        }
+      },
+      processing: context.read<SpecialtyCubit>().state is SpecialtyDeleteInProgress,
+    );
+  }
+
+  Widget _yesNoRestoreDialog(BuildContext context, Specialty specialty) {
+    return ActionYesNoIndexAlertDialog(
+      title: 'Restore specialty',
+      content: 'Are you sure you want to restore specialty "${specialty.name}" ?',
+      trueText: 'Restore',
+      callback: (bool isApprove) async {
+        if (isApprove) {
+          await context.read<SpecialtyCubit>().restoreSpecialty(specialty.id as int);
+        }
+      },
+      processing: context.read<SpecialtyCubit>().state is SpecialtyRestoreInProgress,
+    );
   }
 }

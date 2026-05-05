@@ -3,7 +3,7 @@ import 'package:work_schedule/src/core/data/providers/firebase/cloud_firestore/m
 import 'package:work_schedule/src/core/data/providers/firebase/cloud_firestore/service_cfs_collection.dart';
 import 'package:work_schedule/src/core/data/providers/firebase/cloud_firestore/specialty_cfs_collection.dart';
 
-class WorkScheduleFirestoreCollection with SoftDeleteFirestore {
+class WorkScheduleFirestoreCollection with SoftDeleteFirestoreMixin {
   Future onCreate() async {
     await ServiceCfsCollection().fillServices();
     await SpecialtyCfsCollection().fillSpecialties();

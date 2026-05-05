@@ -5,36 +5,26 @@ abstract class SpecialtyState {
   const SpecialtyState();
 }
 
-class SpecialtyStateMessage extends SpecialtyState {
+class SpecialtyStateMessage extends SpecialtyState with EquatableMixin {
   final String message;
 
   const SpecialtyStateMessage({required this.message});
 
   @override
-  bool operator ==(Object other) {
-    return identical(this, other) || (other is SpecialtyStateMessage && other.message == message);
-  }
-
-  @override
-  int get hashCode => message.hashCode;
+  List<Object?> get props => [message];
 }
 
 class SpecialtyInitial extends SpecialtyState {}
 
 class SpecialtyCreateInProgress extends SpecialtyState {}
 
-class SpecialtyCreateSuccess extends SpecialtyState {
+class SpecialtyCreateSuccess extends SpecialtyState with EquatableMixin {
   final int specialtyId;
 
   const SpecialtyCreateSuccess({required this.specialtyId});
 
   @override
-  bool operator ==(Object other) {
-    return identical(this, other) || (other is SpecialtyCreateSuccess && other.specialtyId == specialtyId);
-  }
-
-  @override
-  int get hashCode => specialtyId.hashCode;
+  List<Object?> get props => [specialtyId];
 }
 
 class SpecialtyCreateFailure extends SpecialtyStateMessage {
@@ -43,18 +33,13 @@ class SpecialtyCreateFailure extends SpecialtyStateMessage {
 
 class SpecialtyLoadInProgress extends SpecialtyState {}
 
-class SpecialtyLoadSuccess extends SpecialtyState {
+class SpecialtyLoadSuccess extends SpecialtyState with EquatableMixin {
   final Specialty specialty;
 
   const SpecialtyLoadSuccess({required this.specialty});
 
   @override
-  bool operator ==(Object other) {
-    return identical(this, other) || (other is SpecialtyLoadSuccess && other.specialty == specialty);
-  }
-
-  @override
-  int get hashCode => specialty.hashCode;
+  List<Object?> get props => [specialty];
 }
 
 class SpecialtyLoadFailure extends SpecialtyStateMessage {
@@ -79,4 +64,16 @@ class SpecialtyDeleteSuccess extends SpecialtyState {}
 
 class SpecialtyDeleteFailure extends SpecialtyStateMessage {
   const SpecialtyDeleteFailure({required super.message});
+}
+
+class SpecialtyRestoreInProgress extends SpecialtyState {
+  const SpecialtyRestoreInProgress();
+}
+
+class SpecialtyRestoreSuccess extends SpecialtyStateMessage {
+  const SpecialtyRestoreSuccess(String message) : super(message: message);
+}
+
+class SpecialtyRestoreFailure extends SpecialtyStateMessage {
+  const SpecialtyRestoreFailure(String message) : super(message: message);
 }

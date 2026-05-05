@@ -1,41 +1,48 @@
 import 'dart:async';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:work_schedule/src/core/data/models/specialty.dart';
-import 'package:work_schedule/src/core/data/repositories/specialty_repository.dart';
+import 'package:work_schedule/src/core/domain/entities/specialty.dart';
+import 'package:work_schedule/src/core/domain/repositories/specialty_repository.dart';
 
 part 'specialties_list_state.dart';
 
 class SpecialtiesListCubit extends Cubit<SpecialtiesListState> {
-  static final _specialtyRepository = SpecialtyRepository();
+  final SpecialtyRepository _specialtyRepository;
   StreamSubscription<List<Specialty>>? _streamSubscription;
 
-  SpecialtiesListCubit() : super(const SpecialtiesListInitial());
-
-  Stream<List<Specialty>> _getStreamOfSpecialties({String? name}) {
-    return _specialtyRepository.getStreamOfSpecialties(name: name).asBroadcastStream();
-  }
+  SpecialtiesListCubit(this._specialtyRepository) : super(const SpecialtiesListInitial(includeDeleted: false));
 
   void startListening({String? nameLike}) async {
-    if (!await _getStreamOfSpecialties(name: nameLike).isEmpty) {
-      emit(const SpecialtiesListLoading());
-      _streamSubscription = _getStreamOfSpecialties(name: nameLike).listen((listOfSpecialtiesEvent) {
-        emit(SpecialtiesListLoaded(listOfSpecialtiesEvent));
-      });
-    } else {
-      await getSpecialtiesList(nameLike);
+    await _streamSubscription?.cancel();
+
+    emit(SpecialtiesListLoading(includeDeleted: state.includeDeleted));
+
+    _streamSubscription = _specialtyRepository
+        .getStreamOfSpecialties(name: nameLike, withDeleted: state.includeDeleted)
+        .listen((listOfSpecialtiesEvent) {
+      emit(SpecialtiesListLoaded(listOfSpecialtiesEvent, includeDeleted: state.includeDeleted));
+    }, onError: (error) {
+      emit(SpecialtiesListError('Can\'t listen to specialties', includeDeleted: state.includeDeleted));
+    });
+  }
+
+  Future<void> getSpecialtiesList(String? nameLike, bool? includeDeleted) async {
+    try {
+      await _specialtyRepository.refreshSpecialties(
+        name: nameLike,
+        withDeleted: includeDeleted ?? state.includeDeleted,
+      );
+    } catch (_) {
+      emit(SpecialtiesListError('Can\'t get specialties', includeDeleted: includeDeleted ?? state.includeDeleted));
     }
   }
 
-  Future<void> getSpecialtiesList(String? nameLike) async {
-    try {
-      emit(const SpecialtiesListLoading());
-      List<Specialty> listOfSpecialties = await _specialtyRepository.getAllSpecialties(nameLike: nameLike);
-      emit(SpecialtiesListLoaded(listOfSpecialties));
-    } catch (_) {
-      emit(const SpecialtiesListError('Can\'t get specialties'));
-    }
+  Future<void> toggleIncludeDeleted() async {
+    final reverseIncludeDeleted = !state.includeDeleted;
+    emit(SpecialtiesListLoading(includeDeleted: reverseIncludeDeleted));
+    await getSpecialtiesList(null, reverseIncludeDeleted);
   }
 
   @override

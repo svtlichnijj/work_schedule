@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-
 import 'package:work_schedule/src/core/presentation/navigation/bottom_navigation.dart';
 import 'package:work_schedule/src/core/presentation/navigation/tab_item.dart';
 import 'package:work_schedule/src/core/presentation/navigation/tab_navigator.dart';
@@ -67,8 +66,17 @@ class _NavigationState extends State<Navigation> with TickerProviderStateMixin<N
   Widget build(BuildContext context) {
     return NotificationListener<ScrollNotification>(
       onNotification: _handleScrollNotification,
-      child: WillPopScope(
-        onWillPop: () async => !await _navigatorKeys[_currentTab]!.currentState!.maybePop(),
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, result) async {
+          if (didPop) return;
+
+          final bool shouldPop = await _navigatorKeys[_currentTab]!.currentState!.maybePop();
+
+          if (shouldPop && context.mounted) {
+            Navigator.of(context).maybePop(result);
+          }
+        },
         child: Scaffold(
           body: SafeArea(
             top: false,
@@ -83,12 +91,12 @@ class _NavigationState extends State<Navigation> with TickerProviderStateMixin<N
           ),
           bottomNavigationBar: ClipRect(
             child: SizeTransition(
-                sizeFactor: _hide,
-                axisAlignment: -1.0,
-                child: ButtonNavigation(
-                  currentTab: _currentTab,
-                  onSelectTab: _selectTab,
-                )
+              sizeFactor: _hide,
+              axisAlignment: -1.0,
+              child: ButtonNavigation(
+                currentTab: _currentTab,
+                onSelectTab: _selectTab,
+              ),
             ),
           ),
         ),

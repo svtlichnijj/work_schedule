@@ -1,11 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-
-import 'package:work_schedule/src/core/data/models/employee.dart';
-import 'package:work_schedule/src/core/data/models/model.dart';
+import 'package:work_schedule/src/core/data/dtos/dtos.dart';
+import 'package:work_schedule/src/core/data/dtos/employee_dto.dart';
 import 'package:work_schedule/src/core/data/providers/firebase/cloud_firestore/mixins/soft_delete_firestore.dart';
 import 'package:work_schedule/src/core/data/providers/firebase/cloud_firestore/work_schedule_firestore_collection.dart';
-import 'package:work_schedule/src/core/data/repositories/employee_repository.dart';
-import 'package:work_schedule/src/core/data/repositories/specialty_repository.dart';
+import 'package:work_schedule/src/core/data/schemas/employee_field_firebase.dart';
+import 'package:work_schedule/src/core/data/schemas/specialty_field_firebase.dart';
 
 class EmployeeCfsCollection extends WorkScheduleFirestoreCollection {
   static String get collectionName => 'employees';
@@ -16,61 +15,85 @@ class EmployeeCfsCollection extends WorkScheduleFirestoreCollection {
   List<Map<String, dynamic>> _getEmployeesCollection() {
     return [
       {
-        EmployeeRepository.columnId: 1,
-        EmployeeRepository.columnName: 'Ann',
-        EmployeeRepository.columnSpecialtyId: 1,
-        SpecialtyRepository().joinAlias: {
-          SpecialtyRepository.columnId: 1,
-          SpecialtyRepository.columnName: 'Beautician',
+        EmployeeFieldFirebase.id.key: 1,
+        EmployeeFieldFirebase.name.key: 'Ann',
+        EmployeeFieldFirebase.specialtyId.key: 1,
+        SpecialtyFieldFirebase.alias: {
+          SpecialtyFieldFirebase.id.key: 1,
+          SpecialtyFieldFirebase.name.key: 'Beautician',
         }
       },
       {
-        EmployeeRepository.columnId: 2,
-        EmployeeRepository.columnName: 'Lisa',
-        EmployeeRepository.columnSpecialtyId: 2,
-        SpecialtyRepository().joinAlias: {SpecialtyRepository.columnId: 2, SpecialtyRepository.columnName: 'Manicure'}
+        EmployeeFieldFirebase.id.key: 2,
+        EmployeeFieldFirebase.name.key: 'Lisa',
+        EmployeeFieldFirebase.specialtyId.key: 2,
+        SpecialtyFieldFirebase.alias: {
+          SpecialtyFieldFirebase.id.key: 2,
+          SpecialtyFieldFirebase.name.key: 'Manicure',
+        }
       },
       {
-        EmployeeRepository.columnId: 3,
-        EmployeeRepository.columnName: 'Sony',
-        EmployeeRepository.columnSpecialtyId: 3,
-        SpecialtyRepository().joinAlias: {SpecialtyRepository.columnId: 3, SpecialtyRepository.columnName: 'Masseur'}
+        EmployeeFieldFirebase.id.key: 3,
+        EmployeeFieldFirebase.name.key: 'Sony',
+        EmployeeFieldFirebase.specialtyId.key: 3,
+        SpecialtyFieldFirebase.alias: {
+          SpecialtyFieldFirebase.id.key: 3,
+          SpecialtyFieldFirebase.name.key: 'Masseur',
+        }
       },
       {
-        EmployeeRepository.columnId: 4,
-        EmployeeRepository.columnName: 'Ann2',
-        EmployeeRepository.columnSpecialtyId: 3,
-        SpecialtyRepository().joinAlias: {SpecialtyRepository.columnId: 3, SpecialtyRepository.columnName: 'Masseur'}
+        EmployeeFieldFirebase.id.key: 4,
+        EmployeeFieldFirebase.name.key: 'Ann2',
+        EmployeeFieldFirebase.specialtyId.key: 3,
+        SpecialtyFieldFirebase.alias: {
+          SpecialtyFieldFirebase.id.key: 3,
+          SpecialtyFieldFirebase.name.key: 'Masseur',
+        }
       },
       {
-        EmployeeRepository.columnId: 5,
-        EmployeeRepository.columnName: 'Lisa2',
-        EmployeeRepository.columnSpecialtyId: 1,
-        SpecialtyRepository().joinAlias: {SpecialtyRepository.columnId: 1, SpecialtyRepository.columnName: 'Beautician'}
+        EmployeeFieldFirebase.id.key: 5,
+        EmployeeFieldFirebase.name.key: 'Lisa2',
+        EmployeeFieldFirebase.specialtyId.key: 1,
+        SpecialtyFieldFirebase.alias: {
+          SpecialtyFieldFirebase.id.key: 1,
+          SpecialtyFieldFirebase.name.key: 'Beautician',
+        }
       },
       {
-        EmployeeRepository.columnId: 6,
-        EmployeeRepository.columnName: 'Sony2',
-        EmployeeRepository.columnSpecialtyId: 2,
-        SpecialtyRepository().joinAlias: {SpecialtyRepository.columnId: 2, SpecialtyRepository.columnName: 'Manicure'}
+        EmployeeFieldFirebase.id.key: 6,
+        EmployeeFieldFirebase.name.key: 'Sony2',
+        EmployeeFieldFirebase.specialtyId.key: 2,
+        SpecialtyFieldFirebase.alias: {
+          SpecialtyFieldFirebase.id.key: 2,
+          SpecialtyFieldFirebase.name.key: 'Manicure',
+        }
       },
       {
-        EmployeeRepository.columnId: 7,
-        EmployeeRepository.columnName: 'Ann3',
-        EmployeeRepository.columnSpecialtyId: 2,
-        SpecialtyRepository().joinAlias: {SpecialtyRepository.columnId: 2, SpecialtyRepository.columnName: 'Manicure'}
+        EmployeeFieldFirebase.id.key: 7,
+        EmployeeFieldFirebase.name.key: 'Ann3',
+        EmployeeFieldFirebase.specialtyId.key: 2,
+        SpecialtyFieldFirebase.alias: {
+          SpecialtyFieldFirebase.id.key: 2,
+          SpecialtyFieldFirebase.name.key: 'Manicure',
+        }
       },
       {
-        EmployeeRepository.columnId: 8,
-        EmployeeRepository.columnName: 'Lisa3',
-        EmployeeRepository.columnSpecialtyId: 3,
-        SpecialtyRepository().joinAlias: {SpecialtyRepository.columnId: 3, SpecialtyRepository.columnName: 'Masseur'}
+        EmployeeFieldFirebase.id.key: 8,
+        EmployeeFieldFirebase.name.key: 'Lisa3',
+        EmployeeFieldFirebase.specialtyId.key: 3,
+        SpecialtyFieldFirebase.alias: {
+          SpecialtyFieldFirebase.id.key: 3,
+          SpecialtyFieldFirebase.name.key: 'Masseur',
+        }
       },
       {
-        EmployeeRepository.columnId: 9,
-        EmployeeRepository.columnName: 'Sony3',
-        EmployeeRepository.columnSpecialtyId: 1,
-        SpecialtyRepository().joinAlias: {SpecialtyRepository.columnId: 1, SpecialtyRepository.columnName: 'Beautician'}
+        EmployeeFieldFirebase.id.key: 9,
+        EmployeeFieldFirebase.name.key: 'Sony3',
+        EmployeeFieldFirebase.specialtyId.key: 1,
+        SpecialtyFieldFirebase.alias: {
+          SpecialtyFieldFirebase.id.key: 1,
+          SpecialtyFieldFirebase.name.key: 'Beautician',
+        }
       }
     ];
   }
@@ -79,33 +102,32 @@ class EmployeeCfsCollection extends WorkScheduleFirestoreCollection {
     final QuerySnapshot<Map<String, dynamic>> query = await _employeeCollection.get();
 
     if (query.docs.isEmpty) {
-      Set<Employee> employees = {};
+      Set<EmployeeDto> employees = {};
       _getEmployeesCollection().forEach((Map<String, dynamic> employeeMap) {
-        employees.add(Employee.fromNoSqlWithSpecialty(employeeMap));
+        employees.add(EmployeeDto.fromNoSqlWithSpecialty(employeeMap));
       });
 
       await insertBatchEmployees(employees);
     }
   }
 
-  Future<int> insertEmployee(Employee employee) async {
+  Future<int> insertEmployee(EmployeeDto employee) async {
     await _employeeCollection
         .doc(toSnakeCase(employee.name))
         .set(mergeDefaultDeleteAtColumn(employee.toNoSqlWithSpecialty()))
-        .onError((e, _) => print("Error inserting Employee document: $e"));
+        .onError((e, _) => throw ('Error inserting Employee document: ${e.toString()}'));
 
-    List<Employee> employees =
-        await getStreamOfEmployees(name: employee.name, specialtyId: employee.specialty.id, limitIn: 1)
-            .firstWhere((employees) => employees.isNotEmpty && employees.first.id > Model.idForCreating)
-            .timeout(const Duration(seconds: 20));
+    List<EmployeeDto> employees =
+        await getStreamOfEmployees(name: employee.name, specialtyId: employee.specialtyId, limitIn: 1)
+            .firstWhere((employees) => employees.isNotEmpty && employees.last.id > Dtos.idForCreating);
 
-    return employees.first.id;
+    return employees.last.id;
   }
 
-  Future<void> insertBatchEmployees(Set<Employee> employees) async {
+  Future<void> insertBatchEmployees(Set<EmployeeDto> employees) async {
     final batch = FirebaseFirestore.instance.batch();
 
-    for (Employee employee in employees) {
+    for (EmployeeDto employee in employees) {
       DocumentReference employeeRef = _employeeCollection.doc(toSnakeCase(employee.name));
       batch.set(employeeRef, mergeDefaultDeleteAtColumn(employee.toNoSqlWithSpecialty()));
     }
@@ -113,19 +135,25 @@ class EmployeeCfsCollection extends WorkScheduleFirestoreCollection {
     batch.commit().then((_) {});
   }
 
-  Query<Map<String, dynamic>> prepareEmployeeCollectionQuery(
-      {String? name, int? specialtyId, int? limitIn = 100, String? orderByIn = 'id DESC'}) {
+  Query<Map<String, dynamic>> prepareEmployeeCollectionQuery({
+    String? name,
+    bool withDeleted = false,
+    int? specialtyId,
+    int? limitIn = 100,
+    String? orderByIn = 'id DESC',
+  }) {
     Query<Map<String, dynamic>> employeeCollection = _employeeCollection;
-    employeeCollection = onWhereNotDeleted(employeeCollection);
-    employeeCollection = employeeCollection.where(EmployeeRepository.columnId, isGreaterThan: Model.idForCreating);
 
     if (name != '') {
-      employeeCollection = employeeCollection.where(EmployeeRepository.columnName, isEqualTo: name);
+      employeeCollection = employeeCollection.where(EmployeeFieldFirebase.name.key, isEqualTo: name);
     }
 
-    if (specialtyId != null && specialtyId > Model.idForCreating) {
-      employeeCollection = employeeCollection
-          .where('${SpecialtyRepository().joinAlias}.${SpecialtyRepository.columnId}', isEqualTo: specialtyId);
+    if (withDeleted == false) {
+      employeeCollection = onWhereNotDeleted(employeeCollection);
+    }
+
+    if (specialtyId != null && specialtyId > 0) {
+      employeeCollection = employeeCollection.where(SpecialtyFieldFirebase.id.withAlias, isEqualTo: specialtyId);
     }
 
     if (limitIn != null) {
@@ -134,27 +162,35 @@ class EmployeeCfsCollection extends WorkScheduleFirestoreCollection {
 
     if (orderByIn != null) {
       List<String> orderByValues = orderByIn.split(' ');
-      String orderBy = orderByValues[0];
-      bool orderDescending = orderByValues[1].toLowerCase() == 'desc';
-      employeeCollection = employeeCollection.orderBy(orderBy, descending: orderDescending);
+      employeeCollection =
+          employeeCollection.orderBy(orderByValues[0], descending: orderByValues[1].toUpperCase() == 'DESC');
     }
 
     return employeeCollection;
   }
 
-  Future<List<Employee>> getEmployees({String? name, int? limitIn = 100, String? orderByIn = 'id DESC'}) async {
+  Future<List<EmployeeDto>> getEmployees({
+    String? name,
+    bool withDeleted = false,
+    int? limitIn = 100,
+    String? orderByIn = 'id DESC',
+  }) async {
     Query<Map<String, dynamic>> employeeCollection =
-        prepareEmployeeCollectionQuery(name: name, limitIn: limitIn, orderByIn: orderByIn);
+        prepareEmployeeCollectionQuery(name: name, withDeleted: withDeleted, limitIn: limitIn, orderByIn: orderByIn);
 
     return await employeeCollection.get().then((QuerySnapshot<Map<String, dynamic>> employeeSnapshot) =>
         employeeSnapshot.docs
             .map((QueryDocumentSnapshot<Map<String, dynamic>> employeeDocumentSnapshot) =>
-                Employee.fromNoSqlWithSpecialty(employeeDocumentSnapshot.data()))
+                EmployeeDto.fromNoSqlWithSpecialty(employeeDocumentSnapshot.data()))
             .toList());
   }
 
-  Stream<List<Employee>> getStreamOfEmployees(
-      {String? name, int? specialtyId, int? limitIn = 100, String? orderByIn = 'id DESC'}) async* {
+  Stream<List<EmployeeDto>> getStreamOfEmployees({
+    String? name,
+    int? specialtyId,
+    int? limitIn = 100,
+    String? orderByIn = 'id DESC',
+  }) async* {
     Query<Map<String, dynamic>> employeeStreamCollection =
         prepareEmployeeCollectionQuery(name: name, specialtyId: specialtyId, limitIn: limitIn, orderByIn: orderByIn);
 
@@ -162,56 +198,68 @@ class EmployeeCfsCollection extends WorkScheduleFirestoreCollection {
 
     yield* employeeSnapshots.map((QuerySnapshot<Map<String, dynamic>> employeeSnapshot) => employeeSnapshot.docs
         .map((QueryDocumentSnapshot<Map<String, dynamic>> employeeDocumentSnapshot) =>
-            Employee.fromNoSqlWithSpecialty(employeeDocumentSnapshot.data()))
+            EmployeeDto.fromNoSqlWithSpecialty(employeeDocumentSnapshot.data()))
         .toList());
   }
 
-  Future<Employee> getEmployee(int employeeId) async {
+  Future<EmployeeDto> getEmployee(int employeeId) async {
     Query<Map<String, dynamic>> employeeCollection = prepareEmployeeCollectionQuery(limitIn: 1, orderByIn: null);
     employeeCollection = employeeCollection.where('id', isEqualTo: employeeId);
 
     return await employeeCollection.get().then((QuerySnapshot<Map<String, dynamic>> employeeSnapshot) =>
         employeeSnapshot.docs
             .map((QueryDocumentSnapshot<Map<String, dynamic>> employeeDocumentSnapshot) =>
-                Employee.fromNoSqlWithSpecialty(employeeDocumentSnapshot.data()))
+                EmployeeDto.fromNoSqlWithSpecialty(employeeDocumentSnapshot.data()))
             .toList()
-            .first);
+            .last);
   }
 
-  Future<int> updateEmployee(Employee employee) async {
+  Future<EmployeeDto> updateEmployee(EmployeeDto employee) async {
     final String docId = await _employeeCollection
-        .where(EmployeeRepository.columnId, isEqualTo: employee.id)
+        .where(EmployeeFieldFirebase.id.key, isEqualTo: employee.id)
         .get()
-        .then((employeeSnapshot) => employeeSnapshot.docs.first.id);
+        .then((employeeSnapshot) => employeeSnapshot.docs.last.id);
     _employeeCollection
         .doc(docId)
         .update(employee.toNoSqlWithSpecialty())
-        .onError((e, _) => print("Error update Employee document: $e"));
+        .onError((e, _) => throw ("Error update EmployeeDto document: $e"));
 
-    return employee.id;
+    return employee;
   }
 
   Future<void> softDeleteEmployee(int employeeId) async {
     final QuerySnapshot employeeSnapshot =
-        await _employeeCollection.where(EmployeeRepository.columnId, isEqualTo: employeeId).limit(1).get();
+        await _employeeCollection.where(EmployeeFieldFirebase.id.key, isEqualTo: employeeId).limit(1).get();
 
     if (employeeSnapshot.docs.isNotEmpty) {
       _employeeCollection
-          .doc(employeeSnapshot.docs.first.id)
-          .update({SoftDeleteFirestore.columnDeletedAt: DateTime.now()}).onError(
-              (e, _) => print("Error soft delete Employee document: $e"));
+          .doc(employeeSnapshot.docs.last.id)
+          .update({SoftDeleteFirestoreMixin.columnDeletedAt: DateTime.now()}).onError(
+              (e, _) => throw ('Error soft delete Employee document: $e'));
+    }
+  }
+
+  Future<void> restoreEmployee(int employeeId) async {
+    final QuerySnapshot employeeSnapshot =
+        await _employeeCollection.where(EmployeeFieldFirebase.id.key, isEqualTo: employeeId).limit(1).get();
+
+    if (employeeSnapshot.docs.isNotEmpty) {
+      _employeeCollection
+          .doc(employeeSnapshot.docs.last.id)
+          .update({SoftDeleteFirestoreMixin.columnDeletedAt: null}).onError(
+              (e, _) => throw ('Error restore Employee document: $e'));
     }
   }
 
   deleteEmployee(int employeeId) async {
     final QuerySnapshot employeeSnapshot =
-        await _employeeCollection.where(EmployeeRepository.columnId, isEqualTo: employeeId).limit(1).get();
+        await _employeeCollection.where(EmployeeFieldFirebase.id.key, isEqualTo: employeeId).limit(1).get();
 
     if (employeeSnapshot.docs.isNotEmpty) {
       _employeeCollection
-          .doc(employeeSnapshot.docs.first.id)
+          .doc(employeeSnapshot.docs.last.id)
           .delete()
-          .onError((e, _) => print("Error delete Employee document: $e"));
+          .onError((e, _) => throw ('Error delete Employee document: $e'));
     }
   }
 }

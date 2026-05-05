@@ -1,13 +1,18 @@
-import 'package:sqflite/sqflite.dart';
+import 'dart:async';
 
-import 'package:work_schedule/src/core/data/models/specialty.dart';
+import 'package:sqflite/sqflite.dart';
+import 'package:work_schedule/src/core/data/dtos/specialty_dto.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/mixins/soft_delete_sql.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/work_schedule_sqflite_dao.dart';
-import 'package:work_schedule/src/core/data/repositories/specialty_repository.dart';
+import 'package:work_schedule/src/core/data/schemas/specialty_field_sqlite.dart';
 
 class SpecialtyDao extends WorkScheduleSqfliteDao {
   @override
   String get tableName => 'specialties_table';
+  final StreamController<List<SpecialtyDto>> _streamController = StreamController.broadcast();
+
+  String? _currentNameFilter;
+  bool _currentWithDeletedFilter = false;
 
   static final SpecialtyDao _instance = SpecialtyDao._();
 
@@ -17,19 +22,21 @@ class SpecialtyDao extends WorkScheduleSqfliteDao {
 
   SpecialtyDao._();
 
+  Future<Database> get db async => await _instance.database;
+
   List<Map<String, dynamic>> _getSpecialtiesMap() {
     return [
-      {SpecialtyRepository.columnId: 1, SpecialtyRepository.columnName: 'Beautician'},
-      {SpecialtyRepository.columnId: 2, SpecialtyRepository.columnName: 'Manicure'},
-      {SpecialtyRepository.columnId: 3, SpecialtyRepository.columnName: 'Masseur'},
+      {SpecialtyFieldSqlite.id.key: 1, SpecialtyFieldSqlite.name.key: 'Beautician'},
+      {SpecialtyFieldSqlite.id.key: 2, SpecialtyFieldSqlite.name.key: 'Manicure'},
+      {SpecialtyFieldSqlite.id.key: 3, SpecialtyFieldSqlite.name.key: 'Masseur'},
     ];
   }
 
   Future createTable(Database db, int version) async {
     await db.execute('''
       CREATE TABLE $tableName (
-        ${SpecialtyRepository.columnId} INTEGER PRIMARY KEY AUTOINCREMENT,
-        ${SpecialtyRepository.columnName} TEXT NOT NULL UNIQUE,
+        ${SpecialtyFieldSqlite.id.key} INTEGER PRIMARY KEY AUTOINCREMENT,
+        ${SpecialtyFieldSqlite.name.key} TEXT NOT NULL UNIQUE,
         $rowCreateSoftDeleteColumn
       );
     ''');
@@ -38,112 +45,147 @@ class SpecialtyDao extends WorkScheduleSqfliteDao {
   }
 
   Future<List<List<Object?>>> fillSpecialties({Database? databaseIn}) async {
-    Set<Specialty> specialties = {};
+    Set<SpecialtyDto> specialties = {};
     _getSpecialtiesMap().forEach((Map<String, dynamic> employeeMap) {
-      specialties.add(Specialty.fromMap(employeeMap));
+      specialties.add(SpecialtyDto.fromMap(employeeMap));
     });
     List<List<Object?>> result = await insertBatchSpecialties(specialties, databaseIn: databaseIn);
 
     return result;
   }
 
-  Future<int> insertSpecialty(Specialty specialty) async {
-    Database db = await _instance.database;
-    return await db.insert(tableName, specialty.toMap());
+  Future<void> _internalRefresh() async {
+    final specialties = await getSpecialties(nameLike: _currentNameFilter, withDeleted: _currentWithDeletedFilter);
+
+    if (!_streamController.isClosed) {
+      _streamController.add(specialties);
+    }
   }
 
-  Future<List<List<Object?>>> insertBatchSpecialties(Set<Specialty> specialties, {Database? databaseIn}) async {
-    Database db = databaseIn ?? await _instance.database;
+  Future<int> insertSpecialty(SpecialtyDto specialty) async {
+    final id = await (await db).insert(tableName, specialty.toMap());
+
+    _internalRefresh();
+    return id;
+  }
+
+  Future<List<List<Object?>>> insertBatchSpecialties(Set<SpecialtyDto> specialties, {Database? databaseIn}) async {
+    Database db = databaseIn ?? await this.db;
     List<List<Object?>> results = [];
     db.transaction((txn) async {
       Batch batch = txn.batch();
-      for (Specialty specialty in specialties) {
+      for (SpecialtyDto specialty in specialties) {
         batch.insert(tableName, specialty.toMap());
       }
 
       results.add(await batch.commit(noResult: false));
     });
 
+    _internalRefresh();
     return results;
   }
 
-  Future<List<Specialty>> getSpecialties({String? nameLike, int? limitIn = 100, String? orderByIn = 'id DESC'}) async {
-    Database db = await _instance.database;
-    final List<Map<String, dynamic>> result;
+  Future<void> forceRefresh({String? name, bool withDeleted = false}) async {
+    _currentNameFilter = name;
+    _currentWithDeletedFilter = withDeleted;
 
-    if (nameLike != null && nameLike.isNotEmpty) {
-      result = await db.query(
-        tableName,
-        where: '${SoftDeleteSql.onWhereNotDeleted()} AND ${SpecialtyRepository.columnName} LIKE ?',
-        whereArgs: ["%$nameLike%"],
-        limit: limitIn,
-        orderBy: orderByIn,
-      );
-    } else {
-      result = await db.query(
-        tableName,
-        where: SoftDeleteSql.onWhereNotDeleted(),
-        limit: limitIn,
-        orderBy: orderByIn,
-      );
-    }
-
-    return List.generate(result.length, (i) => Specialty.fromMap(result[i]));
+    await _internalRefresh();
   }
 
-  Future<Specialty> getSpecialty(int specialtyId) async {
-    Database db = await _instance.database;
-    final List<Map<String, dynamic>> map = await db.query(
+  Stream<List<SpecialtyDto>> getStreamOfSpecialties({String? name, bool withDeleted = false}) {
+    forceRefresh(name: name, withDeleted: withDeleted);
+
+    return _streamController.stream;
+  }
+
+  Future<List<SpecialtyDto>> getSpecialties({
+    String? nameLike,
+    bool withDeleted = false,
+    int? limitIn = 100,
+    String? orderByIn = 'id DESC',
+  }) async {
+    final List<Map<String, dynamic>> result;
+    String whereString = ' 1=1 ';
+    List whereList = [];
+
+    if (nameLike != null && nameLike.isNotEmpty) {
+      whereString = '${SpecialtyFieldSqlite.name.key} LIKE ?';
+      whereList.add("%$nameLike%");
+    }
+
+    if (!withDeleted) {
+      whereString += whereString.isEmpty ? ' ' : ' AND ';
+      whereString += SoftDeleteSqlMixin.onWhereNotDeleted();
+    }
+
+    result = await (await db).query(
       tableName,
-      where: '${SoftDeleteSql.onWhereNotDeleted()} AND ${SpecialtyRepository.columnId} = ?',
+      where: whereString,
+      whereArgs: whereList,
+      limit: limitIn,
+      orderBy: orderByIn,
+    );
+
+    return List.generate(result.length, (i) => SpecialtyDto.fromMap(result[i]));
+  }
+
+  Future<SpecialtyDto> getSpecialty(int specialtyId) async {
+    final map = await (await db).query(
+      tableName,
+      where: '${SoftDeleteSqlMixin.onWhereNotDeleted()} AND ${SpecialtyFieldSqlite.id.key} = ?',
       whereArgs: [specialtyId],
     );
 
-    return Specialty.fromMap(map.last);
-  }
-
-  Future<Specialty> upsertSpecialty(Specialty specialty) async {
-    Database db = await _instance.database;
-    Map<String, dynamic> specialtyMap = specialty.toMap();
-    int? count = Sqflite.firstIntValue(await db.rawQuery(
-      'SELECT COUNT(*) FROM $tableName WHERE id = ?',
-      [specialty.id],
-    ));
-
-    if (count == 0) {
-      specialtyMap[SpecialtyRepository.columnId] = await insertSpecialty(specialty);
-      specialty = Specialty.fromMap(specialtyMap);
-    } else {
-      await db.update(
-        tableName,
-        specialtyMap,
-        where: 'id = ?',
-        whereArgs: [specialty.id],
-      );
+    if (map.isEmpty) {
+      throw StateError('Specialty with id=$specialtyId not found or soft-deleted');
     }
 
-    return specialty;
+    return SpecialtyDto.fromMap(map.last);
   }
 
-  Future<int> updateSpecialty(Specialty specialty) async {
-    Database db = await _instance.database;
-
-    return await db.update(
+  Future<int> updateSpecialty(SpecialtyDto specialty) async {
+    await (await db).update(
       tableName,
       specialty.toMap(),
-      where: '${SpecialtyRepository.columnId} = ?',
+      where: '${SpecialtyFieldSqlite.id.key} = ?',
       whereArgs: [specialty.id],
     );
+
+    _internalRefresh();
+    return specialty.id;
   }
 
   Future<void> softDeleteSpecialty(int specialtyId) async {
-    Database db = await _instance.database;
-    await db.update(tableName, {SoftDeleteSql.columnDeletedAt: DateTime.now().millisecondsSinceEpoch},
-        where: '${SpecialtyRepository.columnId} = ?', whereArgs: [specialtyId]);
+    await (await db).update(
+      tableName,
+      {SoftDeleteSqlMixin.columnDeletedAt: DateTime.now().millisecondsSinceEpoch},
+      where: '${SpecialtyFieldSqlite.id.key} = ?',
+      whereArgs: [specialtyId],
+    );
+    _internalRefresh();
+  }
+
+  Future<void> restoreSpecialty(int specialtyId) async {
+    await (await db).update(
+      tableName,
+      {SoftDeleteSqlMixin.columnDeletedAt: null},
+      where: '${SpecialtyFieldSqlite.id.key} = ?',
+      whereArgs: [specialtyId],
+    );
+    _internalRefresh();
   }
 
   Future<void> deleteSpecialty(int specialtyId) async {
-    Database db = await _instance.database;
-    await db.delete(tableName, where: '${SpecialtyRepository.columnId} = ?', whereArgs: [specialtyId]);
+    await (await db).delete(
+      tableName,
+      where: '${SpecialtyFieldSqlite.id.key} = ?',
+      whereArgs: [specialtyId],
+    );
+    _internalRefresh();
+  }
+
+  void dispose() {
+    _streamController.close();
+    dispose();
   }
 }

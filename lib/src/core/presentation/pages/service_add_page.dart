@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:work_schedule/src/core/data/models/model.dart';
-import 'package:work_schedule/src/core/data/models/service.dart';
+import 'package:work_schedule/src/core/domain/entities/service.dart';
 import 'package:work_schedule/src/core/presentation/widgets/service_add_widget.dart';
 
 class ServiceAddPage extends StatelessWidget {
@@ -13,7 +12,7 @@ class ServiceAddPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          !(service?.id != null && service!.id > Model.idForCreating)
+          service == null || service!.isNew
               ? 'Add service Form'
               : 'Edit service form of ${service?.name}',
         ),

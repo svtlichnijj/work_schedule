@@ -1,8 +1,8 @@
 import 'package:sqflite/sqflite.dart';
-import 'package:work_schedule/src/core/data/models/service.dart';
+import 'package:work_schedule/src/core/data/dtos/service_dto.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/mixins/soft_delete_sql.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/work_schedule_sqflite_dao.dart';
-import 'package:work_schedule/src/core/data/repositories/service_repository.dart';
+import 'package:work_schedule/src/core/data/schemas/service_field_sqlite.dart';
 
 class ServiceDao extends WorkScheduleSqfliteDao {
   @override
@@ -16,28 +16,22 @@ class ServiceDao extends WorkScheduleSqfliteDao {
 
   ServiceDao._();
 
+  Future<Database> get db async => await _instance.database;
+
   List<Map<String, dynamic>> _getServicesMap() {
     return [
-      {ServiceRepository.columnId: 1, ServiceRepository.columnName: 'Hour', ServiceRepository.columnDuration: 3600},
-      {
-        ServiceRepository.columnId: 2,
-        ServiceRepository.columnName: 'Half-hour',
-        ServiceRepository.columnDuration: 1800
-      },
-      {
-        ServiceRepository.columnId: 3,
-        ServiceRepository.columnName: 'Three-hour',
-        ServiceRepository.columnDuration: 10800
-      },
+      {ServiceFieldSqlite.id.key: 1, ServiceFieldSqlite.name.key: 'Hour', ServiceFieldSqlite.duration.key: 3600},
+      {ServiceFieldSqlite.id.key: 2, ServiceFieldSqlite.name.key: 'Half-hour', ServiceFieldSqlite.duration.key: 1800},
+      {ServiceFieldSqlite.id.key: 3, ServiceFieldSqlite.name.key: 'Three-hour', ServiceFieldSqlite.duration.key: 10800},
     ];
   }
 
   Future createTable(Database db, int version) async {
     await db.execute('''
       CREATE TABLE $tableName (
-        ${ServiceRepository.columnId} INTEGER PRIMARY KEY AUTOINCREMENT,
-        ${ServiceRepository.columnName} TEXT NOT NULL UNIQUE,
-        ${ServiceRepository.columnDuration} INT UNSIGNED NOT NULL DEFAULT '0',
+        ${ServiceFieldSqlite.id.key} INTEGER PRIMARY KEY AUTOINCREMENT,
+        ${ServiceFieldSqlite.name.key} TEXT NOT NULL UNIQUE,
+        ${ServiceFieldSqlite.duration.key} INT UNSIGNED NOT NULL DEFAULT '0',
         $rowCreateSoftDeleteColumn
       );
     ''');
@@ -46,26 +40,25 @@ class ServiceDao extends WorkScheduleSqfliteDao {
   }
 
   Future<List<List<Object?>>> fillServices({Database? databaseIn}) async {
-    Set<Service> services = {};
+    Set<ServiceDto> services = {};
     _getServicesMap().forEach((Map<String, dynamic> employeeMap) {
-      services.add(Service.fromMap(employeeMap));
+      services.add(ServiceDto.fromMap(employeeMap));
     });
     List<List<Object?>> result = await insertBatchServices(services, databaseIn: databaseIn);
 
     return result;
   }
 
-  Future<int> insertService(Service service) async {
-    Database db = await _instance.database;
-    return await db.insert(tableName, service.toMap());
+  Future<int> insertService(ServiceDto service) async {
+    return await (await db).insert(tableName, service.toMap());
   }
 
-  Future<List<List<Object?>>> insertBatchServices(Set<Service> services, {Database? databaseIn}) async {
-    Database db = databaseIn ?? await _instance.database;
+  Future<List<List<Object?>>> insertBatchServices(Set<ServiceDto> services, {Database? databaseIn}) async {
+    Database db = databaseIn ?? await this.db;
     List<List<Object?>> results = [];
     db.transaction((txn) async {
       Batch batch = txn.batch();
-      for (Service service in services) {
+      for (ServiceDto service in services) {
         batch.insert(tableName, service.toMap());
       }
 
@@ -75,48 +68,52 @@ class ServiceDao extends WorkScheduleSqfliteDao {
     return results;
   }
 
-  Future<List<Service>> getServices({String? nameLike, int? limitIn = 100, String? orderByIn = 'id DESC'}) async {
-    Database db = await _instance.database;
+  Future<List<ServiceDto>> getServices({
+    String? nameLike,
+    bool withDeleted = false,
+    int? limitIn = 100,
+    String? orderByIn = 'id DESC',
+  }) async {
     final List<Map<String, dynamic>> result;
+    String whereString = ' 1=1 ';
+    List whereList = [];
 
     if (nameLike != null && nameLike.isNotEmpty) {
-      result = await db.query(
-        tableName,
-        where: '${SoftDeleteSql.onWhereNotDeleted()} AND ${ServiceRepository.columnName} LIKE ?',
-        whereArgs: ["%$nameLike%"],
-        limit: limitIn,
-        orderBy: orderByIn,
-      );
-    } else {
-      result = await db.query(
-        tableName,
-        where: SoftDeleteSql.onWhereNotDeleted(),
-        limit: limitIn,
-        orderBy: orderByIn,
-      );
+      whereString = '${ServiceFieldSqlite.name.key} LIKE ?';
+      whereList.add("%$nameLike%");
     }
 
-    return List.generate(result.length, (i) => Service.fromMap(result[i]));
+    if (!withDeleted) {
+      whereString += whereString.isEmpty ? ' ' : ' AND ';
+      whereString += SoftDeleteSqlMixin.onWhereNotDeleted();
+    }
+
+    result = await (await db).query(
+      tableName,
+      where: whereString,
+      whereArgs: whereList,
+      limit: limitIn,
+      orderBy: orderByIn,
+    );
+
+    return List.generate(result.length, (i) => ServiceDto.fromMap(result[i]));
   }
 
-  Future<Service> getService(int serviceId) async {
-    Database db = await _instance.database;
-    final List<Map<String, dynamic>> map = await db.query(
+  Future<ServiceDto> getService(int serviceId) async {
+    final List<Map<String, dynamic>> map = await (await db).query(
       tableName,
-      where: '${SoftDeleteSql.onWhereNotDeleted()} AND ${ServiceRepository.columnId} = ?',
+      where: '${SoftDeleteSqlMixin.onWhereNotDeleted()} AND ${ServiceFieldSqlite.id.key} = ?',
       whereArgs: [serviceId],
     );
 
-    return Service.fromMap(map.last);
+    return ServiceDto.fromMap(map.last);
   }
 
-  Future<Service> updateService(Service service) async {
-    final db = await _instance.database;
-
-    await db.update(
+  Future<ServiceDto> updateService(ServiceDto service) async {
+    await (await db).update(
       tableName,
       service.toMap(),
-      where: '${ServiceRepository.columnId} = ?',
+      where: '${ServiceFieldSqlite.id.key} = ?',
       whereArgs: [service.id],
     );
 
@@ -124,13 +121,28 @@ class ServiceDao extends WorkScheduleSqfliteDao {
   }
 
   Future<void> softDeleteService(int serviceId) async {
-    Database db = await _instance.database;
-    await db.update(tableName, {SoftDeleteSql.columnDeletedAt: DateTime.now().millisecondsSinceEpoch},
-        where: '${ServiceRepository.columnId} = ?', whereArgs: [serviceId]);
+    await (await db).update(
+      tableName,
+      {SoftDeleteSqlMixin.columnDeletedAt: DateTime.now().millisecondsSinceEpoch},
+      where: '${ServiceFieldSqlite.id.key} = ?',
+      whereArgs: [serviceId],
+    );
+  }
+
+  Future<void> softRestoreService(int serviceId) async {
+    await (await db).update(
+      tableName,
+      {SoftDeleteSqlMixin.columnDeletedAt: null},
+      where: '${ServiceFieldSqlite.id.key} = ?',
+      whereArgs: [serviceId],
+    );
   }
 
   Future<void> deleteService(int serviceId) async {
-    Database db = await _instance.database;
-    await db.delete(tableName, where: '${ServiceRepository.columnId} = ?', whereArgs: [serviceId]);
+    await (await db).delete(
+      tableName,
+      where: '${ServiceFieldSqlite.id.key} = ?',
+      whereArgs: [serviceId],
+    );
   }
 }

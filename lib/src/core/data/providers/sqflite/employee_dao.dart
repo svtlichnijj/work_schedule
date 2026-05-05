@@ -1,15 +1,17 @@
-import 'package:sqflite/sqflite.dart';
+import 'dart:async';
 
-import 'package:work_schedule/src/core/data/models/employee.dart';
+import 'package:sqflite/sqflite.dart';
+import 'package:work_schedule/src/core/data/dtos/employee_dto.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/mixins/soft_delete_sql.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/specialty_dao.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/work_schedule_sqflite_dao.dart';
-import 'package:work_schedule/src/core/data/repositories/employee_repository.dart';
-import 'package:work_schedule/src/core/data/repositories/specialty_repository.dart';
+import 'package:work_schedule/src/core/data/schemas/employee_field_sqlite.dart';
+import 'package:work_schedule/src/core/data/schemas/specialty_field_sqlite.dart';
 
 class EmployeeDao extends WorkScheduleSqfliteDao {
   @override
   String get tableName => 'employees_table';
+  final StreamController<List<EmployeeDto>> _streamController = StreamController.broadcast();
 
   static final EmployeeDao _instance = EmployeeDao._();
 
@@ -19,70 +21,72 @@ class EmployeeDao extends WorkScheduleSqfliteDao {
 
   EmployeeDao._();
 
+  Future<Database> get db async => await _instance.database;
+
   List<Map<String, dynamic>> _getEmployeesMap() {
     return [
       {
-        'employee.id': 1,
-        'employee.name': 'Ann',
-        'employee.specialty_id': 1,
-        'specialty.id': 1,
-        'specialty.name': 'Beautician'
+        EmployeeFieldSqlite.id.withAlias: 1,
+        EmployeeFieldSqlite.name.withAlias: 'Ann',
+        EmployeeFieldSqlite.specialtyId.withAlias: 1,
+        SpecialtyFieldSqlite.id.withAlias: 1,
+        SpecialtyFieldSqlite.name.withAlias: 'Beautician'
       },
       {
-        'employee.id': 2,
-        'employee.name': 'Lisa',
-        'employee.specialty_id': 2,
-        'specialty.id': 2,
-        'specialty.name': 'Manicure'
+        EmployeeFieldSqlite.id.withAlias: 2,
+        EmployeeFieldSqlite.name.withAlias: 'Lisa',
+        EmployeeFieldSqlite.specialtyId.withAlias: 2,
+        SpecialtyFieldSqlite.id.withAlias: 2,
+        SpecialtyFieldSqlite.name.withAlias: 'Manicure'
       },
       {
-        'employee.id': 3,
-        'employee.name': 'Sony',
-        'employee.specialty_id': 3,
-        'specialty.id': 3,
-        'specialty.name': 'Masseur'
+        EmployeeFieldSqlite.id.withAlias: 3,
+        EmployeeFieldSqlite.name.withAlias: 'Sony',
+        EmployeeFieldSqlite.specialtyId.withAlias: 3,
+        SpecialtyFieldSqlite.id.withAlias: 3,
+        SpecialtyFieldSqlite.name.withAlias: 'Masseur'
       },
       {
-        'employee.id': 4,
-        'employee.name': 'Ann2',
-        'employee.specialty_id': 3,
-        'specialty.id': 3,
-        'specialty.name': 'Masseur'
+        EmployeeFieldSqlite.id.withAlias: 4,
+        EmployeeFieldSqlite.name.withAlias: 'Ann2',
+        EmployeeFieldSqlite.specialtyId.withAlias: 3,
+        SpecialtyFieldSqlite.id.withAlias: 3,
+        SpecialtyFieldSqlite.name.withAlias: 'Masseur'
       },
       {
-        'employee.id': 5,
-        'employee.name': 'Lisa2',
-        'employee.specialty_id': 1,
-        'specialty.id': 1,
-        'specialty.name': 'Beautician'
+        EmployeeFieldSqlite.id.withAlias: 5,
+        EmployeeFieldSqlite.name.withAlias: 'Lisa2',
+        EmployeeFieldSqlite.specialtyId.withAlias: 1,
+        SpecialtyFieldSqlite.id.withAlias: 1,
+        SpecialtyFieldSqlite.name.withAlias: 'Beautician'
       },
       {
-        'employee.id': 6,
-        'employee.name': 'Sony2',
-        'employee.specialty_id': 2,
-        'specialty.id': 2,
-        'specialty.name': 'Manicure'
+        EmployeeFieldSqlite.id.withAlias: 6,
+        EmployeeFieldSqlite.name.withAlias: 'Sony2',
+        EmployeeFieldSqlite.specialtyId.withAlias: 2,
+        SpecialtyFieldSqlite.id.withAlias: 2,
+        SpecialtyFieldSqlite.name.withAlias: 'Manicure'
       },
       {
-        'employee.id': 7,
-        'employee.name': 'Ann3',
-        'employee.specialty_id': 2,
-        'specialty.id': 2,
-        'specialty.name': 'Manicure'
+        EmployeeFieldSqlite.id.withAlias: 7,
+        EmployeeFieldSqlite.name.withAlias: 'Ann3',
+        EmployeeFieldSqlite.specialtyId.withAlias: 2,
+        SpecialtyFieldSqlite.id.withAlias: 2,
+        SpecialtyFieldSqlite.name.withAlias: 'Manicure'
       },
       {
-        'employee.id': 8,
-        'employee.name': 'Lisa3',
-        'employee.specialty_id': 3,
-        'specialty.id': 3,
-        'specialty.name': 'Masseur'
+        EmployeeFieldSqlite.id.withAlias: 8,
+        EmployeeFieldSqlite.name.withAlias: 'Lisa3',
+        EmployeeFieldSqlite.specialtyId.withAlias: 3,
+        SpecialtyFieldSqlite.id.withAlias: 3,
+        SpecialtyFieldSqlite.name.withAlias: 'Masseur'
       },
       {
-        'employee.id': 9,
-        'employee.name': 'Sony3',
-        'employee.specialty_id': 1,
-        'specialty.id': 1,
-        'specialty.name': 'Beautician'
+        EmployeeFieldSqlite.id.withAlias: 9,
+        EmployeeFieldSqlite.name.withAlias: 'Sony3',
+        EmployeeFieldSqlite.specialtyId.withAlias: 1,
+        SpecialtyFieldSqlite.id.withAlias: 1,
+        SpecialtyFieldSqlite.name.withAlias: 'Beautician'
       },
     ];
   }
@@ -90,11 +94,11 @@ class EmployeeDao extends WorkScheduleSqfliteDao {
   Future createTable(Database db, int version) async {
     await db.execute('''
       CREATE TABLE $tableName (
-        ${EmployeeRepository.columnId} INTEGER PRIMARY KEY AUTOINCREMENT,
-        ${EmployeeRepository.columnName} TEXT NOT NULL,
-        ${EmployeeRepository.columnSpecialtyId} INTEGER NOT NULL,
+        ${EmployeeFieldSqlite.id.key} INTEGER PRIMARY KEY AUTOINCREMENT,
+        ${EmployeeFieldSqlite.name.key} TEXT NOT NULL,
+        ${EmployeeFieldSqlite.specialtyId.key} INTEGER NOT NULL,
         $rowCreateSoftDeleteColumn,
-        FOREIGN KEY (${EmployeeRepository.columnSpecialtyId}) REFERENCES ${SpecialtyDao().tableName} (${SpecialtyRepository.columnId}) 
+        FOREIGN KEY (${EmployeeFieldSqlite.specialtyId.key}) REFERENCES ${SpecialtyDao().tableName} (${SpecialtyFieldSqlite.id.key})
           ON DELETE NO ACTION ON UPDATE NO ACTION
       );
     ''');
@@ -103,142 +107,189 @@ class EmployeeDao extends WorkScheduleSqfliteDao {
   }
 
   Future<List<List<Object?>>> fillEmployees({Database? databaseIn}) async {
-    Set<Employee> employees = {};
+    Set<EmployeeDto> employees = {};
     _getEmployeesMap().forEach((Map<String, dynamic> employeeMap) {
-      employees.add(Employee.fromMapWithSpecialty(employeeMap));
+      employees.add(EmployeeDto.fromMapWithSpecialty(employeeMap));
     });
     List<List<Object?>> result = await insertBatchEmployees(employees, databaseIn: databaseIn);
 
     return result;
   }
 
-  Future<int> insertEmployee(Employee employee) async {
-    Database db = await _instance.database;
-    return await db.insert(tableName, employee.toMap());
+  Future<void> _notifyListeners() async {
+    final employees = await fetchEmployeesWithSpecialties();
+
+    if (!_streamController.isClosed) {
+      _streamController.add(employees);
+    }
   }
 
-  Future<List<List<Object?>>> insertBatchEmployees(Set<Employee> employees, {Database? databaseIn}) async {
-    Database db = databaseIn ?? await _instance.database;
+  Future<int> insertEmployee(EmployeeDto employee) async {
+    final id = await (await db).insert(tableName, employee.toMap());
+
+    _notifyListeners();
+    return id;
+  }
+
+  Future<List<List<Object?>>> insertBatchEmployees(Set<EmployeeDto> employees, {Database? databaseIn}) async {
+    Database db = databaseIn ?? await this.db;
     List<List<Object?>> results = [];
     db.transaction((txn) async {
       Batch batch = txn.batch();
-      for (Employee employee in employees) {
+      for (EmployeeDto employee in employees) {
         batch.insert(tableName, employee.toMap());
       }
 
       results.add(await batch.commit(noResult: false));
     });
 
+    _notifyListeners();
     return results;
   }
 
-  Future<List<Employee>> getEmployees({String? nameLike, int? limitIn = 100, String? orderByIn = 'id DESC'}) async {
-    Database db = await _instance.database;
+  Stream<List<EmployeeDto>> getStreamOfEmployees({String? name}) {
+    fetchEmployeesWithSpecialties(nameLike: name).then((employees) => _streamController.add(employees));
+
+    return _streamController.stream;
+  }
+
+  Future<List<EmployeeDto>> getEmployees({
+    String? nameLike,
+    bool withDeleted = false,
+    int? limitIn = 100,
+    String? orderByIn = 'id DESC',
+  }) async {
     final List<Map<String, dynamic>> result;
+    String whereString = ' 1=1 ';
+    List whereList = [];
 
     if (nameLike != null && nameLike.isNotEmpty) {
-      result = await db.query(
-        tableName,
-        where: '${SoftDeleteSql.onWhereNotDeleted()} AND ${EmployeeRepository.columnName} LIKE ?',
-        whereArgs: ["%$nameLike%"],
-        limit: limitIn,
-        orderBy: orderByIn,
-      );
-    } else {
-      result = await db.query(
-        tableName,
-        where: SoftDeleteSql.onWhereNotDeleted(),
-        limit: limitIn,
-        orderBy: orderByIn,
-      );
+      whereString = '${EmployeeFieldSqlite.name.key} LIKE ?';
+      whereList.add("%$nameLike%");
     }
 
-    return List.generate(result.length, (i) => Employee.fromMap(result[i]));
+    if (!withDeleted) {
+      whereString += whereString.isEmpty ? ' ' : ' AND ';
+      whereString += SoftDeleteSqlMixin.onWhereNotDeleted();
+    }
+
+    result = await (await db).query(
+      tableName,
+      where: whereString,
+      whereArgs: whereList,
+      limit: limitIn,
+      orderBy: orderByIn,
+    );
+
+    return List.generate(result.length, (i) => EmployeeDto.fromMap(result[i]));
   }
 
   String _querySelectWithSpecialties() {
-    EmployeeRepository employeeRepository = EmployeeRepository();
-    SpecialtyRepository specialtyRepository = SpecialtyRepository();
-
     return '''
       SELECT 
-        ${employeeRepository.joinAlias}.id AS '${employeeRepository.joinAlias}.id',
-        ${employeeRepository.joinAlias}.name AS '${employeeRepository.joinAlias}.name',
-        ${employeeRepository.joinAlias}.specialty_id AS '${employeeRepository.joinAlias}.specialty_id',
-        ${specialtyRepository.joinAlias}.id AS '${specialtyRepository.joinAlias}.id',
-        ${specialtyRepository.joinAlias}.name AS '${specialtyRepository.joinAlias}.name'
-        FROM $tableName AS ${employeeRepository.joinAlias}
-      INNER JOIN ${SpecialtyDao().tableName} as ${specialtyRepository.joinAlias}
-        ON ${employeeRepository.joinAlias}.${employeeRepository.foreignKeyColumnName} = ${specialtyRepository.joinAlias}.${specialtyRepository.innerKeyColumnName}
+        ${EmployeeFieldSqlite.id.withAlias} AS '${EmployeeFieldSqlite.id.withAlias}',
+        ${EmployeeFieldSqlite.name.withAlias} AS '${EmployeeFieldSqlite.name.withAlias}',
+        ${EmployeeFieldSqlite.specialtyId.withAlias} AS '${EmployeeFieldSqlite.specialtyId.withAlias}',
+        ${EmployeeFieldSqlite.deletedAt.withAlias} AS '${EmployeeFieldSqlite.deletedAt.withAlias}',
+        ${SpecialtyFieldSqlite.id.withAlias} AS '${SpecialtyFieldSqlite.id.withAlias}',
+        ${SpecialtyFieldSqlite.name.withAlias} AS '${SpecialtyFieldSqlite.name.withAlias}',
+        ${SpecialtyFieldSqlite.deletedAt.withAlias} AS '${SpecialtyFieldSqlite.deletedAt.withAlias}'
+        FROM $tableName AS ${EmployeeFieldSqlite.alias}
+      INNER JOIN ${SpecialtyDao().tableName} AS ${SpecialtyFieldSqlite.alias}
+        ON ${EmployeeFieldSqlite.specialtyId.withAlias} = ${SpecialtyFieldSqlite.id.withAlias}
     ''';
   }
 
-  Future<List<Employee>> fetchEmployeesWithSpecialties({String? nameLike}) async {
-    Database db = await _instance.database;
-    String rawQuery = '''
-      ${_querySelectWithSpecialties()}
-      WHERE ${SoftDeleteSql.onWhereNotDeleted(alias: EmployeeRepository().joinAlias)}
-    ''';
+  Future<List<EmployeeDto>> fetchEmployeesWithSpecialties({
+    String? nameLike,
+    bool withDeleted = false,
+  }) async {
+    String rawQuery = _querySelectWithSpecialties();
     List arguments = [];
 
     if (nameLike != null && nameLike.isNotEmpty) {
-      rawQuery += ''' AND ${EmployeeRepository.columnName} LIKE ?
+      rawQuery += ''' AND ${EmployeeFieldSqlite.name.key} LIKE ?
       ''';
       arguments.add(nameLike);
     }
 
-    final List<Map<String, dynamic>> maps = await db.rawQuery(rawQuery, arguments);
+    if (!withDeleted) {
+      rawQuery += ''' WHERE ${SoftDeleteSqlMixin.onWhereNotDeleted(alias: EmployeeFieldSqlite.alias)}
+      ''';
+    }
 
-    return List.generate(maps.length, (i) => Employee.fromMapWithSpecialty(maps[i]));
+    final List<Map<String, dynamic>> maps = await (await db).rawQuery(rawQuery, arguments);
+
+    return List.generate(maps.length, (i) => EmployeeDto.fromMapWithSpecialty(maps[i]));
   }
 
-  Future<Employee> getEmployee(int employeeId) async {
-    Database db = await _instance.database;
-    final List<Map<String, dynamic>> map = await db.query(
+  Future<EmployeeDto> getEmployee(int employeeId) async {
+    final map = await (await db).query(
       tableName,
-      where: '${SoftDeleteSql.onWhereNotDeleted()} = ? AND ${EmployeeRepository.columnId}',
+      where: '${SoftDeleteSqlMixin.onWhereNotDeleted()} AND ${EmployeeFieldSqlite.id.key} = ?',
       whereArgs: [employeeId],
     );
 
-    return Employee.fromMap(map.last);
+    if (map.isEmpty) {
+      throw StateError('Employee with id=$employeeId not found or soft-deleted');
+    }
+
+    return EmployeeDto.fromMap(map.last);
   }
 
-  Future<Employee> getEmployeeWithSpecialty(int employeeId) async {
-    Database db = await _instance.database;
+  Future<EmployeeDto> getEmployeeWithSpecialty(int employeeId) async {
     String rawQuery = '''
       ${_querySelectWithSpecialties()}
-      WHERE ${SoftDeleteSql.onWhereNotDeleted(alias: EmployeeRepository().joinAlias)} 
-        AND ${EmployeeRepository().joinAlias}.${EmployeeRepository.columnId} = ?
+      WHERE ${EmployeeFieldSqlite.id.withAlias} = ?
     ''';
-    final List<Map<String, dynamic>> map = await db.rawQuery(rawQuery, [employeeId]);
+    final List<Map<String, dynamic>> map = await (await db).rawQuery(rawQuery, [employeeId]);
 
-    return Employee.fromMapWithSpecialty(map.last);
+    return EmployeeDto.fromMapWithSpecialty(map.last);
   }
 
-  Future<int?> employeesCount() async {
-    Database db = await _instance.database;
-    return Sqflite.firstIntValue(await db.rawQuery('SELECT COUNT(*) FROM $tableName'));
-  }
-
-  Future<int> updateEmployee(Employee employee) async {
-    Database db = await _instance.database;
-
-    return await db.update(
+  Future<EmployeeDto> updateEmployee(EmployeeDto employee) async {
+    await (await db).update(
       tableName,
       employee.toMap(),
-      where: '${EmployeeRepository.columnId} = ?',
+      where: '${EmployeeFieldSqlite.id.key} = ?',
       whereArgs: [employee.id],
     );
+
+    _notifyListeners();
+    return employee;
   }
 
-  Future<int> softDeleteEmployee(int employeeId) async {
-    Database db = await _instance.database;
-    return await db.update(tableName, {SoftDeleteSql.columnDeletedAt: DateTime.now().millisecondsSinceEpoch},
-        where: '${EmployeeRepository.columnId} = ?', whereArgs: [employeeId]);
+  Future<void> softDeleteEmployee(int employeeId) async {
+    await (await db).update(
+      tableName,
+      {SoftDeleteSqlMixin.columnDeletedAt: DateTime.now().millisecondsSinceEpoch},
+      where: '${EmployeeFieldSqlite.id.key} = ?',
+      whereArgs: [employeeId],
+    );
+    _notifyListeners();
   }
 
-  Future<int> deleteEmployee(int employeeId) async {
-    Database db = await _instance.database;
-    return await db.delete(tableName, where: '${EmployeeRepository.columnId} = ?', whereArgs: [employeeId]);
+  Future<void> restoreEmployee(int employeeId) async {
+    await (await db).update(
+      tableName,
+      {SoftDeleteSqlMixin.columnDeletedAt: null},
+      where: '${EmployeeFieldSqlite.id.key} = ?',
+      whereArgs: [employeeId],
+    );
+    _notifyListeners();
+  }
+
+  Future<void> deleteEmployee(int employeeId) async {
+    await (await db).delete(
+      tableName,
+      where: '${EmployeeFieldSqlite.id.key} = ?',
+      whereArgs: [employeeId],
+    );
+    _notifyListeners();
+  }
+
+  void dispose() {
+    _streamController.close();
+    dispose();
   }
 }

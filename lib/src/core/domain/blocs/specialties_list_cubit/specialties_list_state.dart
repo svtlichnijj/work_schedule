@@ -2,41 +2,33 @@ part of 'specialties_list_cubit.dart';
 
 @immutable
 abstract class SpecialtiesListState {
-  const SpecialtiesListState();
+  final bool includeDeleted;
+
+  const SpecialtiesListState({required this.includeDeleted});
 }
 
 class SpecialtiesListInitial extends SpecialtiesListState {
-  const SpecialtiesListInitial();
+  const SpecialtiesListInitial({required super.includeDeleted});
 }
 
 class SpecialtiesListLoading extends SpecialtiesListState {
-  const SpecialtiesListLoading();
+  const SpecialtiesListLoading({required super.includeDeleted});
 }
 
-class SpecialtiesListLoaded extends SpecialtiesListState {
+class SpecialtiesListLoaded extends SpecialtiesListState with EquatableMixin {
   final List<Specialty> specialties;
 
-  const SpecialtiesListLoaded(this.specialties);
+  const SpecialtiesListLoaded(this.specialties, {required super.includeDeleted});
 
   @override
-  bool operator ==(Object other) {
-    return identical(this, other) || (other is SpecialtiesListLoaded && other.specialties == specialties);
-  }
-
-  @override
-  int get hashCode => specialties.hashCode;
+  List<Object?> get props => [specialties, includeDeleted];
 }
 
-class SpecialtiesListError extends SpecialtiesListState {
+class SpecialtiesListError extends SpecialtiesListState with EquatableMixin {
   final String message;
 
-  const SpecialtiesListError(this.message);
+  const SpecialtiesListError(this.message, {required super.includeDeleted});
 
   @override
-  bool operator ==(Object other) {
-    return identical(this, other) || (other is SpecialtiesListError && other.message == message);
-  }
-
-  @override
-  int get hashCode => message.hashCode;
+  List<Object?> get props => [message, includeDeleted];
 }

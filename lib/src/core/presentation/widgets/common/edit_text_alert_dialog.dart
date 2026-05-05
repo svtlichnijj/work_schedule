@@ -48,7 +48,9 @@ class EditTextAlertDialog extends StatelessWidget {
             callback(textEditingController.text);
             if (autoClose) Navigator.pop(context, textEditingController.text);
           },
-          child: processing ? const CircularProgressIndicator() : Text(submitText),
+          child: processing
+              ? const SizedBox.square(dimension: 30.0, child: CircularProgressIndicator())
+              : Text(submitText),
         ),
       ],
     );

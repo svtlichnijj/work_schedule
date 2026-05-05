@@ -1,0 +1,69 @@
+import 'package:work_schedule/src/core/constants/enums/backend.dart';
+import 'package:work_schedule/src/core/data/datasources/employee/employee_firestore_data_source.dart';
+import 'package:work_schedule/src/core/data/datasources/employee/employee_sqflite_data_source.dart';
+import 'package:work_schedule/src/core/data/datasources/service/service_firestore_data_source.dart';
+import 'package:work_schedule/src/core/data/datasources/service/service_sqflite_data_source.dart';
+import 'package:work_schedule/src/core/data/datasources/specialty/specialty_firestore_data_source.dart';
+import 'package:work_schedule/src/core/data/datasources/specialty/specialty_sqflite_data_source.dart';
+import 'package:work_schedule/src/core/data/mappers/employee_direct_mapper.dart';
+import 'package:work_schedule/src/core/data/mappers/employee_mapper.dart';
+import 'package:work_schedule/src/core/data/mappers/service_direct_mapper.dart';
+import 'package:work_schedule/src/core/data/mappers/service_mapper.dart';
+import 'package:work_schedule/src/core/data/mappers/specialty_direct_mapper.dart';
+import 'package:work_schedule/src/core/data/mappers/specialty_mapper.dart';
+import 'package:work_schedule/src/core/data/providers/firebase/cloud_firestore/employee_cfs_collection.dart';
+import 'package:work_schedule/src/core/data/providers/firebase/cloud_firestore/service_cfs_collection.dart';
+import 'package:work_schedule/src/core/data/providers/firebase/cloud_firestore/specialty_cfs_collection.dart';
+import 'package:work_schedule/src/core/data/providers/sqflite/employee_dao.dart';
+import 'package:work_schedule/src/core/data/providers/sqflite/service_dao.dart';
+import 'package:work_schedule/src/core/data/providers/sqflite/specialty_dao.dart';
+import 'package:work_schedule/src/core/data/repositories_impl/employee_repository_impl.dart';
+import 'package:work_schedule/src/core/data/repositories_impl/service_repository_impl.dart';
+import 'package:work_schedule/src/core/data/repositories_impl/specialty_repository_impl.dart';
+import 'package:work_schedule/src/core/domain/repositories/employee_repository.dart';
+import 'package:work_schedule/src/core/domain/repositories/service_repository.dart';
+import 'package:work_schedule/src/core/domain/repositories/specialty_repository.dart';
+
+class DataSourceFactory {
+  final Backend backend;
+
+  DataSourceFactory(this.backend);
+
+  factory DataSourceFactory.fromEnvironment() {
+    return DataSourceFactory(
+      BackendX.parse(
+        String.fromEnvironment('BACKEND', defaultValue: Backend.sqflite.toString()),
+      ),
+    );
+  }
+
+  EmployeeRepository createEmployeeRepository() {
+    EmployeeMapper employeeMapper = EmployeeDirectMapper();
+    switch (backend) {
+      case Backend.sqflite:
+        return EmployeeRepositoryImpl(EmployeeSqfliteDataSource(EmployeeDao()), employeeMapper);
+      case Backend.firestore:
+        return EmployeeRepositoryImpl(EmployeeFirestoreDataSource(EmployeeCfsCollection()), employeeMapper);
+    }
+  }
+
+  SpecialtyRepository createSpecialtyRepository() {
+    SpecialtyMapper specialtyMapper = SpecialtyDirectMapper();
+    switch (backend) {
+      case Backend.sqflite:
+        return SpecialtyRepositoryImpl(SpecialtySqfliteDataSource(SpecialtyDao()), specialtyMapper);
+      case Backend.firestore:
+        return SpecialtyRepositoryImpl(SpecialtyFirestoreDataSource(SpecialtyCfsCollection()), specialtyMapper);
+    }
+  }
+
+  ServiceRepository createServiceRepository() {
+    ServiceMapper serviceMapper = ServiceDirectMapper();
+    switch (backend) {
+      case Backend.sqflite:
+        return ServiceRepositoryImpl(ServiceSqfliteDataSource(ServiceDao()), serviceMapper);
+      case Backend.firestore:
+        return ServiceRepositoryImpl(ServiceFirestoreDataSource(ServiceCfsCollection()), serviceMapper);
+    }
+  }
+}

@@ -38,13 +38,13 @@ timerSnackBar({
                       strokeWidth: 3.0,
                       value: value / (second * 1000),
                       color: Theme.of(context).colorScheme.primary,
-                      backgroundColor: Theme.of(context).colorScheme.background,
+                      backgroundColor: Theme.of(context).colorScheme.surface,
                     ),
                   ),
                   Center(
                     child: Text(
                       (second - (value / 1000)).toInt().toString(),
-                      textScaleFactor: 0.9,
+                      textScaler: const TextScaler.linear(0.9),
                     ),
                   ),
                 ],

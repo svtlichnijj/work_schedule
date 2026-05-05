@@ -11,12 +11,6 @@ final class ServicesListStarted implements ServicesListEvent {
   const ServicesListStarted({required this.nameLike});
 }
 
-final class ServicesListGot implements ServicesListEvent {
-  final String? nameLike;
-
-  const ServicesListGot({required this.nameLike});
-}
-
 class ServicesListFilterNameChanged extends ServicesListEvent {
   final String serviceName;
 
@@ -28,3 +22,5 @@ class ServicesListFilterSubmitted extends ServicesListEvent {
 
   const ServicesListFilterSubmitted({required this.serviceName});
 }
+
+class ServicesListToggleIncludeDeleted extends ServicesListEvent {}

@@ -1,213 +1,169 @@
 import 'package:flutter/material.dart';
-
-import 'package:work_schedule/src/core/data/models/employee.dart';
-import 'package:work_schedule/src/core/data/models/model.dart';
-import 'package:work_schedule/src/core/data/models/specialty.dart';
-import 'package:work_schedule/src/core/data/repositories/employee_repository.dart';
-import 'package:work_schedule/src/core/data/repositories/specialty_repository.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:work_schedule/src/core/domain/blocs/employee_cubit/employee_change_cubit.dart';
+import 'package:work_schedule/src/core/domain/entities/employee.dart';
+import 'package:work_schedule/src/core/domain/entities/specialty.dart';
+import 'package:work_schedule/src/core/domain/repositories/employee_repository.dart';
+import 'package:work_schedule/src/core/domain/repositories/specialty_repository.dart';
 import 'package:work_schedule/src/core/presentation/widgets/common/action_yes_no_index_alert_dialog.dart';
-import 'package:work_schedule/src/core/presentation/widgets/common/text_container.dart';
+import 'package:work_schedule/src/core/presentation/widgets/common/show_snack_bar.dart';
+import 'package:work_schedule/src/core/presentation/widgets/common/timer_snack_bar.dart';
 
-class EmployeeAddWidget extends StatefulWidget {
-  final Employee? employee;
+class EmployeeAddWidget extends StatelessWidget {
+  final Employee employee;
 
   const EmployeeAddWidget({Key? key, required this.employee}) : super(key: key);
 
   @override
-  State<EmployeeAddWidget> createState() => _EmployeeAddWidgetState();
-}
-
-class _EmployeeAddWidgetState extends State<EmployeeAddWidget> {
-  final _formKey = GlobalKey<FormState>();
-  late List<Specialty> specialties = [];
-  late final bool _isAddingEmployee;
-  late final Employee _employeeEntering;
-  late Employee _employeeUpserting;
-
-  @override
-  void initState() {
-    super.initState();
-
-    _fillSpecialties();
-    _fillEmployees();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return FutureBuilder(
-      future: _getEmployeeAddForm(context, widget.employee),
-      builder: (BuildContext context, AsyncSnapshot<Widget> snapshot) {
-        if (snapshot.hasData) {
-          return snapshot.data!;
-        } else if (snapshot.hasError) {
-          return Center(
-            child: TextContainer(text: "Can't load \"Add employee Form\"\nError: ${snapshot.error}"),
-          );
-        } else {
-          return const Center(
-              child: CircularProgressIndicator(
-            backgroundColor: Colors.blueAccent,
-          ));
-        }
-      },
+    return BlocProvider<EmployeeChangeCubit>(
+      create: (context) => EmployeeChangeCubit(
+        initialEmployee: employee,
+        employeeRepository: RepositoryProvider.of<EmployeeRepository>(context),
+        specialtyRepository: context.read<SpecialtyRepository>(),
+      ),
+      child: BlocConsumer<EmployeeChangeCubit, EmployeeChangeState>(
+        listener: (contextListener, state) {
+          if (state.message.isNotEmpty && state.status != EmployeeFormStatus.failure) {
+            showSnackBar(contextListener, state.message);
+          }
+          if (state.status == EmployeeFormStatus.success) {
+            ScaffoldMessenger.of(context).removeCurrentSnackBar();
+            Navigator.pop(context, true);
+          } else if (state.status == EmployeeFormStatus.failure) {
+            ScaffoldMessenger.of(context).removeCurrentSnackBar();
+            timerSnackBar(
+              context: context,
+              contentText: '${state.message}\nRetry',
+              second: 7,
+              action: () => context.read<EmployeeChangeCubit>().submitEmployee(),
+            );
+          }
+        },
+        builder: (context, employeeState) {
+          if (employeeState.status == EmployeeFormStatus.loading) {
+            return const Center(child: CircularProgressIndicator(backgroundColor: Colors.blueAccent));
+          } else {
+            return _getEmployeeForm(context);
+          }
+        },
+      ),
     );
   }
 
-  Future<Widget> _getEmployeeAddForm(BuildContext context, Employee? employee) async {
-    if (specialties.isEmpty) {
-      await _fillSpecialties();
-    }
-
-    return Scaffold(
-      body: Form(
-        key: _formKey,
-        onWillPop: () async {
-          bool? shouldPop = _employeeUpserting.isEqualsEmployees(_employeeEntering);
+  Widget _getEmployeeForm(BuildContext context) {
+    return BlocBuilder<EmployeeChangeCubit, EmployeeChangeState>(builder: (context, state) {
+      return Form(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, result) async {
+          if (didPop) return;
+          bool? shouldPop = state.employee.isEqualsEmployees(employee);
 
           if (!shouldPop) {
             shouldPop = await showDialog<bool>(
               context: context,
               builder: (context) {
+                String dialogTitle = 'creation';
                 String dialogContext = 'the continuation of the creation of the Employee';
 
-                if (!_isAddingEmployee) {
-                  dialogContext =
-                      'continuing to edit ${_employeeUpserting.name} (${_employeeUpserting.specialty.name})';
+                if (!state.employee.isNew) {
+                  dialogTitle = 'editing';
+                  dialogContext = 'continuing to edit ${state.employee.name} (${state.employee.specialty.name})';
                 }
 
                 return ActionYesNoIndexAlertDialog(
-                    content: 'Are you sure you want to cancel $dialogContext ?',
-                    falseText: 'Stay',
-                    trueText: 'Leave',
-                    callback: (isApprove) => {});
+                  title: 'Cancel $dialogTitle',
+                  content: 'Are you sure you want to cancel $dialogContext ?',
+                  falseText: 'Stay',
+                  trueText: 'Leave',
+                  callback: (isApprove) => {},
+                );
               },
             );
           }
 
-          return shouldPop!;
+          if (shouldPop != null && shouldPop && context.mounted) {
+            Navigator.of(context).pop(result);
+          }
         },
         child: Column(
           children: <Widget>[
             Expanded(
-                child: ListView(children: [
-              TextFormField(
-                initialValue: _employeeUpserting.name,
-                decoration: const InputDecoration(
-                  label: Text('Name'),
-                ),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Please enter Name';
-                  }
-
-                  return null;
-                },
-                onChanged: (String? value) {
-                  setState(() {
-                    _employeeUpserting.name = value!;
-                  });
-                },
-                onSaved: (String? value) {
-                  _employeeUpserting.name = value!;
-                },
+              child: ListView(
+                children: [
+                  _employeeNameField(context, state),
+                  _specialtiesDropdown(context, state),
+                ],
               ),
-              DropdownButtonFormField(
-                value: _employeeUpserting.specialty.id != Model.idForCreating ? _employeeUpserting.specialty.id : null,
-                items: specialties.map<DropdownMenuItem<int>>((Specialty specialty) {
-                  return DropdownMenuItem<int>(
-                    value: specialty.id,
-                    child: Text(specialty.name),
-                  );
-                }).toList(),
-                decoration: const InputDecoration(
-                  label: Text('Specialty'),
-                ),
-                validator: (int? value) {
-                  if (value == null) {
-                    return 'Please choice Specialty';
-                  }
-
-                  if (!specialties.any((specialty) => specialty.id == value)) {
-                    return 'Please choice correct Specialty';
-                  }
-
-                  return null;
-                },
-                onChanged: (int? value) {
-                  setState(() {
-                    _employeeUpserting.setSpecialtyId(value!);
-                  });
-                },
-                onSaved: (int? value) {
-                  _employeeUpserting.specialty = specialties.firstWhere((specialty) => specialty.id == value);
-                },
-              ),
-            ])),
+            ),
             Padding(
               padding: const EdgeInsets.only(bottom: 45.0),
-              child: ElevatedButton(
-                onPressed: () async {
-                  if (_formKey.currentState!.validate()) {
-                    _formKey.currentState?.save();
-                    _showSnackBar(context, 'Processing Data');
-                    await _upsertEmployee(context);
-                  }
-                },
-                child: Text(
-                  _isAddingEmployee ? 'Add employee' : 'Edit employee',
-                ),
-              ),
+              child: state.status == EmployeeFormStatus.submitting
+                  ? const ElevatedButton(
+                      onPressed: null,
+                      child: SizedBox(width: 24, height: 24, child: CircularProgressIndicator(color: Colors.white)),
+                    )
+                  : ElevatedButton(
+                      onPressed: () => context.read<EmployeeChangeCubit>().submitEmployee(),
+                      child: Text(
+                        context.read<EmployeeChangeCubit>().state.employee.isNew ? 'Add employee' : 'Edit employee',
+                      ),
+                    ),
             ),
           ],
         ),
+      );
+    });
+  }
+
+  Widget _employeeNameField(BuildContext context, EmployeeChangeState state) {
+    return TextFormField(
+      initialValue: state.employee.name,
+      decoration: InputDecoration(
+        label: const Text('Name'),
+        errorText: state.nameError,
       ),
+      onChanged: (String value) {
+        context.read<EmployeeChangeCubit>().nameChanged(value);
+      },
     );
   }
 
-  Future<void> _fillSpecialties() async {
-    specialties = await SpecialtyRepository().getAllSpecialties();
+  Widget _specialtiesDropdown(BuildContext context, EmployeeChangeState state) {
+    return DropdownButtonFormField(
+      value: state.employee.specialty.isEmpty ? null : state.employee.specialty.id,
+      items: _specialtiesDropdownList(context),
+      decoration: InputDecoration(label: const Text('Specialty'), errorText: state.specialtyError),
+      hint: const Text('Select a specialty'),
+      onChanged: (int? value) => context.read<EmployeeChangeCubit>().specialtyChanged(value),
+    );
   }
 
-  Future<void> _fillEmployees() async {
-    _isAddingEmployee = !(widget.employee?.id != null && widget.employee!.id > Model.idForCreating);
+  List<DropdownMenuItem<int>>? _specialtiesDropdownList(BuildContext context) {
+    final currentState = context.read<EmployeeChangeCubit>().state;
 
-    if (_isAddingEmployee) {
-      _employeeEntering = Employee(name: '', specialty: Specialty(name: ''));
-      _employeeUpserting = Employee(name: '', specialty: Specialty(name: ''));
-    } else {
-      _employeeEntering = Employee.fromMapWithSpecialty(widget.employee!.toMapWithSpecialty());
-      _employeeUpserting = Employee.fromMapWithSpecialty(widget.employee!.toMapWithSpecialty());
-    }
-  }
-
-  void _showSnackBar(BuildContext context, String text) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(text),
-      duration: const Duration(seconds: 5),
-    ));
-  }
-
-  Future<void> _upsertEmployee(BuildContext context) async {
-    int employeeIdOrUpdateCount;
-    EmployeeRepository employeeRepository = EmployeeRepository();
-    String successSnackMessage = '';
-
-    if (_isAddingEmployee) {
-      employeeIdOrUpdateCount = await employeeRepository.createEmployee(_employeeUpserting);
-      successSnackMessage = 'Created Employee #$employeeIdOrUpdateCount';
-    } else {
-      employeeIdOrUpdateCount = await employeeRepository.updateEmployee(_employeeUpserting);
-      successSnackMessage = 'Edited Employee #${_employeeUpserting.id}';
+    if ([EmployeeFormStatus.initial, EmployeeFormStatus.loading].contains(currentState)) {
+      return null;
     }
 
-    if (mounted) {
-      Navigator.pop(context, _employeeUpserting != _employeeEntering);
+    return context.read<EmployeeChangeCubit>().specialties.map<DropdownMenuItem<int>>((Specialty specialty) {
+      TextStyle? textStyle;
 
-      if (employeeIdOrUpdateCount > Model.idForCreating) {
-        _showSnackBar(context, successSnackMessage);
-      } else {
-        _showSnackBar(context, 'Error: $employeeIdOrUpdateCount');
+      if (specialty.isDeleted) {
+        textStyle = const TextStyle(color: Colors.grey, decoration: TextDecoration.lineThrough);
       }
-    }
+
+      return DropdownMenuItem<int>(
+        value: specialty.id,
+        enabled: !specialty.isDeleted || specialty.id == currentState.employee.specialty.id,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            SizedBox(child: Text(specialty.name, style: textStyle)),
+            if (specialty.isDeleted) const Icon(Icons.archive_outlined, color: Colors.grey, size: 18)
+          ],
+        ),
+      );
+    }).toList();
   }
 }

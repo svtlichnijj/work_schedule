@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:work_schedule/src/core/domain/blocs/service_bloc/service_bloc.dart';
+import 'package:work_schedule/src/core/data/factory/data_source_factory.dart';
+import 'package:work_schedule/src/core/domain/blocs/service_action_cubit/service_action_cubit.dart';
 import 'package:work_schedule/src/core/domain/blocs/services_list_bloc/services_list_bloc.dart';
+import 'package:work_schedule/src/core/domain/repositories/service_repository.dart';
 import 'package:work_schedule/src/core/presentation/pages/service_add_page.dart';
+import 'package:work_schedule/src/core/presentation/widgets/common/show_snack_bar.dart';
 import 'package:work_schedule/src/core/presentation/widgets/common/timer_snack_bar.dart';
 import 'package:work_schedule/src/core/presentation/widgets/libraries/extendable_fab/expandable_action_button.dart';
 import 'package:work_schedule/src/core/presentation/widgets/libraries/extendable_fab/expandable_fab.dart';
@@ -16,6 +19,8 @@ class ServicesListTab extends StatefulWidget {
 }
 
 class _ServicesListTabState extends State<ServicesListTab> {
+  final DataSourceFactory _factory = DataSourceFactory.fromEnvironment();
+  late final ServiceRepository _serviceRepository = _factory.createServiceRepository();
   final _serviceSearchNameFormController = TextEditingController();
 
   @override
@@ -23,10 +28,10 @@ class _ServicesListTabState extends State<ServicesListTab> {
     return MultiBlocProvider(
       providers: [
         BlocProvider<ServicesListBloc>(
-          create: (_) => ServicesListBloc(),
+          create: (_) => ServicesListBloc(_serviceRepository),
         ),
-        BlocProvider<ServiceBloc>(
-          create: (_) => ServiceBloc(),
+        BlocProvider<ServiceActionCubit>(
+          create: (_) => ServiceActionCubit(_serviceRepository),
         ),
       ],
       child: MultiBlocListener(
@@ -34,20 +39,24 @@ class _ServicesListTabState extends State<ServicesListTab> {
           BlocListener<ServicesListBloc, ServicesListState>(
             listener: (context, state) {
               if (state is ServicesListError) {
-                _showSnackBar(context, state.message);
+                showSnackBar(context, state.message);
               }
             },
           ),
-          BlocListener<ServiceBloc, ServiceState>(
+          BlocListener<ServiceActionCubit, ServiceActionState>(
             listener: (context, state) {
               if (state is ServiceDeleteSuccess) {
-                _showSnackBar(context, 'Deleted service #${state.serviceId}');
+                showSnackBar(context, 'Deleted service #${state.serviceId}');
+                _refreshList(context);
                 timerSnackBar(
                   context: context,
                   contentText: 'You can restore a deleted service ${state.serviceId.toString()}',
                   second: 10,
-                  action: () => {context.read<ServiceBloc>().add(ServiceUndeleted(state.serviceId))},
+                  action: () => {context.read<ServiceActionCubit>().restoreService(state.serviceId)},
                 );
+              } else if (state is ServiceRestoreSuccess) {
+                showSnackBar(context, 'Restored service #${state.serviceId}');
+                _refreshList(context);
               }
             },
           ),
@@ -55,7 +64,13 @@ class _ServicesListTabState extends State<ServicesListTab> {
         child: BlocBuilder<ServicesListBloc, ServicesListState>(
           builder: (context, state) {
             return Scaffold(
-              body: BlocProvider.value(value: context.read<ServicesListBloc>(), child: const ServicesListWidget()),
+              body: BlocProvider.value(
+                value: context.read<ServicesListBloc>(),
+                child: RepositoryProvider.value(
+                  value: _serviceRepository,
+                  child: const ServicesListWidget(),
+                ),
+              ),
               floatingActionButton: ExpandableFab(
                 children: getExpandableFab(context, state),
               ),
@@ -87,10 +102,20 @@ class _ServicesListTabState extends State<ServicesListTab> {
     expandableActionButton.add(
       ExpandableActionButton(
         icon: const Icon(Icons.add),
-        onPressed: () async => await Navigator.of(context).push(MaterialPageRoute(
-          builder: (contextRoute) =>
-              BlocProvider.value(value: context.read<ServiceBloc>(), child: const ServiceAddPage(service: null)),
-        )),
+        onPressed: () async {
+          final bool? serviceAdded = await Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => RepositoryProvider.value(
+                value: _serviceRepository,
+                child: const ServiceAddPage(service: null),
+              ),
+            ),
+          );
+
+          if (serviceAdded == true && context.mounted) {
+            context.read<ServicesListBloc>().add(const ServicesListStarted(nameLike: null));
+          }
+        },
       ),
     );
 
@@ -114,7 +139,7 @@ class _ServicesListTabState extends State<ServicesListTab> {
             },
             listener: (context, state) {
               if (state is ServicesListError) {
-                _showSnackBar(context, state.message);
+                showSnackBar(context, state.message);
               }
             },
             builder: (context, servicesListState) {
@@ -183,16 +208,10 @@ class _ServicesListTabState extends State<ServicesListTab> {
                                           servicesListState.status == ServicesListFilterStatus.submitting
                                       ? const CircularProgressIndicator()
                                       : IconButton(
-                                          icon: const Icon(
-                                            Icons.search,
-                                            size: 22,
-                                            color: Colors.white,
-                                          ),
+                                          icon: const Icon(Icons.search, size: 22, color: Colors.white),
                                           onPressed: isServicesListFilterState && servicesListState.canSubmit
-                                              ? () {
-                                                  context.read<ServicesListBloc>().add(ServicesListFilterSubmitted(
-                                                      serviceName: _serviceSearchNameFormController.text));
-                                                }
+                                              ? () => context.read<ServicesListBloc>().add(ServicesListFilterSubmitted(
+                                                  serviceName: _serviceSearchNameFormController.text))
                                               : null,
                                         ),
                                 ),
@@ -212,11 +231,16 @@ class _ServicesListTabState extends State<ServicesListTab> {
     );
   }
 
-  void _showSnackBar(BuildContext context, String text) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(text),
-      duration: const Duration(seconds: 5),
-    ));
+  void _refreshList(BuildContext context) {
+    final listBloc = context.read<ServicesListBloc>();
+    final currentState = listBloc.state;
+    String? currentNameLike;
+
+    if (currentState is ServicesListFilterState) {
+      currentNameLike = currentState.serviceName;
+    }
+
+    listBloc.add(ServicesListStarted(nameLike: currentNameLike));
   }
 
   @override

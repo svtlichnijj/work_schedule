@@ -8,13 +8,13 @@ abstract class AbstractSqfliteProvider {
 
   int get databaseVersion => 1;
 
-  static late Database _database;
+  late Database _database;
 
   String get tableName;
 
   Future<Database> get database async {
     try {
-      if (_database != null) return _database;
+      if (_database.isOpen) return _database;
     } catch (_) {
       _database = await _initDatabase(databaseName);
     }

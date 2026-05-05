@@ -1,14 +1,13 @@
 import 'dart:async';
 
 import 'package:sqflite/sqflite.dart';
-
 import 'package:work_schedule/src/core/data/providers/sqflite/abstract_sqflite_provider.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/employee_dao.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/mixins/soft_delete_sql.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/service_dao.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/specialty_dao.dart';
 
-abstract class WorkScheduleSqfliteDao extends AbstractSqfliteProvider with SoftDeleteSql {
+abstract class WorkScheduleSqfliteDao extends AbstractSqfliteProvider with SoftDeleteSqlMixin {
   @override
   String get databaseName => 'work_schedule.db';
 

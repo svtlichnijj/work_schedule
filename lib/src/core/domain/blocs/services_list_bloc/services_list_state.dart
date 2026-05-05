@@ -1,44 +1,39 @@
 part of 'services_list_bloc.dart';
 
 @immutable
-abstract class ServicesListState {
-  const ServicesListState();
+abstract class ServicesListState with EquatableMixin {
+  final bool includeDeleted;
+
+  const ServicesListState({required this.includeDeleted});
+
+  @override
+  List<Object?> get props => [includeDeleted];
 }
 
 class ServicesListInitial extends ServicesListState {
-  const ServicesListInitial();
+  const ServicesListInitial({required super.includeDeleted});
 }
 
 class ServicesListLoading extends ServicesListState {
-  const ServicesListLoading();
+  const ServicesListLoading({required super.includeDeleted});
 }
 
 class ServicesListLoaded extends ServicesListState {
   final List<Service> services;
 
-  const ServicesListLoaded(this.services);
+  const ServicesListLoaded(this.services, {required super.includeDeleted});
 
   @override
-  bool operator ==(Object other) {
-    return identical(this, other) || (other is ServicesListLoaded && other.services == services);
-  }
-
-  @override
-  int get hashCode => services.hashCode;
+  List<Object?> get props => [services, includeDeleted];
 }
 
 class ServicesListError extends ServicesListState {
   final String message;
 
-  const ServicesListError(this.message);
+  const ServicesListError(this.message, {required super.includeDeleted});
 
   @override
-  bool operator ==(Object other) {
-    return identical(this, other) || (other is ServicesListError && other.message == message);
-  }
-
-  @override
-  int get hashCode => message.hashCode;
+  List<Object?> get props => [message, includeDeleted];
 }
 
 enum ServicesListFilterStatus { editing, submitting, failed, filtered }
@@ -54,6 +49,7 @@ class ServicesListFilterState extends ServicesListState {
   const ServicesListFilterState({
     required this.serviceName,
     required this.services,
+    required super.includeDeleted,
     required this.isCheckingServiceName,
     required this.status,
     required this.errorText,
@@ -63,6 +59,7 @@ class ServicesListFilterState extends ServicesListState {
       : this(
           serviceName: '',
           services: const [],
+          includeDeleted: false,
           isCheckingServiceName: false,
           status: ServicesListFilterStatus.editing,
           errorText: '',
@@ -77,15 +74,5 @@ class ServicesListFilterState extends ServicesListState {
   }
 
   @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is ServicesListFilterState &&
-            other.serviceName == serviceName &&
-            other.isCheckingServiceName == isCheckingServiceName &&
-            other.status == status &&
-            other.errorText == errorText);
-  }
-
-  @override
-  int get hashCode => Object.hashAll([serviceName, isCheckingServiceName, status, errorText]);
+  List<Object?> get props => [serviceName, services, includeDeleted, isCheckingServiceName, status, errorText];
 }
