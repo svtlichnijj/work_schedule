@@ -1,4 +1,4 @@
-import 'package:work_schedule/src/core/data/datasources/employee/employee_data_source.dart';
+import 'package:work_schedule/src/core/data/data_sources/employee/employee_data_source.dart';
 import 'package:work_schedule/src/core/data/dtos/employee_dto.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/employee_dao.dart';
 

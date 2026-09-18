@@ -1,10 +1,10 @@
 import 'package:work_schedule/src/core/constants/enums/backend.dart';
-import 'package:work_schedule/src/core/data/datasources/employee/employee_firestore_data_source.dart';
-import 'package:work_schedule/src/core/data/datasources/employee/employee_sqflite_data_source.dart';
-import 'package:work_schedule/src/core/data/datasources/service/service_firestore_data_source.dart';
-import 'package:work_schedule/src/core/data/datasources/service/service_sqflite_data_source.dart';
-import 'package:work_schedule/src/core/data/datasources/specialty/specialty_firestore_data_source.dart';
-import 'package:work_schedule/src/core/data/datasources/specialty/specialty_sqflite_data_source.dart';
+import 'package:work_schedule/src/core/data/data_sources/employee/employee_firestore_data_source.dart';
+import 'package:work_schedule/src/core/data/data_sources/employee/employee_sqflite_data_source.dart';
+import 'package:work_schedule/src/core/data/data_sources/service/service_firestore_data_source.dart';
+import 'package:work_schedule/src/core/data/data_sources/service/service_sqflite_data_source.dart';
+import 'package:work_schedule/src/core/data/data_sources/specialty/specialty_firestore_data_source.dart';
+import 'package:work_schedule/src/core/data/data_sources/specialty/specialty_sqflite_data_source.dart';
 import 'package:work_schedule/src/core/data/mappers/employee_direct_mapper.dart';
 import 'package:work_schedule/src/core/data/mappers/employee_mapper.dart';
 import 'package:work_schedule/src/core/data/mappers/service_direct_mapper.dart';

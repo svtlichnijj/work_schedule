@@ -1,4 +1,4 @@
-import 'package:work_schedule/src/core/data/datasources/employee/employee_data_source.dart';
+import 'package:work_schedule/src/core/data/data_sources/employee/employee_data_source.dart';
 import 'package:work_schedule/src/core/data/mappers/employee_mapper.dart';
 import 'package:work_schedule/src/core/domain/entities/employee.dart';
 import 'package:work_schedule/src/core/domain/repositories/employee_repository.dart';

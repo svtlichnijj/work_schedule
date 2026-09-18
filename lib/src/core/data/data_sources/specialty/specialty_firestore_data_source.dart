@@ -1,4 +1,4 @@
-import 'package:work_schedule/src/core/data/datasources/specialty/specialty_data_source.dart';
+import 'package:work_schedule/src/core/data/data_sources/specialty/specialty_data_source.dart';
 import 'package:work_schedule/src/core/data/dtos/specialty_dto.dart';
 import 'package:work_schedule/src/core/data/providers/firebase/cloud_firestore/specialty_cfs_collection.dart';
 

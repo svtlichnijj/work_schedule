@@ -1,4 +1,4 @@
-import 'package:work_schedule/src/core/data/datasources/service/service_data_source.dart';
+import 'package:work_schedule/src/core/data/data_sources/service/service_data_source.dart';
 import 'package:work_schedule/src/core/data/mappers/service_mapper.dart';
 import 'package:work_schedule/src/core/domain/entities/service.dart';
 import 'package:work_schedule/src/core/domain/repositories/service_repository.dart';

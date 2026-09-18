@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:work_schedule/src/core/data/datasources/specialty/specialty_data_source.dart';
+import 'package:work_schedule/src/core/data/data_sources/specialty/specialty_data_source.dart';
 import 'package:work_schedule/src/core/data/mappers/specialty_mapper.dart';
 import 'package:work_schedule/src/core/domain/entities/specialty.dart';
 import 'package:work_schedule/src/core/domain/repositories/specialty_repository.dart';

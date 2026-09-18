@@ -1,4 +1,4 @@
-import 'package:work_schedule/src/core/data/datasources/mixins/deleted_at_decoders.dart';
+import 'package:work_schedule/src/core/data/data_sources/mixins/deleted_at_decoders.dart';
 import 'package:work_schedule/src/core/data/dtos/dtos.dart';
 import 'package:work_schedule/src/core/data/dtos/specialty_dto.dart';
 import 'package:work_schedule/src/core/data/schemas/employee_field_firebase.dart';
