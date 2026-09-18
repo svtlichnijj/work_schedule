@@ -20,5 +20,5 @@ class Service with _$Service {
 
   bool get isDeleted => deletedAt != null;
 
-  bool isEqualsServices(other) => this == other;
+  bool isEqualsServices(Service other) => this == other;
 }

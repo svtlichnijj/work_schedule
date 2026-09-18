@@ -5,7 +5,7 @@ abstract class SpecialtyState {
   const SpecialtyState();
 }
 
-class SpecialtyStateMessage extends SpecialtyState with EquatableMixin {
+class SpecialtyStateMessage extends SpecialtyState with Equatable {
   final String message;
 
   const SpecialtyStateMessage({required this.message});
@@ -18,7 +18,7 @@ class SpecialtyInitial extends SpecialtyState {}
 
 class SpecialtyCreateInProgress extends SpecialtyState {}
 
-class SpecialtyCreateSuccess extends SpecialtyState with EquatableMixin {
+class SpecialtyCreateSuccess extends SpecialtyState with Equatable {
   final int specialtyId;
 
   const SpecialtyCreateSuccess({required this.specialtyId});
@@ -33,7 +33,7 @@ class SpecialtyCreateFailure extends SpecialtyStateMessage {
 
 class SpecialtyLoadInProgress extends SpecialtyState {}
 
-class SpecialtyLoadSuccess extends SpecialtyState with EquatableMixin {
+class SpecialtyLoadSuccess extends SpecialtyState with Equatable {
   final Specialty specialty;
 
   const SpecialtyLoadSuccess({required this.specialty});

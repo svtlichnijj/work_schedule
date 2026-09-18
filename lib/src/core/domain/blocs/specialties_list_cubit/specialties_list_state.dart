@@ -15,7 +15,7 @@ class SpecialtiesListLoading extends SpecialtiesListState {
   const SpecialtiesListLoading({required super.includeDeleted});
 }
 
-class SpecialtiesListLoaded extends SpecialtiesListState with EquatableMixin {
+class SpecialtiesListLoaded extends SpecialtiesListState with Equatable {
   final List<Specialty> specialties;
 
   const SpecialtiesListLoaded(this.specialties, {required super.includeDeleted});
@@ -24,7 +24,7 @@ class SpecialtiesListLoaded extends SpecialtiesListState with EquatableMixin {
   List<Object?> get props => [specialties, includeDeleted];
 }
 
-class SpecialtiesListError extends SpecialtiesListState with EquatableMixin {
+class SpecialtiesListError extends SpecialtiesListState with Equatable {
   final String message;
 
   const SpecialtiesListError(this.message, {required super.includeDeleted});

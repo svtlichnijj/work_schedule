@@ -1,7 +1,7 @@
 part of 'services_list_bloc.dart';
 
 @immutable
-abstract class ServicesListState with EquatableMixin {
+abstract class ServicesListState with Equatable {
   final bool includeDeleted;
 
   const ServicesListState({required this.includeDeleted});
