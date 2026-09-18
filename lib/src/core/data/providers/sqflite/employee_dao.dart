@@ -2,26 +2,15 @@ import 'dart:async';
 
 import 'package:sqflite/sqflite.dart';
 import 'package:work_schedule/src/core/data/dtos/employee_dto.dart';
-import 'package:work_schedule/src/core/data/providers/sqflite/mixins/soft_delete_sql.dart';
-import 'package:work_schedule/src/core/data/providers/sqflite/specialty_dao.dart';
-import 'package:work_schedule/src/core/data/providers/sqflite/work_schedule_sqflite_dao.dart';
+import 'package:work_schedule/src/core/data/providers/sqflite/base_dao.dart';
+import 'package:work_schedule/src/core/data/schemas/database_tables.dart';
 import 'package:work_schedule/src/core/data/schemas/employee_field_sqlite.dart';
 import 'package:work_schedule/src/core/data/schemas/specialty_field_sqlite.dart';
 
-class EmployeeDao extends WorkScheduleSqfliteDao {
+class EmployeeDao extends BaseDao {
   @override
-  String get tableName => 'employees_table';
+  String get tableName => DatabaseTables.employees;
   final StreamController<List<EmployeeDto>> _streamController = StreamController.broadcast();
-
-  static final EmployeeDao _instance = EmployeeDao._();
-
-  factory EmployeeDao() {
-    return _instance;
-  }
-
-  EmployeeDao._();
-
-  Future<Database> get db async => await _instance.database;
 
   List<Map<String, dynamic>> _getEmployeesMap() {
     return [
@@ -91,19 +80,17 @@ class EmployeeDao extends WorkScheduleSqfliteDao {
     ];
   }
 
-  Future createTable(Database db, int version) async {
+  Future createTable(Database db) async {
     await db.execute('''
       CREATE TABLE $tableName (
         ${EmployeeFieldSqlite.id.key} INTEGER PRIMARY KEY AUTOINCREMENT,
         ${EmployeeFieldSqlite.name.key} TEXT NOT NULL,
         ${EmployeeFieldSqlite.specialtyId.key} INTEGER NOT NULL,
         $rowCreateSoftDeleteColumn,
-        FOREIGN KEY (${EmployeeFieldSqlite.specialtyId.key}) REFERENCES ${SpecialtyDao().tableName} (${SpecialtyFieldSqlite.id.key})
+        FOREIGN KEY (${EmployeeFieldSqlite.specialtyId.key}) REFERENCES ${DatabaseTables.specialties} (${SpecialtyFieldSqlite.id.key})
           ON DELETE NO ACTION ON UPDATE NO ACTION
       );
     ''');
-
-    await fillEmployees(databaseIn: db);
   }
 
   Future<List<List<Object?>>> fillEmployees({Database? databaseIn}) async {
@@ -134,7 +121,7 @@ class EmployeeDao extends WorkScheduleSqfliteDao {
   Future<List<List<Object?>>> insertBatchEmployees(Set<EmployeeDto> employees, {Database? databaseIn}) async {
     Database db = databaseIn ?? await this.db;
     List<List<Object?>> results = [];
-    db.transaction((txn) async {
+    await db.transaction((txn) async {
       Batch batch = txn.batch();
       for (EmployeeDto employee in employees) {
         batch.insert(tableName, employee.toMap());
@@ -170,7 +157,7 @@ class EmployeeDao extends WorkScheduleSqfliteDao {
 
     if (!withDeleted) {
       whereString += whereString.isEmpty ? ' ' : ' AND ';
-      whereString += SoftDeleteSqlMixin.onWhereNotDeleted();
+      whereString += onWhereNotDeleted();
     }
 
     result = await (await db).query(
@@ -195,7 +182,7 @@ class EmployeeDao extends WorkScheduleSqfliteDao {
         ${SpecialtyFieldSqlite.name.withAlias} AS '${SpecialtyFieldSqlite.name.withAlias}',
         ${SpecialtyFieldSqlite.deletedAt.withAlias} AS '${SpecialtyFieldSqlite.deletedAt.withAlias}'
         FROM $tableName AS ${EmployeeFieldSqlite.alias}
-      INNER JOIN ${SpecialtyDao().tableName} AS ${SpecialtyFieldSqlite.alias}
+      INNER JOIN ${DatabaseTables.specialties} AS ${SpecialtyFieldSqlite.alias}
         ON ${EmployeeFieldSqlite.specialtyId.withAlias} = ${SpecialtyFieldSqlite.id.withAlias}
     ''';
   }
@@ -210,11 +197,11 @@ class EmployeeDao extends WorkScheduleSqfliteDao {
     if (nameLike != null && nameLike.isNotEmpty) {
       rawQuery += ''' AND ${EmployeeFieldSqlite.name.key} LIKE ?
       ''';
-      arguments.add(nameLike);
+      arguments.add('%$nameLike%');
     }
 
     if (!withDeleted) {
-      rawQuery += ''' WHERE ${SoftDeleteSqlMixin.onWhereNotDeleted(alias: EmployeeFieldSqlite.alias)}
+      rawQuery += ''' WHERE ${onWhereNotDeleted(alias: EmployeeFieldSqlite.alias)}
       ''';
     }
 
@@ -226,7 +213,7 @@ class EmployeeDao extends WorkScheduleSqfliteDao {
   Future<EmployeeDto> getEmployee(int employeeId) async {
     final map = await (await db).query(
       tableName,
-      where: '${SoftDeleteSqlMixin.onWhereNotDeleted()} AND ${EmployeeFieldSqlite.id.key} = ?',
+      where: '${onWhereNotDeleted()} AND ${EmployeeFieldSqlite.id.key} = ?',
       whereArgs: [employeeId],
     );
 
@@ -262,7 +249,7 @@ class EmployeeDao extends WorkScheduleSqfliteDao {
   Future<void> softDeleteEmployee(int employeeId) async {
     await (await db).update(
       tableName,
-      {SoftDeleteSqlMixin.columnDeletedAt: DateTime.now().millisecondsSinceEpoch},
+      {columnDeletedAt: DateTime.now().millisecondsSinceEpoch},
       where: '${EmployeeFieldSqlite.id.key} = ?',
       whereArgs: [employeeId],
     );
@@ -272,7 +259,7 @@ class EmployeeDao extends WorkScheduleSqfliteDao {
   Future<void> restoreEmployee(int employeeId) async {
     await (await db).update(
       tableName,
-      {SoftDeleteSqlMixin.columnDeletedAt: null},
+      {columnDeletedAt: null},
       where: '${EmployeeFieldSqlite.id.key} = ?',
       whereArgs: [employeeId],
     );
@@ -290,6 +277,5 @@ class EmployeeDao extends WorkScheduleSqfliteDao {
 
   void dispose() {
     _streamController.close();
-    dispose();
   }
 }

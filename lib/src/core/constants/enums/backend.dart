@@ -1,3 +1,4 @@
+// enum Backend { sqflite, firestore, sync }
 enum Backend { sqflite, firestore }
 
 extension BackendX on Backend {
@@ -7,6 +8,8 @@ extension BackendX on Backend {
         return Backend.firestore;
       case 'sqflite':
         return Backend.sqflite;
+      // case 'sync':
+      //   return Backend.sync;
       default:
         return defaultBackend;
     }

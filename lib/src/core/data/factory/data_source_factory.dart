@@ -5,6 +5,7 @@ import 'package:work_schedule/src/core/data/data_sources/service/service_firesto
 import 'package:work_schedule/src/core/data/data_sources/service/service_sqflite_data_source.dart';
 import 'package:work_schedule/src/core/data/data_sources/specialty/specialty_firestore_data_source.dart';
 import 'package:work_schedule/src/core/data/data_sources/specialty/specialty_sqflite_data_source.dart';
+import 'package:work_schedule/src/core/data/factory/data_layer.dart';
 import 'package:work_schedule/src/core/data/mappers/employee_direct_mapper.dart';
 import 'package:work_schedule/src/core/data/mappers/employee_mapper.dart';
 import 'package:work_schedule/src/core/data/mappers/service_direct_mapper.dart';
@@ -25,31 +26,26 @@ import 'package:work_schedule/src/core/domain/repositories/service_repository.da
 import 'package:work_schedule/src/core/domain/repositories/specialty_repository.dart';
 
 class DataSourceFactory {
-  final Backend backend;
+  final DataLayer dataLayer;
 
-  DataSourceFactory(this.backend);
-
-  factory DataSourceFactory.fromEnvironment() {
-    return DataSourceFactory(
-      BackendX.parse(
-        String.fromEnvironment('BACKEND', defaultValue: Backend.sqflite.toString()),
-      ),
-    );
-  }
+  DataSourceFactory(this.dataLayer);
 
   EmployeeRepository createEmployeeRepository() {
-    EmployeeMapper employeeMapper = EmployeeDirectMapper();
-    switch (backend) {
-      case Backend.sqflite:
-        return EmployeeRepositoryImpl(EmployeeSqfliteDataSource(EmployeeDao()), employeeMapper);
-      case Backend.firestore:
-        return EmployeeRepositoryImpl(EmployeeFirestoreDataSource(EmployeeCfsCollection()), employeeMapper);
-    }
+    final EmployeeMapper employeeMapper = EmployeeDirectMapper();
+    return switch (dataLayer.backend) {
+      Backend.sqflite => EmployeeRepositoryImpl(EmployeeSqfliteDataSource(EmployeeDao()), employeeMapper),
+      Backend.firestore => EmployeeRepositoryImpl(EmployeeFirestoreDataSource(EmployeeCfsCollection()), employeeMapper),
+      // Backend.sync => OfflineFirstEmployeeRepository(
+      //     employeeMapper,
+      //     localDataSource: EmployeeSqfliteDataSource(EmployeeDao()),
+      //     remoteDataSource: EmployeeFirestoreDataSource(EmployeeCfsCollection()),
+      //   ),
+    };
   }
 
   SpecialtyRepository createSpecialtyRepository() {
-    SpecialtyMapper specialtyMapper = SpecialtyDirectMapper();
-    switch (backend) {
+    final SpecialtyMapper specialtyMapper = SpecialtyDirectMapper();
+    switch (dataLayer.backend) {
       case Backend.sqflite:
         return SpecialtyRepositoryImpl(SpecialtySqfliteDataSource(SpecialtyDao()), specialtyMapper);
       case Backend.firestore:
@@ -58,8 +54,8 @@ class DataSourceFactory {
   }
 
   ServiceRepository createServiceRepository() {
-    ServiceMapper serviceMapper = ServiceDirectMapper();
-    switch (backend) {
+    final ServiceMapper serviceMapper = ServiceDirectMapper();
+    switch (dataLayer.backend) {
       case Backend.sqflite:
         return ServiceRepositoryImpl(ServiceSqfliteDataSource(ServiceDao()), serviceMapper);
       case Backend.firestore:

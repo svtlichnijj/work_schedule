@@ -5,15 +5,28 @@ import 'package:work_schedule/src/core/domain/blocs/specialties_list_cubit/speci
 import 'package:work_schedule/src/core/domain/blocs/specialty_cubit/specialty_cubit.dart';
 import 'package:work_schedule/src/core/domain/entities/specialty.dart';
 import 'package:work_schedule/src/core/domain/repositories/specialty_repository.dart';
+import 'package:work_schedule/src/core/presentation/navigation/data_layer_scope.dart';
 import 'package:work_schedule/src/core/presentation/widgets/common/edit_text_alert_dialog.dart';
 import 'package:work_schedule/src/core/presentation/widgets/common/show_snack_bar.dart';
 import 'package:work_schedule/src/core/presentation/widgets/specialties_list_widget.dart';
 
-class SpecialtiesListTab extends StatelessWidget {
-  SpecialtiesListTab({super.key});
+class SpecialtiesListTab extends StatefulWidget {
+  const SpecialtiesListTab({super.key});
 
-  final DataSourceFactory _factory = DataSourceFactory.fromEnvironment();
-  late final SpecialtyRepository _specialtyRepository = _factory.createSpecialtyRepository();
+  @override
+  State<SpecialtiesListTab> createState() => _SpecialtiesListTabState();
+}
+
+class _SpecialtiesListTabState extends State<SpecialtiesListTab> {
+  late final SpecialtyRepository _specialtyRepository;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final dataLayer = DataLayerScope.of(context);
+    final factory = DataSourceFactory(dataLayer);
+    _specialtyRepository = factory.createSpecialtyRepository();
+  }
 
   @override
   Widget build(BuildContext context) {

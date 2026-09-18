@@ -8,42 +8,51 @@ abstract class AbstractSqfliteProvider {
 
   int get databaseVersion => 1;
 
-  late Database _database;
-
-  String get tableName;
+  Database? _database;
+  Future<Database>? _opening;
 
   Future<Database> get database async {
-    try {
-      if (_database.isOpen) return _database;
-    } catch (_) {
-      _database = await _initDatabase(databaseName);
+    final existing = _database;
+
+    if (existing?.isOpen ?? false) {
+      return existing!;
     }
 
-    return _database;
+    return _opening ??= _openDatabase();
   }
 
-  _initDatabase(String filePath) async {
-    String path = join(await getDatabasesPath(), filePath);
+  Future<Database> _openDatabase() async {
+    try {
+      final path = join(await getDatabasesPath(), databaseName);
 
-    return await openDatabase(
-      path,
-      version: databaseVersion,
-      onConfigure: onConfigure,
-      onCreate: onCreate,
-      onUpgrade: onUpgrade,
-      onOpen: onOpen,
-    );
+      _database = await openDatabase(
+        path,
+        version: databaseVersion,
+        onConfigure: onConfigure,
+        onCreate: onCreate,
+        onUpgrade: onUpgrade,
+        onDowngrade: onDowngrade,
+        onOpen: onOpen,
+      );
+
+      return _database!;
+    } finally {
+      _opening = null;
+    }
   }
 
-  Future onConfigure(Database db) async => {};
+  FutureOr<void> onConfigure(Database db) async {}
 
-  Future onCreate(Database db, int version);
+  FutureOr<void> onCreate(Database db, int version);
 
-  Future onUpgrade(Database db, int oldVersion, int newVersion) async => {};
+  FutureOr<void> onUpgrade(Database db, int oldVersion, int newVersion) async => {};
+
+  FutureOr<void> onDowngrade(Database db, int oldVersion, int newVersion) async => {};
 
   FutureOr<void> onOpen(Database db) async => {};
 
-  void destructor() {
-    _database.close();
+  Future<void> destructor() async {
+    await _database?.close();
+    _database = null;
   }
 }

@@ -7,14 +7,28 @@ import 'package:work_schedule/src/core/domain/entities/employee.dart';
 import 'package:work_schedule/src/core/domain/repositories/employee_repository.dart';
 import 'package:work_schedule/src/core/domain/repositories/specialty_repository.dart';
 import 'package:work_schedule/src/core/presentation/pages/employee_add_page.dart';
+import 'package:work_schedule/src/core/presentation/navigation/data_layer_scope.dart';
 import 'package:work_schedule/src/core/presentation/widgets/employees_list_widget.dart';
 
-class EmployeesListTab extends StatelessWidget {
-  EmployeesListTab({super.key});
+class EmployeesListTab extends StatefulWidget {
+  const EmployeesListTab({super.key});
 
-  final DataSourceFactory _factory = DataSourceFactory.fromEnvironment();
-  late final EmployeeRepository _employeeRepository = _factory.createEmployeeRepository();
-  late final SpecialtyRepository _specialtyRepository = _factory.createSpecialtyRepository();
+  @override
+  State<EmployeesListTab> createState() => _EmployeesListTabState();
+}
+
+class _EmployeesListTabState extends State<EmployeesListTab> {
+  late final EmployeeRepository _employeeRepository;
+  late final SpecialtyRepository _specialtyRepository;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final dataLayer = DataLayerScope.of(context);
+    final factory = DataSourceFactory(dataLayer);
+    _employeeRepository = factory.createEmployeeRepository();
+    _specialtyRepository = factory.createSpecialtyRepository();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +40,9 @@ class EmployeesListTab extends StatelessWidget {
       child: MultiBlocProvider(
         providers: [
           BlocProvider<EmployeesListBloc>(create: (context) => EmployeesListBloc(context.read<EmployeeRepository>())),
-          BlocProvider<EmployeeDetailsCubit>(create: (_) => EmployeeDetailsCubit(_.read<EmployeeRepository>()))
+          BlocProvider<EmployeeDetailsCubit>(
+            create: (context) => EmployeeDetailsCubit(context.read<EmployeeRepository>()),
+          )
         ],
         child: Scaffold(
           body: const EmployeesListWidget(),

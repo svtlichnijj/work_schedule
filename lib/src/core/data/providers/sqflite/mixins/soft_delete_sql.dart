@@ -1,13 +1,13 @@
 mixin SoftDeleteSqlMixin {
-  static const columnDeletedAt = 'deleted_at';
+  String get columnDeletedAt => 'deleted_at';
 
-  get rowCreateSoftDeleteColumn {
+  String get rowCreateSoftDeleteColumn {
     return '''
       $columnDeletedAt INTEGER
     ''';
   }
 
-  static onWhereNotDeleted({String alias = ''}) {
+  String onWhereNotDeleted({String alias = ''}) {
     if (alias != '') {
       alias += '.';
     }
@@ -15,7 +15,7 @@ mixin SoftDeleteSqlMixin {
     return '$alias$columnDeletedAt IS NULL';
   }
 
-  static onWhereDeleted({String alias = ''}) {
+  String onWhereDeleted({String alias = ''}) {
     if (alias != '') {
       alias += '.';
     }

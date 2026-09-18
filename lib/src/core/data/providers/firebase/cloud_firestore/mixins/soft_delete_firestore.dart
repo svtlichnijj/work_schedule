@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 mixin SoftDeleteFirestoreMixin {
-  static const columnDeletedAt = 'deleted_at';
+  String get columnDeletedAt => 'deleted_at';
 
   Map<String, dynamic> mergeDefaultDeleteAtColumn(Map<String, dynamic> mapOfObject) {
     mapOfObject[columnDeletedAt] = null;

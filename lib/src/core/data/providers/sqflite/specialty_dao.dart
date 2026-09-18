@@ -2,27 +2,17 @@ import 'dart:async';
 
 import 'package:sqflite/sqflite.dart';
 import 'package:work_schedule/src/core/data/dtos/specialty_dto.dart';
-import 'package:work_schedule/src/core/data/providers/sqflite/mixins/soft_delete_sql.dart';
-import 'package:work_schedule/src/core/data/providers/sqflite/work_schedule_sqflite_dao.dart';
+import 'package:work_schedule/src/core/data/providers/sqflite/base_dao.dart';
+import 'package:work_schedule/src/core/data/schemas/database_tables.dart';
 import 'package:work_schedule/src/core/data/schemas/specialty_field_sqlite.dart';
 
-class SpecialtyDao extends WorkScheduleSqfliteDao {
+class SpecialtyDao extends BaseDao {
   @override
-  String get tableName => 'specialties_table';
+  String get tableName => DatabaseTables.specialties;
   final StreamController<List<SpecialtyDto>> _streamController = StreamController.broadcast();
 
   String? _currentNameFilter;
   bool _currentWithDeletedFilter = false;
-
-  static final SpecialtyDao _instance = SpecialtyDao._();
-
-  factory SpecialtyDao() {
-    return _instance;
-  }
-
-  SpecialtyDao._();
-
-  Future<Database> get db async => await _instance.database;
 
   List<Map<String, dynamic>> _getSpecialtiesMap() {
     return [
@@ -32,7 +22,7 @@ class SpecialtyDao extends WorkScheduleSqfliteDao {
     ];
   }
 
-  Future createTable(Database db, int version) async {
+  Future createTable(Database db) async {
     await db.execute('''
       CREATE TABLE $tableName (
         ${SpecialtyFieldSqlite.id.key} INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -40,8 +30,6 @@ class SpecialtyDao extends WorkScheduleSqfliteDao {
         $rowCreateSoftDeleteColumn
       );
     ''');
-
-    await fillSpecialties(databaseIn: db);
   }
 
   Future<List<List<Object?>>> fillSpecialties({Database? databaseIn}) async {
@@ -72,7 +60,7 @@ class SpecialtyDao extends WorkScheduleSqfliteDao {
   Future<List<List<Object?>>> insertBatchSpecialties(Set<SpecialtyDto> specialties, {Database? databaseIn}) async {
     Database db = databaseIn ?? await this.db;
     List<List<Object?>> results = [];
-    db.transaction((txn) async {
+    await db.transaction((txn) async {
       Batch batch = txn.batch();
       for (SpecialtyDto specialty in specialties) {
         batch.insert(tableName, specialty.toMap());
@@ -115,7 +103,7 @@ class SpecialtyDao extends WorkScheduleSqfliteDao {
 
     if (!withDeleted) {
       whereString += whereString.isEmpty ? ' ' : ' AND ';
-      whereString += SoftDeleteSqlMixin.onWhereNotDeleted();
+      whereString += onWhereNotDeleted();
     }
 
     result = await (await db).query(
@@ -132,7 +120,7 @@ class SpecialtyDao extends WorkScheduleSqfliteDao {
   Future<SpecialtyDto> getSpecialty(int specialtyId) async {
     final map = await (await db).query(
       tableName,
-      where: '${SoftDeleteSqlMixin.onWhereNotDeleted()} AND ${SpecialtyFieldSqlite.id.key} = ?',
+      where: '${onWhereNotDeleted()} AND ${SpecialtyFieldSqlite.id.key} = ?',
       whereArgs: [specialtyId],
     );
 
@@ -158,7 +146,7 @@ class SpecialtyDao extends WorkScheduleSqfliteDao {
   Future<void> softDeleteSpecialty(int specialtyId) async {
     await (await db).update(
       tableName,
-      {SoftDeleteSqlMixin.columnDeletedAt: DateTime.now().millisecondsSinceEpoch},
+      {columnDeletedAt: DateTime.now().millisecondsSinceEpoch},
       where: '${SpecialtyFieldSqlite.id.key} = ?',
       whereArgs: [specialtyId],
     );
@@ -168,7 +156,7 @@ class SpecialtyDao extends WorkScheduleSqfliteDao {
   Future<void> restoreSpecialty(int specialtyId) async {
     await (await db).update(
       tableName,
-      {SoftDeleteSqlMixin.columnDeletedAt: null},
+      {columnDeletedAt: null},
       where: '${SpecialtyFieldSqlite.id.key} = ?',
       whereArgs: [specialtyId],
     );
@@ -186,6 +174,5 @@ class SpecialtyDao extends WorkScheduleSqfliteDao {
 
   void dispose() {
     _streamController.close();
-    dispose();
   }
 }

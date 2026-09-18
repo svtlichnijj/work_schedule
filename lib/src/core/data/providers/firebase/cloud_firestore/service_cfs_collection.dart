@@ -1,7 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:work_schedule/src/core/data/dtos/dtos.dart';
 import 'package:work_schedule/src/core/data/dtos/service_dto.dart';
-import 'package:work_schedule/src/core/data/providers/firebase/cloud_firestore/mixins/soft_delete_firestore.dart';
 import 'package:work_schedule/src/core/data/providers/firebase/cloud_firestore/work_schedule_firestore_collection.dart';
 import 'package:work_schedule/src/core/data/schemas/service_field_firebase.dart';
 
@@ -173,7 +172,7 @@ class ServiceCfsCollection extends WorkScheduleFirestoreCollection {
     if (serviceSnapshot.docs.isNotEmpty) {
       _serviceCollection
           .doc(toSnakeCase(serviceSnapshot.docs.last.id))
-          .update({SoftDeleteFirestoreMixin.columnDeletedAt: FieldValue.serverTimestamp()});
+          .update({columnDeletedAt: FieldValue.serverTimestamp()});
     }
   }
 
@@ -182,9 +181,7 @@ class ServiceCfsCollection extends WorkScheduleFirestoreCollection {
         await _serviceCollection.where(ServiceFieldFirebase.id.key, isEqualTo: serviceId).limit(1).get();
 
     if (serviceSnapshot.docs.isNotEmpty) {
-      _serviceCollection
-          .doc(toSnakeCase(serviceSnapshot.docs.last.id))
-          .update({SoftDeleteFirestoreMixin.columnDeletedAt: null});
+      _serviceCollection.doc(toSnakeCase(serviceSnapshot.docs.last.id)).update({columnDeletedAt: null});
     }
   }
 

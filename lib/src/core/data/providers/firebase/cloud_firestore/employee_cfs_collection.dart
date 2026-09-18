@@ -1,7 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:work_schedule/src/core/data/dtos/dtos.dart';
 import 'package:work_schedule/src/core/data/dtos/employee_dto.dart';
-import 'package:work_schedule/src/core/data/providers/firebase/cloud_firestore/mixins/soft_delete_firestore.dart';
 import 'package:work_schedule/src/core/data/providers/firebase/cloud_firestore/work_schedule_firestore_collection.dart';
 import 'package:work_schedule/src/core/data/schemas/employee_field_firebase.dart';
 import 'package:work_schedule/src/core/data/schemas/specialty_field_firebase.dart';
@@ -232,10 +231,8 @@ class EmployeeCfsCollection extends WorkScheduleFirestoreCollection {
         await _employeeCollection.where(EmployeeFieldFirebase.id.key, isEqualTo: employeeId).limit(1).get();
 
     if (employeeSnapshot.docs.isNotEmpty) {
-      _employeeCollection
-          .doc(employeeSnapshot.docs.last.id)
-          .update({SoftDeleteFirestoreMixin.columnDeletedAt: DateTime.now()}).onError(
-              (e, _) => throw ('Error soft delete Employee document: $e'));
+      _employeeCollection.doc(employeeSnapshot.docs.last.id).update({columnDeletedAt: DateTime.now()}).onError(
+          (e, _) => throw ('Error soft delete Employee document: $e'));
     }
   }
 
@@ -246,12 +243,11 @@ class EmployeeCfsCollection extends WorkScheduleFirestoreCollection {
     if (employeeSnapshot.docs.isNotEmpty) {
       _employeeCollection
           .doc(employeeSnapshot.docs.last.id)
-          .update({SoftDeleteFirestoreMixin.columnDeletedAt: null}).onError(
-              (e, _) => throw ('Error restore Employee document: $e'));
+          .update({columnDeletedAt: null}).onError((e, _) => throw ('Error restore Employee document: $e'));
     }
   }
 
-  deleteEmployee(int employeeId) async {
+  Future<void> deleteEmployee(int employeeId) async {
     final QuerySnapshot employeeSnapshot =
         await _employeeCollection.where(EmployeeFieldFirebase.id.key, isEqualTo: employeeId).limit(1).get();
 

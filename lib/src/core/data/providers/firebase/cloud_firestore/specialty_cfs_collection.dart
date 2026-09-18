@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:work_schedule/src/core/data/dtos/dtos.dart';
 import 'package:work_schedule/src/core/data/dtos/specialty_dto.dart';
-import 'package:work_schedule/src/core/data/providers/firebase/cloud_firestore/mixins/soft_delete_firestore.dart';
 import 'package:work_schedule/src/core/data/providers/firebase/cloud_firestore/work_schedule_firestore_collection.dart';
 import 'package:work_schedule/src/core/data/schemas/specialty_field_firebase.dart';
 
@@ -182,9 +181,7 @@ class SpecialtyCfsCollection extends WorkScheduleFirestoreCollection {
         await _specialtyCollection.where(SpecialtyFieldFirebase.id.key, isEqualTo: specialtyId).limit(1).get();
 
     if (specialtySnapshot.docs.isNotEmpty) {
-      _specialtyCollection
-          .doc(toSnakeCase(specialtySnapshot.docs.last.id))
-          .update({SoftDeleteFirestoreMixin.columnDeletedAt: Timestamp.now()});
+      _specialtyCollection.doc(toSnakeCase(specialtySnapshot.docs.last.id)).update({columnDeletedAt: Timestamp.now()});
     }
   }
 
@@ -193,9 +190,7 @@ class SpecialtyCfsCollection extends WorkScheduleFirestoreCollection {
         await _specialtyCollection.where(SpecialtyFieldFirebase.id.key, isEqualTo: specialtyId).limit(1).get();
 
     if (specialtySnapshot.docs.isNotEmpty) {
-      _specialtyCollection
-          .doc(toSnakeCase(specialtySnapshot.docs.last.id))
-          .update({SoftDeleteFirestoreMixin.columnDeletedAt: null});
+      _specialtyCollection.doc(toSnakeCase(specialtySnapshot.docs.last.id)).update({columnDeletedAt: null});
     }
   }
 

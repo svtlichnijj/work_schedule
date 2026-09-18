@@ -4,6 +4,7 @@ import 'package:work_schedule/src/core/data/factory/data_source_factory.dart';
 import 'package:work_schedule/src/core/domain/blocs/service_action_cubit/service_action_cubit.dart';
 import 'package:work_schedule/src/core/domain/blocs/services_list_bloc/services_list_bloc.dart';
 import 'package:work_schedule/src/core/domain/repositories/service_repository.dart';
+import 'package:work_schedule/src/core/presentation/navigation/data_layer_scope.dart';
 import 'package:work_schedule/src/core/presentation/pages/service_add_page.dart';
 import 'package:work_schedule/src/core/presentation/widgets/common/show_snack_bar.dart';
 import 'package:work_schedule/src/core/presentation/widgets/common/timer_snack_bar.dart';
@@ -12,16 +13,23 @@ import 'package:work_schedule/src/core/presentation/widgets/libraries/extendable
 import 'package:work_schedule/src/core/presentation/widgets/services_list_widget.dart';
 
 class ServicesListTab extends StatefulWidget {
-  const ServicesListTab({Key? key}) : super(key: key);
+  const ServicesListTab({super.key});
 
   @override
   State<ServicesListTab> createState() => _ServicesListTabState();
 }
 
 class _ServicesListTabState extends State<ServicesListTab> {
-  final DataSourceFactory _factory = DataSourceFactory.fromEnvironment();
-  late final ServiceRepository _serviceRepository = _factory.createServiceRepository();
+  late final ServiceRepository _serviceRepository;
   final _serviceSearchNameFormController = TextEditingController();
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final dataLayer = DataLayerScope.of(context);
+    final factory = DataSourceFactory(dataLayer);
+    _serviceRepository = factory.createServiceRepository();
+  }
 
   @override
   Widget build(BuildContext context) {
