@@ -5,16 +5,14 @@ import 'package:work_schedule/src/core/presentation/widgets/service_add_widget.d
 class ServiceAddPage extends StatelessWidget {
   final Service? service;
 
-  const ServiceAddPage({Key? key, required this.service}) : super(key: key);
+  const ServiceAddPage({super.key, required this.service});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          service == null || service!.isNew
-              ? 'Add service Form'
-              : 'Edit service form of ${service?.name}',
+          service == null || service!.isNew ? 'Add service Form' : 'Edit service form of ${service?.name}',
         ),
       ),
       body: ServiceAddWidget(service: service),

@@ -10,7 +10,7 @@ import 'package:work_schedule/src/core/presentation/widgets/libraries/wheel_scro
 class ServiceAddWidget extends StatefulWidget {
   final Service? service;
 
-  const ServiceAddWidget({Key? key, required this.service}) : super(key: key);
+  const ServiceAddWidget({super.key, required this.service});
 
   @override
   State<ServiceAddWidget> createState() => _ServiceAddWidgetState();

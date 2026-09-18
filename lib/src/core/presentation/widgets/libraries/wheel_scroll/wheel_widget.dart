@@ -8,7 +8,7 @@ class WheelWidget extends StatelessWidget {
   static const double fontSizeNormal = 16;
   static const double fontSizeSmall = 14;
 
-  const WheelWidget(this.text, { Key? key, this.fontSize = fontSizeBig }) : super(key: key);
+  const WheelWidget(this.text, {super.key, this.fontSize = fontSizeBig});
 
   @override
   Widget build(BuildContext context) {

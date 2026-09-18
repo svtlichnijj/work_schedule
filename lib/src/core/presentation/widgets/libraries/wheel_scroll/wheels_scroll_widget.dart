@@ -1,16 +1,22 @@
-library wheel_scroll;
-
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
 import 'package:work_schedule/src/core/presentation/widgets/libraries/wheel_scroll/id_scroll_notification.dart';
-import 'package:work_schedule/src/core/presentation/widgets/libraries/wheel_scroll/return_type_enum.dart';
 import 'package:work_schedule/src/core/presentation/widgets/libraries/wheel_scroll/wheel_seconds.dart';
 import 'package:work_schedule/src/core/presentation/widgets/libraries/wheel_scroll/wheel_widget.dart';
 
-import 'wheel_am_pm.dart';
 import 'wheel_hours.dart';
 import 'wheel_minutes.dart';
+import 'wheel_am_pm.dart';
+
+enum ReturnType {
+  duration('Duration'),
+  timeOfDay('TimeOfDay');
+
+  final String type;
+
+  const ReturnType(this.type);
+}
 
 class WheelsScrollWidget extends StatefulWidget {
   final ReturnType _returnType;
@@ -25,22 +31,22 @@ class WheelsScrollWidget extends StatefulWidget {
 
   static const double defaultHeight = 200.0;
 
-  static durationPickerDefaultCallback(Duration duration) => {};
+  static Map<dynamic, dynamic> durationPickerDefaultCallback(Duration duration) => {};
 
-  static timePickerDefaultCallback(TimeOfDay timeOfDay) => {};
+  static Map<dynamic, dynamic> timePickerDefaultCallback(TimeOfDay timeOfDay) => {};
 
-  const WheelsScrollWidget._(this._returnType,
-      {
-        Key? key,
-        this.height = defaultHeight,
-        this.isAmPm = false,
-        this.isShowSeconds = false,
-        this.isShowCaptions = false,
-        this.onWheelScrolledDuration = durationPickerDefaultCallback,
-        this.initialTimerDuration = const Duration(),
-        this.onWheelScrolledTimeOfDay = timePickerDefaultCallback,
-        this.initialTimerTimeOfDay = const TimeOfDay(hour: 0, minute: 0),
-      }) : super(key: key);
+  const WheelsScrollWidget._(
+    this._returnType, {
+    super.key,
+    this.height = defaultHeight,
+    this.isAmPm = false,
+    this.isShowSeconds = false,
+    this.isShowCaptions = false,
+    this.onWheelScrolledDuration = durationPickerDefaultCallback,
+    this.initialTimerDuration = const Duration(),
+    this.onWheelScrolledTimeOfDay = timePickerDefaultCallback,
+    this.initialTimerTimeOfDay = const TimeOfDay(hour: 0, minute: 0),
+  });
 
   factory WheelsScrollWidget.callbackDuration({
     Key? key,
@@ -99,15 +105,12 @@ class _WheelsScrollWidgetState extends State<WheelsScrollWidget> {
     super.initState();
 
     _hourController = FixedExtentScrollController(initialItem: widget.initialTimerDuration.inHours);
-    _minuteController = FixedExtentScrollController(
-        initialItem: widget.initialTimerDuration.inMinutes % Duration.minutesPerHour
-    );
-    _secondController = FixedExtentScrollController(
-        initialItem: widget.initialTimerDuration.inSeconds % Duration.secondsPerMinute
-    );
-    _amPmController = FixedExtentScrollController(
-        initialItem: widget.initialTimerDuration.inHours ~/ TimeOfDay.hoursPerPeriod
-    );
+    _minuteController =
+        FixedExtentScrollController(initialItem: widget.initialTimerDuration.inMinutes % Duration.minutesPerHour);
+    _secondController =
+        FixedExtentScrollController(initialItem: widget.initialTimerDuration.inSeconds % Duration.secondsPerMinute);
+    _amPmController =
+        FixedExtentScrollController(initialItem: widget.initialTimerDuration.inHours ~/ TimeOfDay.hoursPerPeriod);
 
     if (widget._returnType == ReturnType.duration) {
       WidgetsBinding.instance.addPostFrameCallback((_) => widget.onWheelScrolledDuration(_getDuration()));
@@ -142,9 +145,7 @@ class _WheelsScrollWidgetState extends State<WheelsScrollWidget> {
             magnification: 1.3,
             overAndUnderCenterOpacity: 0.5,
             itemExtent: 25,
-            childDelegate: ListWheelChildLoopingListDelegate(
-                children: WheelHours.getList(isAmPm: widget.isAmPm)
-            ),
+            childDelegate: ListWheelChildLoopingListDelegate(children: WheelHours.getList(isAmPm: widget.isAmPm)),
             onSelectedItemChanged: (int value) {
               _setResult();
             },
@@ -164,8 +165,7 @@ class _WheelsScrollWidgetState extends State<WheelsScrollWidget> {
               metrics: notification.metrics,
               context: notification.context,
               direction: notification.direction,
-            )
-                .dispatch(context);
+            ).dispatch(context);
             return true;
           },
           child: ListWheelScrollView.useDelegate(
@@ -177,9 +177,7 @@ class _WheelsScrollWidgetState extends State<WheelsScrollWidget> {
             magnification: 1.3,
             overAndUnderCenterOpacity: 0.5,
             itemExtent: 25,
-            childDelegate: ListWheelChildLoopingListDelegate(
-                children: WheelMinutes.getList()
-            ),
+            childDelegate: ListWheelChildLoopingListDelegate(children: WheelMinutes.getList()),
             onSelectedItemChanged: (int value) {
               _scrollHoursByMinutes(value);
               _setResult();
@@ -190,7 +188,6 @@ class _WheelsScrollWidgetState extends State<WheelsScrollWidget> {
 
       _spacer(data: widget.isShowCaptions ? 'min.' : null),
     ];
-
 
     if (widget.isShowSeconds) {
       content.add(
@@ -217,9 +214,7 @@ class _WheelsScrollWidgetState extends State<WheelsScrollWidget> {
               magnification: 1.3,
               overAndUnderCenterOpacity: 0.5,
               itemExtent: 25,
-              childDelegate: ListWheelChildLoopingListDelegate(
-                  children: WheelSeconds.getList()
-              ),
+              childDelegate: ListWheelChildLoopingListDelegate(children: WheelSeconds.getList()),
               onSelectedItemChanged: (int value) {
                 _scrollMinutesBySeconds(value);
                 _setResult();
@@ -261,9 +256,7 @@ class _WheelsScrollWidgetState extends State<WheelsScrollWidget> {
               magnification: 1.3,
               overAndUnderCenterOpacity: 0.5,
               itemExtent: 25,
-              childDelegate: ListWheelChildListDelegate(
-                  children: WheelAmPm.getList()
-              ),
+              childDelegate: ListWheelChildListDelegate(children: WheelAmPm.getList()),
               onSelectedItemChanged: (int value) {
                 _setResult();
               },
@@ -282,17 +275,19 @@ class _WheelsScrollWidgetState extends State<WheelsScrollWidget> {
     );
   }
 
-  Widget _spacer({ String? data }) {
+  Widget _spacer({String? data}) {
     return Center(
       child: SizedBox.square(
         dimension: data == null ? 1 : _spacerWidth,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(4, WheelWidget.fontSizeNormal, 0, 0),
-          child: data == null ? null : Text(
-            data,
-            style: const TextStyle(fontSize: WheelWidget.fontSizeSmall, color: Colors.black54),
-            textAlign: TextAlign.start,
-          ),
+          child: data == null
+              ? null
+              : Text(
+                  data,
+                  style: const TextStyle(fontSize: WheelWidget.fontSizeSmall, color: Colors.black54),
+                  textAlign: TextAlign.start,
+                ),
         ),
       ),
     );
@@ -310,9 +305,9 @@ class _WheelsScrollWidgetState extends State<WheelsScrollWidget> {
     }
   }
 
-  void _scrollHoursByMinutes(int minutes, { bool force = false }) {
-    final int minutesPerHour = widget._returnType == ReturnType.duration ? Duration.minutesPerHour : TimeOfDay
-        .minutesPerHour;
+  void _scrollHoursByMinutes(int minutes, {bool force = false}) {
+    final int minutesPerHour =
+        widget._returnType == ReturnType.duration ? Duration.minutesPerHour : TimeOfDay.minutesPerHour;
     int offset = 0;
     int itemIndex = _hourController.selectedItem;
     int newValue = minutes % minutesPerHour;
@@ -328,11 +323,8 @@ class _WheelsScrollWidgetState extends State<WheelsScrollWidget> {
     }
 
     if (offset != 0) {
-      _hourController.animateToItem(
-          itemIndex + offset,
-          duration: const Duration(seconds: 1),
-          curve: Curves.easeInOutSine
-      );
+      _hourController.animateToItem(itemIndex + offset,
+          duration: const Duration(seconds: 1), curve: Curves.easeInOutSine);
     }
   }
 
@@ -352,11 +344,9 @@ class _WheelsScrollWidgetState extends State<WheelsScrollWidget> {
     }
 
     if (offset != 0) {
-      _minuteController.animateToItem(
-          itemIndex + offset,
-          duration: const Duration(seconds: 1),
-          curve: Curves.easeInOutSine
-      ).then((value) => _scrollHoursByMinutes(_minuteController.selectedItem, force: true));
+      _minuteController
+          .animateToItem(itemIndex + offset, duration: const Duration(seconds: 1), curve: Curves.easeInOutSine)
+          .then((value) => _scrollHoursByMinutes(_minuteController.selectedItem, force: true));
     }
   }
 

@@ -7,12 +7,12 @@ class DismissibleBackgroundBuilder extends StatelessWidget {
   final Widget contentColumn;
 
   const DismissibleBackgroundBuilder({
-    Key? key,
+    super.key,
     required this.swipeProgress,
     this.direction = DismissDirection.startToEnd,
     this.color = Colors.red,
     this.contentColumn = const Column(),
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +39,7 @@ class DismissibleBackgroundBuilder extends StatelessWidget {
     });
   }
 
-  static wrapInColumn(List<Widget> children) {
+  static Column wrapInColumn(List<Widget> children) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       crossAxisAlignment: CrossAxisAlignment.center,

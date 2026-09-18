@@ -5,7 +5,7 @@ import 'package:work_schedule/src/core/presentation/widgets/employee_add_widget.
 class EmployeeAddPage extends StatelessWidget {
   final Employee employee;
 
-  const EmployeeAddPage({Key? key, required this.employee}) : super(key: key);
+  const EmployeeAddPage({super.key, required this.employee});
 
   @override
   Widget build(BuildContext context) {

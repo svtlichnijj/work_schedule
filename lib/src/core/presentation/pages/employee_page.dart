@@ -7,7 +7,7 @@ import 'package:work_schedule/src/core/presentation/widgets/common/text_containe
 class EmployeePage extends StatefulWidget {
   final int employeeId;
 
-  const EmployeePage({Key? key, required this.employeeId}) : super(key: key);
+  const EmployeePage({super.key, required this.employeeId});
 
   @override
   State<EmployeePage> createState() => _EmployeePageState();

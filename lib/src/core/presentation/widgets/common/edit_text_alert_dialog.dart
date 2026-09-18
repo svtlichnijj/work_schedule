@@ -11,7 +11,7 @@ class EditTextAlertDialog extends StatelessWidget {
   final bool processing;
 
   const EditTextAlertDialog({
-    Key? key,
+    super.key,
     this.title = 'Change text',
     this.label = 'Field name',
     this.textIn = '',
@@ -20,7 +20,7 @@ class EditTextAlertDialog extends StatelessWidget {
     required this.callback,
     this.autoClose = true,
     this.processing = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

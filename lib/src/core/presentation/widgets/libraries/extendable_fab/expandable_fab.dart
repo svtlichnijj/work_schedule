@@ -9,11 +9,11 @@ class ExpandableFab extends StatefulWidget {
   final List<ExpandableActionButton> children;
 
   const ExpandableFab({
-    Key? key,
+    super.key,
     this.initialOpen,
     this.distance = 112.0,
     required this.children,
-  }) : super(key: key);
+  });
 
   @override
   State<ExpandableFab> createState() => _ExpandableFabState();

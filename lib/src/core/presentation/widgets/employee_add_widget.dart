@@ -12,7 +12,7 @@ import 'package:work_schedule/src/core/presentation/widgets/common/timer_snack_b
 class EmployeeAddWidget extends StatelessWidget {
   final Employee employee;
 
-  const EmployeeAddWidget({Key? key, required this.employee}) : super(key: key);
+  const EmployeeAddWidget({super.key, required this.employee});
 
   @override
   Widget build(BuildContext context) {
@@ -131,7 +131,7 @@ class EmployeeAddWidget extends StatelessWidget {
 
   Widget _specialtiesDropdown(BuildContext context, EmployeeChangeState state) {
     return DropdownButtonFormField(
-      value: state.employee.specialty.isEmpty ? null : state.employee.specialty.id,
+      initialValue: state.employee.specialty.isEmpty ? null : state.employee.specialty.id,
       items: _specialtiesDropdownList(context),
       decoration: InputDecoration(label: const Text('Specialty'), errorText: state.specialtyError),
       hint: const Text('Select a specialty'),
@@ -142,7 +142,7 @@ class EmployeeAddWidget extends StatelessWidget {
   List<DropdownMenuItem<int>>? _specialtiesDropdownList(BuildContext context) {
     final currentState = context.read<EmployeeChangeCubit>().state;
 
-    if ([EmployeeFormStatus.initial, EmployeeFormStatus.loading].contains(currentState)) {
+    if ([EmployeeFormStatus.initial, EmployeeFormStatus.loading].contains(currentState.status)) {
       return null;
     }
 

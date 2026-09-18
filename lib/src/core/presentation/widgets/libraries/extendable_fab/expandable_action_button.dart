@@ -5,10 +5,10 @@ class ExpandableActionButton extends StatelessWidget {
   final Widget icon;
 
   const ExpandableActionButton({
-    Key? key,
+    super.key,
     this.onPressed,
     required this.icon,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

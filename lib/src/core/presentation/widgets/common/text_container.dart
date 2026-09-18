@@ -4,7 +4,7 @@ class TextContainer extends StatelessWidget {
   final String text;
   final bool isTransparent;
 
-  const TextContainer({ Key? key, required this.text, this.isTransparent = false }) : super(key: key);
+  const TextContainer({super.key, required this.text, this.isTransparent = false});
 
   @override
   Widget build(BuildContext context) {
@@ -15,14 +15,13 @@ class TextContainer extends StatelessWidget {
           text,
           textAlign: TextAlign.center,
           style: TextStyle(
-            color: Theme.of(context).primaryColor.withOpacity(isTransparent ? 0.0 : 1.0),
+            color: Theme.of(context).primaryColor.withValues(alpha: isTransparent ? 0.0 : 1.0),
             fontSize: 18.0,
           ),
-        )
-    );
+        ));
   }
 
-  static getTextError(context, String textError) {
+  static Padding getTextError(BuildContext context, String textError) {
     return Padding(
         padding: const EdgeInsets.fromLTRB(10, 16, 10, 10),
         child: Text(
@@ -32,11 +31,10 @@ class TextContainer extends StatelessWidget {
             color: Theme.of(context).colorScheme.error,
             fontSize: 18.0,
           ),
-        )
-    );
+        ));
   }
 
-  static getTextErrorWithIcon(context, String textError, IconData? iconData) {
+  static List<Widget> getTextErrorWithIcon(BuildContext context, String textError, IconData? iconData) {
     return <Widget>[
       Center(
         child: Icon(

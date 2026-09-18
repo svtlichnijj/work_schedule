@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-timerSnackBar({
+void timerSnackBar({
   required BuildContext context,
 
   /// Main body message

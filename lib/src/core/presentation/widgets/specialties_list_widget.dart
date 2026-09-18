@@ -13,7 +13,7 @@ import 'package:work_schedule/src/core/presentation/widgets/common/loading_data.
 import 'package:work_schedule/src/core/presentation/widgets/common/show_snack_bar.dart';
 
 class SpecialtiesListWidget extends StatefulWidget {
-  const SpecialtiesListWidget({Key? key}) : super(key: key);
+  const SpecialtiesListWidget({super.key});
 
   @override
   State<SpecialtiesListWidget> createState() => _SpecialtiesListWidgetState();

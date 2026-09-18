@@ -6,7 +6,7 @@ import 'package:work_schedule/src/core/presentation/navigation/tab_item.dart';
 import 'package:work_schedule/src/core/presentation/pages/assets_page.dart';
 
 class TabNavigator extends StatelessWidget {
-  const TabNavigator({ Key? key, required this.navigatorKey, required this.tabItem, required this.onNavigation}) : super(key: key);
+  const TabNavigator({super.key, required this.navigatorKey, required this.tabItem, required this.onNavigation});
   final GlobalKey<NavigatorState> navigatorKey;
   final TabItem tabItem;
   final VoidCallback onNavigation;
@@ -25,15 +25,16 @@ class TabNavigator extends StatelessWidget {
             settings: routeSettings,
             builder: (BuildContext context) => routeBuilders[routeSettings.name]!(context),
           );
-        }
-    );
+        });
   }
 
   Map<String, WidgetBuilder> _routeBuilders(BuildContext context) {
-    return  {
+    return {
       '/': (context) => tabItem == TabItem.assets
           ? const AssetsPage()
-          : tabItem == TabItem.calendar ? const StartPage() : const MyApp2(),
+          : tabItem == TabItem.calendar
+              ? const StartPage()
+              : const MyApp2(),
     };
   }
 }

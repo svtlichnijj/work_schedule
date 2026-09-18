@@ -5,7 +5,7 @@ import 'package:work_schedule/src/core/presentation/navigation/tab_item.dart';
 import 'package:work_schedule/src/core/presentation/navigation/tab_navigator.dart';
 
 class Navigation extends StatefulWidget {
-  const Navigation({Key? key}) : super(key: key);
+  const Navigation({super.key});
 
   @override
   State<Navigation> createState() => _NavigationState();

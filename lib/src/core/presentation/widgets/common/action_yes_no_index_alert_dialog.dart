@@ -10,7 +10,7 @@ class ActionYesNoIndexAlertDialog extends StatelessWidget {
   final bool processing;
 
   const ActionYesNoIndexAlertDialog({
-    Key? key,
+    super.key,
     this.title = 'Are you sure?',
     this.content,
     this.falseText = 'Cancel',
@@ -18,7 +18,7 @@ class ActionYesNoIndexAlertDialog extends StatelessWidget {
     required this.callback,
     this.autoClose = true,
     this.processing = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

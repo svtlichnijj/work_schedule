@@ -5,10 +5,10 @@ class FilterHeader extends StatelessWidget {
   final ValueChanged<bool> toggleIncludeDeleted;
 
   const FilterHeader({
-    Key? key,
+    super.key,
     required this.includeDeleted,
     required this.toggleIncludeDeleted,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

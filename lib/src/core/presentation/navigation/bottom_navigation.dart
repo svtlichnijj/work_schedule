@@ -6,29 +6,19 @@ class ButtonNavigation extends StatelessWidget {
   final TabItem currentTab;
   final ValueChanged<TabItem> onSelectTab;
 
-  const ButtonNavigation({Key? key, required this.currentTab, required this.onSelectTab }) : super(key: key);
+  const ButtonNavigation({super.key, required this.currentTab, required this.onSelectTab});
 
   @override
   Widget build(BuildContext context) {
     return BottomNavigationBar(
       items: const <BottomNavigationBarItem>[
-        BottomNavigationBarItem(
-            label: 'Assets',
-            icon: Icon(Icons.web_asset)
-        ),
-        BottomNavigationBarItem(
-            label: 'Calendar',
-            icon: Icon(Icons.calendar_month)
-        ),
-        BottomNavigationBarItem(
-            label: 'Calendars',
-            icon: Icon(Icons.calendar_view_month)
-        ),
+        BottomNavigationBarItem(label: 'Assets', icon: Icon(Icons.web_asset)),
+        BottomNavigationBarItem(label: 'Calendar', icon: Icon(Icons.calendar_month)),
+        BottomNavigationBarItem(label: 'Calendars', icon: Icon(Icons.calendar_view_month)),
       ],
-      onTap: (index) =>
-          onSelectTab(
-            TabItem.values[index],
-          ),
+      onTap: (index) => onSelectTab(
+        TabItem.values[index],
+      ),
       currentIndex: currentTab.index,
     );
   }

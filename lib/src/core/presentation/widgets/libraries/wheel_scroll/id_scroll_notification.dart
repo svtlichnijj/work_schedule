@@ -5,5 +5,5 @@ class IdScrollNotification extends ScrollNotification {
   final String id;
   final ScrollDirection direction;
 
-  IdScrollNotification({ required this.id, required super.metrics, required super.context, required this.direction });
+  IdScrollNotification({required this.id, required super.metrics, required super.context, required this.direction});
 }
