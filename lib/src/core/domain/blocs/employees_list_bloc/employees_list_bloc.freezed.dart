@@ -1,5 +1,5 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -9,1690 +9,938 @@ part of 'employees_list_bloc.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
-
 /// @nodoc
 mixin _$EmployeesListEvent {
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() started,
-    required TResult Function(String? nameLike) refreshed,
-    required TResult Function() toggleIncludeDeleted,
-    required TResult Function(int employeeId) softDeleted,
-    required TResult Function(int employeeId) restored,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? started,
-    TResult? Function(String? nameLike)? refreshed,
-    TResult? Function()? toggleIncludeDeleted,
-    TResult? Function(int employeeId)? softDeleted,
-    TResult? Function(int employeeId)? restored,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? started,
-    TResult Function(String? nameLike)? refreshed,
-    TResult Function()? toggleIncludeDeleted,
-    TResult Function(int employeeId)? softDeleted,
-    TResult Function(int employeeId)? restored,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Started value) started,
-    required TResult Function(_Refreshed value) refreshed,
-    required TResult Function(_ToggleIncludeDeleted value) toggleIncludeDeleted,
-    required TResult Function(_SoftDeleted value) softDeleted,
-    required TResult Function(_Restored value) restored,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Started value)? started,
-    TResult? Function(_Refreshed value)? refreshed,
-    TResult? Function(_ToggleIncludeDeleted value)? toggleIncludeDeleted,
-    TResult? Function(_SoftDeleted value)? softDeleted,
-    TResult? Function(_Restored value)? restored,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Started value)? started,
-    TResult Function(_Refreshed value)? refreshed,
-    TResult Function(_ToggleIncludeDeleted value)? toggleIncludeDeleted,
-    TResult Function(_SoftDeleted value)? softDeleted,
-    TResult Function(_Restored value)? restored,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EmployeesListEvent);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'EmployeesListEvent()';
+}
+
+
 }
 
 /// @nodoc
-abstract class $EmployeesListEventCopyWith<$Res> {
-  factory $EmployeesListEventCopyWith(
-          EmployeesListEvent value, $Res Function(EmployeesListEvent) then) =
-      _$EmployeesListEventCopyWithImpl<$Res, EmployeesListEvent>;
+class $EmployeesListEventCopyWith<$Res>  {
+$EmployeesListEventCopyWith(EmployeesListEvent _, $Res Function(EmployeesListEvent) __);
 }
 
-/// @nodoc
-class _$EmployeesListEventCopyWithImpl<$Res, $Val extends EmployeesListEvent>
-    implements $EmployeesListEventCopyWith<$Res> {
-  _$EmployeesListEventCopyWithImpl(this._value, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+/// Adds pattern-matching-related methods to [EmployeesListEvent].
+extension EmployeesListEventPatterns on EmployeesListEvent {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
 
-  /// Create a copy of EmployeesListEvent
-  /// with the given fields replaced by the non-null parameter values.
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Started value)?  started,TResult Function( _Refreshed value)?  refreshed,TResult Function( _ToggleIncludeDeleted value)?  toggleIncludeDeleted,TResult Function( _SoftDeleted value)?  softDeleted,TResult Function( _Restored value)?  restored,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Started() when started != null:
+return started(_that);case _Refreshed() when refreshed != null:
+return refreshed(_that);case _ToggleIncludeDeleted() when toggleIncludeDeleted != null:
+return toggleIncludeDeleted(_that);case _SoftDeleted() when softDeleted != null:
+return softDeleted(_that);case _Restored() when restored != null:
+return restored(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Started value)  started,required TResult Function( _Refreshed value)  refreshed,required TResult Function( _ToggleIncludeDeleted value)  toggleIncludeDeleted,required TResult Function( _SoftDeleted value)  softDeleted,required TResult Function( _Restored value)  restored,}){
+final _that = this;
+switch (_that) {
+case _Started():
+return started(_that);case _Refreshed():
+return refreshed(_that);case _ToggleIncludeDeleted():
+return toggleIncludeDeleted(_that);case _SoftDeleted():
+return softDeleted(_that);case _Restored():
+return restored(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Started value)?  started,TResult? Function( _Refreshed value)?  refreshed,TResult? Function( _ToggleIncludeDeleted value)?  toggleIncludeDeleted,TResult? Function( _SoftDeleted value)?  softDeleted,TResult? Function( _Restored value)?  restored,}){
+final _that = this;
+switch (_that) {
+case _Started() when started != null:
+return started(_that);case _Refreshed() when refreshed != null:
+return refreshed(_that);case _ToggleIncludeDeleted() when toggleIncludeDeleted != null:
+return toggleIncludeDeleted(_that);case _SoftDeleted() when softDeleted != null:
+return softDeleted(_that);case _Restored() when restored != null:
+return restored(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( String? nameLike)?  refreshed,TResult Function()?  toggleIncludeDeleted,TResult Function( int employeeId)?  softDeleted,TResult Function( int employeeId)?  restored,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Started() when started != null:
+return started();case _Refreshed() when refreshed != null:
+return refreshed(_that.nameLike);case _ToggleIncludeDeleted() when toggleIncludeDeleted != null:
+return toggleIncludeDeleted();case _SoftDeleted() when softDeleted != null:
+return softDeleted(_that.employeeId);case _Restored() when restored != null:
+return restored(_that.employeeId);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( String? nameLike)  refreshed,required TResult Function()  toggleIncludeDeleted,required TResult Function( int employeeId)  softDeleted,required TResult Function( int employeeId)  restored,}) {final _that = this;
+switch (_that) {
+case _Started():
+return started();case _Refreshed():
+return refreshed(_that.nameLike);case _ToggleIncludeDeleted():
+return toggleIncludeDeleted();case _SoftDeleted():
+return softDeleted(_that.employeeId);case _Restored():
+return restored(_that.employeeId);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( String? nameLike)?  refreshed,TResult? Function()?  toggleIncludeDeleted,TResult? Function( int employeeId)?  softDeleted,TResult? Function( int employeeId)?  restored,}) {final _that = this;
+switch (_that) {
+case _Started() when started != null:
+return started();case _Refreshed() when refreshed != null:
+return refreshed(_that.nameLike);case _ToggleIncludeDeleted() when toggleIncludeDeleted != null:
+return toggleIncludeDeleted();case _SoftDeleted() when softDeleted != null:
+return softDeleted(_that.employeeId);case _Restored() when restored != null:
+return restored(_that.employeeId);case _:
+  return null;
+
+}
 }
 
-/// @nodoc
-abstract class _$$StartedImplCopyWith<$Res> {
-  factory _$$StartedImplCopyWith(
-          _$StartedImpl value, $Res Function(_$StartedImpl) then) =
-      __$$StartedImplCopyWithImpl<$Res>;
-}
-
-/// @nodoc
-class __$$StartedImplCopyWithImpl<$Res>
-    extends _$EmployeesListEventCopyWithImpl<$Res, _$StartedImpl>
-    implements _$$StartedImplCopyWith<$Res> {
-  __$$StartedImplCopyWithImpl(
-      _$StartedImpl _value, $Res Function(_$StartedImpl) _then)
-      : super(_value, _then);
-
-  /// Create a copy of EmployeesListEvent
-  /// with the given fields replaced by the non-null parameter values.
-}
-
-/// @nodoc
-
-class _$StartedImpl implements _Started {
-  const _$StartedImpl();
-
-  @override
-  String toString() {
-    return 'EmployeesListEvent.started()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$StartedImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() started,
-    required TResult Function(String? nameLike) refreshed,
-    required TResult Function() toggleIncludeDeleted,
-    required TResult Function(int employeeId) softDeleted,
-    required TResult Function(int employeeId) restored,
-  }) {
-    return started();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? started,
-    TResult? Function(String? nameLike)? refreshed,
-    TResult? Function()? toggleIncludeDeleted,
-    TResult? Function(int employeeId)? softDeleted,
-    TResult? Function(int employeeId)? restored,
-  }) {
-    return started?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? started,
-    TResult Function(String? nameLike)? refreshed,
-    TResult Function()? toggleIncludeDeleted,
-    TResult Function(int employeeId)? softDeleted,
-    TResult Function(int employeeId)? restored,
-    required TResult orElse(),
-  }) {
-    if (started != null) {
-      return started();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Started value) started,
-    required TResult Function(_Refreshed value) refreshed,
-    required TResult Function(_ToggleIncludeDeleted value) toggleIncludeDeleted,
-    required TResult Function(_SoftDeleted value) softDeleted,
-    required TResult Function(_Restored value) restored,
-  }) {
-    return started(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Started value)? started,
-    TResult? Function(_Refreshed value)? refreshed,
-    TResult? Function(_ToggleIncludeDeleted value)? toggleIncludeDeleted,
-    TResult? Function(_SoftDeleted value)? softDeleted,
-    TResult? Function(_Restored value)? restored,
-  }) {
-    return started?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Started value)? started,
-    TResult Function(_Refreshed value)? refreshed,
-    TResult Function(_ToggleIncludeDeleted value)? toggleIncludeDeleted,
-    TResult Function(_SoftDeleted value)? softDeleted,
-    TResult Function(_Restored value)? restored,
-    required TResult orElse(),
-  }) {
-    if (started != null) {
-      return started(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _Started implements EmployeesListEvent {
-  const factory _Started() = _$StartedImpl;
-}
-
-/// @nodoc
-abstract class _$$RefreshedImplCopyWith<$Res> {
-  factory _$$RefreshedImplCopyWith(
-          _$RefreshedImpl value, $Res Function(_$RefreshedImpl) then) =
-      __$$RefreshedImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String? nameLike});
-}
-
-/// @nodoc
-class __$$RefreshedImplCopyWithImpl<$Res>
-    extends _$EmployeesListEventCopyWithImpl<$Res, _$RefreshedImpl>
-    implements _$$RefreshedImplCopyWith<$Res> {
-  __$$RefreshedImplCopyWithImpl(
-      _$RefreshedImpl _value, $Res Function(_$RefreshedImpl) _then)
-      : super(_value, _then);
-
-  /// Create a copy of EmployeesListEvent
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? nameLike = freezed,
-  }) {
-    return _then(_$RefreshedImpl(
-      nameLike: freezed == nameLike
-          ? _value.nameLike
-          : nameLike // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$RefreshedImpl implements _Refreshed {
-  const _$RefreshedImpl({this.nameLike});
 
-  @override
-  final String? nameLike;
+class _Started implements EmployeesListEvent {
+  const _Started();
+  
 
-  @override
-  String toString() {
-    return 'EmployeesListEvent.refreshed(nameLike: $nameLike)';
-  }
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$RefreshedImpl &&
-            (identical(other.nameLike, nameLike) ||
-                other.nameLike == nameLike));
-  }
 
-  @override
-  int get hashCode => Object.hash(runtimeType, nameLike);
 
-  /// Create a copy of EmployeesListEvent
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$RefreshedImplCopyWith<_$RefreshedImpl> get copyWith =>
-      __$$RefreshedImplCopyWithImpl<_$RefreshedImpl>(this, _$identity);
 
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() started,
-    required TResult Function(String? nameLike) refreshed,
-    required TResult Function() toggleIncludeDeleted,
-    required TResult Function(int employeeId) softDeleted,
-    required TResult Function(int employeeId) restored,
-  }) {
-    return refreshed(nameLike);
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? started,
-    TResult? Function(String? nameLike)? refreshed,
-    TResult? Function()? toggleIncludeDeleted,
-    TResult? Function(int employeeId)? softDeleted,
-    TResult? Function(int employeeId)? restored,
-  }) {
-    return refreshed?.call(nameLike);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? started,
-    TResult Function(String? nameLike)? refreshed,
-    TResult Function()? toggleIncludeDeleted,
-    TResult Function(int employeeId)? softDeleted,
-    TResult Function(int employeeId)? restored,
-    required TResult orElse(),
-  }) {
-    if (refreshed != null) {
-      return refreshed(nameLike);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Started value) started,
-    required TResult Function(_Refreshed value) refreshed,
-    required TResult Function(_ToggleIncludeDeleted value) toggleIncludeDeleted,
-    required TResult Function(_SoftDeleted value) softDeleted,
-    required TResult Function(_Restored value) restored,
-  }) {
-    return refreshed(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Started value)? started,
-    TResult? Function(_Refreshed value)? refreshed,
-    TResult? Function(_ToggleIncludeDeleted value)? toggleIncludeDeleted,
-    TResult? Function(_SoftDeleted value)? softDeleted,
-    TResult? Function(_Restored value)? restored,
-  }) {
-    return refreshed?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Started value)? started,
-    TResult Function(_Refreshed value)? refreshed,
-    TResult Function(_ToggleIncludeDeleted value)? toggleIncludeDeleted,
-    TResult Function(_SoftDeleted value)? softDeleted,
-    TResult Function(_Restored value)? restored,
-    required TResult orElse(),
-  }) {
-    if (refreshed != null) {
-      return refreshed(this);
-    }
-    return orElse();
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started);
 }
 
-abstract class _Refreshed implements EmployeesListEvent {
-  const factory _Refreshed({final String? nameLike}) = _$RefreshedImpl;
 
-  String? get nameLike;
+@override
+int get hashCode => runtimeType.hashCode;
 
-  /// Create a copy of EmployeesListEvent
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$RefreshedImplCopyWith<_$RefreshedImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+String toString() {
+  return 'EmployeesListEvent.started()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _Refreshed implements EmployeesListEvent {
+  const _Refreshed({this.nameLike});
+  
+
+ final  String? nameLike;
+
+/// Create a copy of EmployeesListEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$RefreshedCopyWith<_Refreshed> get copyWith => __$RefreshedCopyWithImpl<_Refreshed>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Refreshed&&(identical(other.nameLike, nameLike) || other.nameLike == nameLike));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,nameLike);
+
+@override
+String toString() {
+  return 'EmployeesListEvent.refreshed(nameLike: $nameLike)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$ToggleIncludeDeletedImplCopyWith<$Res> {
-  factory _$$ToggleIncludeDeletedImplCopyWith(_$ToggleIncludeDeletedImpl value,
-          $Res Function(_$ToggleIncludeDeletedImpl) then) =
-      __$$ToggleIncludeDeletedImplCopyWithImpl<$Res>;
+abstract mixin class _$RefreshedCopyWith<$Res> implements $EmployeesListEventCopyWith<$Res> {
+  factory _$RefreshedCopyWith(_Refreshed value, $Res Function(_Refreshed) _then) = __$RefreshedCopyWithImpl;
+@useResult
+$Res call({
+ String? nameLike
+});
+
+
+
+
+}
+/// @nodoc
+class __$RefreshedCopyWithImpl<$Res>
+    implements _$RefreshedCopyWith<$Res> {
+  __$RefreshedCopyWithImpl(this._self, this._then);
+
+  final _Refreshed _self;
+  final $Res Function(_Refreshed) _then;
+
+/// Create a copy of EmployeesListEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? nameLike = freezed,}) {
+  return _then(_Refreshed(
+nameLike: freezed == nameLike ? _self.nameLike : nameLike // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
 }
 
-/// @nodoc
-class __$$ToggleIncludeDeletedImplCopyWithImpl<$Res>
-    extends _$EmployeesListEventCopyWithImpl<$Res, _$ToggleIncludeDeletedImpl>
-    implements _$$ToggleIncludeDeletedImplCopyWith<$Res> {
-  __$$ToggleIncludeDeletedImplCopyWithImpl(_$ToggleIncludeDeletedImpl _value,
-      $Res Function(_$ToggleIncludeDeletedImpl) _then)
-      : super(_value, _then);
 
-  /// Create a copy of EmployeesListEvent
-  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
 
-class _$ToggleIncludeDeletedImpl implements _ToggleIncludeDeleted {
-  const _$ToggleIncludeDeletedImpl();
 
-  @override
-  String toString() {
-    return 'EmployeesListEvent.toggleIncludeDeleted()';
-  }
+class _ToggleIncludeDeleted implements EmployeesListEvent {
+  const _ToggleIncludeDeleted();
+  
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$ToggleIncludeDeletedImpl);
-  }
 
-  @override
-  int get hashCode => runtimeType.hashCode;
 
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() started,
-    required TResult Function(String? nameLike) refreshed,
-    required TResult Function() toggleIncludeDeleted,
-    required TResult Function(int employeeId) softDeleted,
-    required TResult Function(int employeeId) restored,
-  }) {
-    return toggleIncludeDeleted();
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? started,
-    TResult? Function(String? nameLike)? refreshed,
-    TResult? Function()? toggleIncludeDeleted,
-    TResult? Function(int employeeId)? softDeleted,
-    TResult? Function(int employeeId)? restored,
-  }) {
-    return toggleIncludeDeleted?.call();
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? started,
-    TResult Function(String? nameLike)? refreshed,
-    TResult Function()? toggleIncludeDeleted,
-    TResult Function(int employeeId)? softDeleted,
-    TResult Function(int employeeId)? restored,
-    required TResult orElse(),
-  }) {
-    if (toggleIncludeDeleted != null) {
-      return toggleIncludeDeleted();
-    }
-    return orElse();
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Started value) started,
-    required TResult Function(_Refreshed value) refreshed,
-    required TResult Function(_ToggleIncludeDeleted value) toggleIncludeDeleted,
-    required TResult Function(_SoftDeleted value) softDeleted,
-    required TResult Function(_Restored value) restored,
-  }) {
-    return toggleIncludeDeleted(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Started value)? started,
-    TResult? Function(_Refreshed value)? refreshed,
-    TResult? Function(_ToggleIncludeDeleted value)? toggleIncludeDeleted,
-    TResult? Function(_SoftDeleted value)? softDeleted,
-    TResult? Function(_Restored value)? restored,
-  }) {
-    return toggleIncludeDeleted?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Started value)? started,
-    TResult Function(_Refreshed value)? refreshed,
-    TResult Function(_ToggleIncludeDeleted value)? toggleIncludeDeleted,
-    TResult Function(_SoftDeleted value)? softDeleted,
-    TResult Function(_Restored value)? restored,
-    required TResult orElse(),
-  }) {
-    if (toggleIncludeDeleted != null) {
-      return toggleIncludeDeleted(this);
-    }
-    return orElse();
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ToggleIncludeDeleted);
 }
 
-abstract class _ToggleIncludeDeleted implements EmployeesListEvent {
-  const factory _ToggleIncludeDeleted() = _$ToggleIncludeDeletedImpl;
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'EmployeesListEvent.toggleIncludeDeleted()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _SoftDeleted implements EmployeesListEvent {
+  const _SoftDeleted({required this.employeeId});
+  
+
+ final  int employeeId;
+
+/// Create a copy of EmployeesListEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SoftDeletedCopyWith<_SoftDeleted> get copyWith => __$SoftDeletedCopyWithImpl<_SoftDeleted>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SoftDeleted&&(identical(other.employeeId, employeeId) || other.employeeId == employeeId));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,employeeId);
+
+@override
+String toString() {
+  return 'EmployeesListEvent.softDeleted(employeeId: $employeeId)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$SoftDeletedImplCopyWith<$Res> {
-  factory _$$SoftDeletedImplCopyWith(
-          _$SoftDeletedImpl value, $Res Function(_$SoftDeletedImpl) then) =
-      __$$SoftDeletedImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({int employeeId});
+abstract mixin class _$SoftDeletedCopyWith<$Res> implements $EmployeesListEventCopyWith<$Res> {
+  factory _$SoftDeletedCopyWith(_SoftDeleted value, $Res Function(_SoftDeleted) _then) = __$SoftDeletedCopyWithImpl;
+@useResult
+$Res call({
+ int employeeId
+});
+
+
+
+
+}
+/// @nodoc
+class __$SoftDeletedCopyWithImpl<$Res>
+    implements _$SoftDeletedCopyWith<$Res> {
+  __$SoftDeletedCopyWithImpl(this._self, this._then);
+
+  final _SoftDeleted _self;
+  final $Res Function(_SoftDeleted) _then;
+
+/// Create a copy of EmployeesListEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? employeeId = null,}) {
+  return _then(_SoftDeleted(
+employeeId: null == employeeId ? _self.employeeId : employeeId // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
 }
 
-/// @nodoc
-class __$$SoftDeletedImplCopyWithImpl<$Res>
-    extends _$EmployeesListEventCopyWithImpl<$Res, _$SoftDeletedImpl>
-    implements _$$SoftDeletedImplCopyWith<$Res> {
-  __$$SoftDeletedImplCopyWithImpl(
-      _$SoftDeletedImpl _value, $Res Function(_$SoftDeletedImpl) _then)
-      : super(_value, _then);
 
-  /// Create a copy of EmployeesListEvent
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? employeeId = null,
-  }) {
-    return _then(_$SoftDeletedImpl(
-      employeeId: null == employeeId
-          ? _value.employeeId
-          : employeeId // ignore: cast_nullable_to_non_nullable
-              as int,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$SoftDeletedImpl implements _SoftDeleted {
-  const _$SoftDeletedImpl({required this.employeeId});
 
-  @override
-  final int employeeId;
+class _Restored implements EmployeesListEvent {
+  const _Restored({required this.employeeId});
+  
 
-  @override
-  String toString() {
-    return 'EmployeesListEvent.softDeleted(employeeId: $employeeId)';
-  }
+ final  int employeeId;
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$SoftDeletedImpl &&
-            (identical(other.employeeId, employeeId) ||
-                other.employeeId == employeeId));
-  }
+/// Create a copy of EmployeesListEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$RestoredCopyWith<_Restored> get copyWith => __$RestoredCopyWithImpl<_Restored>(this, _$identity);
 
-  @override
-  int get hashCode => Object.hash(runtimeType, employeeId);
 
-  /// Create a copy of EmployeesListEvent
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$SoftDeletedImplCopyWith<_$SoftDeletedImpl> get copyWith =>
-      __$$SoftDeletedImplCopyWithImpl<_$SoftDeletedImpl>(this, _$identity);
 
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() started,
-    required TResult Function(String? nameLike) refreshed,
-    required TResult Function() toggleIncludeDeleted,
-    required TResult Function(int employeeId) softDeleted,
-    required TResult Function(int employeeId) restored,
-  }) {
-    return softDeleted(employeeId);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? started,
-    TResult? Function(String? nameLike)? refreshed,
-    TResult? Function()? toggleIncludeDeleted,
-    TResult? Function(int employeeId)? softDeleted,
-    TResult? Function(int employeeId)? restored,
-  }) {
-    return softDeleted?.call(employeeId);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? started,
-    TResult Function(String? nameLike)? refreshed,
-    TResult Function()? toggleIncludeDeleted,
-    TResult Function(int employeeId)? softDeleted,
-    TResult Function(int employeeId)? restored,
-    required TResult orElse(),
-  }) {
-    if (softDeleted != null) {
-      return softDeleted(employeeId);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Started value) started,
-    required TResult Function(_Refreshed value) refreshed,
-    required TResult Function(_ToggleIncludeDeleted value) toggleIncludeDeleted,
-    required TResult Function(_SoftDeleted value) softDeleted,
-    required TResult Function(_Restored value) restored,
-  }) {
-    return softDeleted(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Started value)? started,
-    TResult? Function(_Refreshed value)? refreshed,
-    TResult? Function(_ToggleIncludeDeleted value)? toggleIncludeDeleted,
-    TResult? Function(_SoftDeleted value)? softDeleted,
-    TResult? Function(_Restored value)? restored,
-  }) {
-    return softDeleted?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Started value)? started,
-    TResult Function(_Refreshed value)? refreshed,
-    TResult Function(_ToggleIncludeDeleted value)? toggleIncludeDeleted,
-    TResult Function(_SoftDeleted value)? softDeleted,
-    TResult Function(_Restored value)? restored,
-    required TResult orElse(),
-  }) {
-    if (softDeleted != null) {
-      return softDeleted(this);
-    }
-    return orElse();
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Restored&&(identical(other.employeeId, employeeId) || other.employeeId == employeeId));
 }
 
-abstract class _SoftDeleted implements EmployeesListEvent {
-  const factory _SoftDeleted({required final int employeeId}) =
-      _$SoftDeletedImpl;
 
-  int get employeeId;
+@override
+int get hashCode => Object.hash(runtimeType,employeeId);
 
-  /// Create a copy of EmployeesListEvent
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$SoftDeletedImplCopyWith<_$SoftDeletedImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+String toString() {
+  return 'EmployeesListEvent.restored(employeeId: $employeeId)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$RestoredImplCopyWith<$Res> {
-  factory _$$RestoredImplCopyWith(
-          _$RestoredImpl value, $Res Function(_$RestoredImpl) then) =
-      __$$RestoredImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({int employeeId});
-}
+abstract mixin class _$RestoredCopyWith<$Res> implements $EmployeesListEventCopyWith<$Res> {
+  factory _$RestoredCopyWith(_Restored value, $Res Function(_Restored) _then) = __$RestoredCopyWithImpl;
+@useResult
+$Res call({
+ int employeeId
+});
 
+
+
+
+}
 /// @nodoc
-class __$$RestoredImplCopyWithImpl<$Res>
-    extends _$EmployeesListEventCopyWithImpl<$Res, _$RestoredImpl>
-    implements _$$RestoredImplCopyWith<$Res> {
-  __$$RestoredImplCopyWithImpl(
-      _$RestoredImpl _value, $Res Function(_$RestoredImpl) _then)
-      : super(_value, _then);
+class __$RestoredCopyWithImpl<$Res>
+    implements _$RestoredCopyWith<$Res> {
+  __$RestoredCopyWithImpl(this._self, this._then);
 
-  /// Create a copy of EmployeesListEvent
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? employeeId = null,
-  }) {
-    return _then(_$RestoredImpl(
-      employeeId: null == employeeId
-          ? _value.employeeId
-          : employeeId // ignore: cast_nullable_to_non_nullable
-              as int,
-    ));
-  }
+  final _Restored _self;
+  final $Res Function(_Restored) _then;
+
+/// Create a copy of EmployeesListEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? employeeId = null,}) {
+  return _then(_Restored(
+employeeId: null == employeeId ? _self.employeeId : employeeId // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
 }
 
-/// @nodoc
 
-class _$RestoredImpl implements _Restored {
-  const _$RestoredImpl({required this.employeeId});
-
-  @override
-  final int employeeId;
-
-  @override
-  String toString() {
-    return 'EmployeesListEvent.restored(employeeId: $employeeId)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$RestoredImpl &&
-            (identical(other.employeeId, employeeId) ||
-                other.employeeId == employeeId));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, employeeId);
-
-  /// Create a copy of EmployeesListEvent
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$RestoredImplCopyWith<_$RestoredImpl> get copyWith =>
-      __$$RestoredImplCopyWithImpl<_$RestoredImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() started,
-    required TResult Function(String? nameLike) refreshed,
-    required TResult Function() toggleIncludeDeleted,
-    required TResult Function(int employeeId) softDeleted,
-    required TResult Function(int employeeId) restored,
-  }) {
-    return restored(employeeId);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? started,
-    TResult? Function(String? nameLike)? refreshed,
-    TResult? Function()? toggleIncludeDeleted,
-    TResult? Function(int employeeId)? softDeleted,
-    TResult? Function(int employeeId)? restored,
-  }) {
-    return restored?.call(employeeId);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? started,
-    TResult Function(String? nameLike)? refreshed,
-    TResult Function()? toggleIncludeDeleted,
-    TResult Function(int employeeId)? softDeleted,
-    TResult Function(int employeeId)? restored,
-    required TResult orElse(),
-  }) {
-    if (restored != null) {
-      return restored(employeeId);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Started value) started,
-    required TResult Function(_Refreshed value) refreshed,
-    required TResult Function(_ToggleIncludeDeleted value) toggleIncludeDeleted,
-    required TResult Function(_SoftDeleted value) softDeleted,
-    required TResult Function(_Restored value) restored,
-  }) {
-    return restored(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Started value)? started,
-    TResult? Function(_Refreshed value)? refreshed,
-    TResult? Function(_ToggleIncludeDeleted value)? toggleIncludeDeleted,
-    TResult? Function(_SoftDeleted value)? softDeleted,
-    TResult? Function(_Restored value)? restored,
-  }) {
-    return restored?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Started value)? started,
-    TResult Function(_Refreshed value)? refreshed,
-    TResult Function(_ToggleIncludeDeleted value)? toggleIncludeDeleted,
-    TResult Function(_SoftDeleted value)? softDeleted,
-    TResult Function(_Restored value)? restored,
-    required TResult orElse(),
-  }) {
-    if (restored != null) {
-      return restored(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _Restored implements EmployeesListEvent {
-  const factory _Restored({required final int employeeId}) = _$RestoredImpl;
-
-  int get employeeId;
-
-  /// Create a copy of EmployeesListEvent
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$RestoredImplCopyWith<_$RestoredImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 mixin _$EmployeesListState {
-  bool get includeDeleted => throw _privateConstructorUsedError;
-  String? get nameLike => throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(bool includeDeleted, String? nameLike) initial,
-    required TResult Function(bool includeDeleted, String? nameLike) loading,
-    required TResult Function(
-            List<Employee> employees, bool includeDeleted, String? nameLike)
-        loaded,
-    required TResult Function(
-            String message, bool includeDeleted, String? nameLike)
-        failure,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(bool includeDeleted, String? nameLike)? initial,
-    TResult? Function(bool includeDeleted, String? nameLike)? loading,
-    TResult? Function(
-            List<Employee> employees, bool includeDeleted, String? nameLike)?
-        loaded,
-    TResult? Function(String message, bool includeDeleted, String? nameLike)?
-        failure,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(bool includeDeleted, String? nameLike)? initial,
-    TResult Function(bool includeDeleted, String? nameLike)? loading,
-    TResult Function(
-            List<Employee> employees, bool includeDeleted, String? nameLike)?
-        loaded,
-    TResult Function(String message, bool includeDeleted, String? nameLike)?
-        failure,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Failure value) failure,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Failure value)? failure,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Failure value)? failure,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
 
-  /// Create a copy of EmployeesListState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $EmployeesListStateCopyWith<EmployeesListState> get copyWith =>
-      throw _privateConstructorUsedError;
+ bool get includeDeleted; String? get nameLike;
+/// Create a copy of EmployeesListState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$EmployeesListStateCopyWith<EmployeesListState> get copyWith => _$EmployeesListStateCopyWithImpl<EmployeesListState>(this as EmployeesListState, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EmployeesListState&&(identical(other.includeDeleted, includeDeleted) || other.includeDeleted == includeDeleted)&&(identical(other.nameLike, nameLike) || other.nameLike == nameLike));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,includeDeleted,nameLike);
+
+@override
+String toString() {
+  return 'EmployeesListState(includeDeleted: $includeDeleted, nameLike: $nameLike)';
+}
+
+
 }
 
 /// @nodoc
-abstract class $EmployeesListStateCopyWith<$Res> {
-  factory $EmployeesListStateCopyWith(
-          EmployeesListState value, $Res Function(EmployeesListState) then) =
-      _$EmployeesListStateCopyWithImpl<$Res, EmployeesListState>;
-  @useResult
-  $Res call({bool includeDeleted, String? nameLike});
-}
+abstract mixin class $EmployeesListStateCopyWith<$Res>  {
+  factory $EmployeesListStateCopyWith(EmployeesListState value, $Res Function(EmployeesListState) _then) = _$EmployeesListStateCopyWithImpl;
+@useResult
+$Res call({
+ bool includeDeleted, String? nameLike
+});
 
+
+
+
+}
 /// @nodoc
-class _$EmployeesListStateCopyWithImpl<$Res, $Val extends EmployeesListState>
+class _$EmployeesListStateCopyWithImpl<$Res>
     implements $EmployeesListStateCopyWith<$Res> {
-  _$EmployeesListStateCopyWithImpl(this._value, this._then);
+  _$EmployeesListStateCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final EmployeesListState _self;
+  final $Res Function(EmployeesListState) _then;
 
-  /// Create a copy of EmployeesListState
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? includeDeleted = null,
-    Object? nameLike = freezed,
-  }) {
-    return _then(_value.copyWith(
-      includeDeleted: null == includeDeleted
-          ? _value.includeDeleted
-          : includeDeleted // ignore: cast_nullable_to_non_nullable
-              as bool,
-      nameLike: freezed == nameLike
-          ? _value.nameLike
-          : nameLike // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ) as $Val);
-  }
+/// Create a copy of EmployeesListState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? includeDeleted = null,Object? nameLike = freezed,}) {
+  return _then(_self.copyWith(
+includeDeleted: null == includeDeleted ? _self.includeDeleted : includeDeleted // ignore: cast_nullable_to_non_nullable
+as bool,nameLike: freezed == nameLike ? _self.nameLike : nameLike // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
 }
 
-/// @nodoc
-abstract class _$$InitialImplCopyWith<$Res>
-    implements $EmployeesListStateCopyWith<$Res> {
-  factory _$$InitialImplCopyWith(
-          _$InitialImpl value, $Res Function(_$InitialImpl) then) =
-      __$$InitialImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({bool includeDeleted, String? nameLike});
 }
 
-/// @nodoc
-class __$$InitialImplCopyWithImpl<$Res>
-    extends _$EmployeesListStateCopyWithImpl<$Res, _$InitialImpl>
-    implements _$$InitialImplCopyWith<$Res> {
-  __$$InitialImplCopyWithImpl(
-      _$InitialImpl _value, $Res Function(_$InitialImpl) _then)
-      : super(_value, _then);
 
-  /// Create a copy of EmployeesListState
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? includeDeleted = null,
-    Object? nameLike = freezed,
-  }) {
-    return _then(_$InitialImpl(
-      includeDeleted: null == includeDeleted
-          ? _value.includeDeleted
-          : includeDeleted // ignore: cast_nullable_to_non_nullable
-              as bool,
-      nameLike: freezed == nameLike
-          ? _value.nameLike
-          : nameLike // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ));
-  }
+/// Adds pattern-matching-related methods to [EmployeesListState].
+extension EmployeesListStatePatterns on EmployeesListState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _Loading value)?  loading,TResult Function( _Loaded value)?  loaded,TResult Function( _Failure value)?  failure,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Initial() when initial != null:
+return initial(_that);case _Loading() when loading != null:
+return loading(_that);case _Loaded() when loaded != null:
+return loaded(_that);case _Failure() when failure != null:
+return failure(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _Loading value)  loading,required TResult Function( _Loaded value)  loaded,required TResult Function( _Failure value)  failure,}){
+final _that = this;
+switch (_that) {
+case _Initial():
+return initial(_that);case _Loading():
+return loading(_that);case _Loaded():
+return loaded(_that);case _Failure():
+return failure(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _Loading value)?  loading,TResult? Function( _Loaded value)?  loaded,TResult? Function( _Failure value)?  failure,}){
+final _that = this;
+switch (_that) {
+case _Initial() when initial != null:
+return initial(_that);case _Loading() when loading != null:
+return loading(_that);case _Loaded() when loaded != null:
+return loaded(_that);case _Failure() when failure != null:
+return failure(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( bool includeDeleted,  String? nameLike)?  initial,TResult Function( bool includeDeleted,  String? nameLike)?  loading,TResult Function( List<Employee> employees,  bool includeDeleted,  String? nameLike)?  loaded,TResult Function( String message,  bool includeDeleted,  String? nameLike)?  failure,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Initial() when initial != null:
+return initial(_that.includeDeleted,_that.nameLike);case _Loading() when loading != null:
+return loading(_that.includeDeleted,_that.nameLike);case _Loaded() when loaded != null:
+return loaded(_that.employees,_that.includeDeleted,_that.nameLike);case _Failure() when failure != null:
+return failure(_that.message,_that.includeDeleted,_that.nameLike);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( bool includeDeleted,  String? nameLike)  initial,required TResult Function( bool includeDeleted,  String? nameLike)  loading,required TResult Function( List<Employee> employees,  bool includeDeleted,  String? nameLike)  loaded,required TResult Function( String message,  bool includeDeleted,  String? nameLike)  failure,}) {final _that = this;
+switch (_that) {
+case _Initial():
+return initial(_that.includeDeleted,_that.nameLike);case _Loading():
+return loading(_that.includeDeleted,_that.nameLike);case _Loaded():
+return loaded(_that.employees,_that.includeDeleted,_that.nameLike);case _Failure():
+return failure(_that.message,_that.includeDeleted,_that.nameLike);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( bool includeDeleted,  String? nameLike)?  initial,TResult? Function( bool includeDeleted,  String? nameLike)?  loading,TResult? Function( List<Employee> employees,  bool includeDeleted,  String? nameLike)?  loaded,TResult? Function( String message,  bool includeDeleted,  String? nameLike)?  failure,}) {final _that = this;
+switch (_that) {
+case _Initial() when initial != null:
+return initial(_that.includeDeleted,_that.nameLike);case _Loading() when loading != null:
+return loading(_that.includeDeleted,_that.nameLike);case _Loaded() when loaded != null:
+return loaded(_that.employees,_that.includeDeleted,_that.nameLike);case _Failure() when failure != null:
+return failure(_that.message,_that.includeDeleted,_that.nameLike);case _:
+  return null;
+
+}
 }
 
-/// @nodoc
-
-class _$InitialImpl implements _Initial {
-  const _$InitialImpl({this.includeDeleted = false, this.nameLike = null});
-
-  @override
-  @JsonKey()
-  final bool includeDeleted;
-  @override
-  @JsonKey()
-  final String? nameLike;
-
-  @override
-  String toString() {
-    return 'EmployeesListState.initial(includeDeleted: $includeDeleted, nameLike: $nameLike)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$InitialImpl &&
-            (identical(other.includeDeleted, includeDeleted) ||
-                other.includeDeleted == includeDeleted) &&
-            (identical(other.nameLike, nameLike) ||
-                other.nameLike == nameLike));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, includeDeleted, nameLike);
-
-  /// Create a copy of EmployeesListState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$InitialImplCopyWith<_$InitialImpl> get copyWith =>
-      __$$InitialImplCopyWithImpl<_$InitialImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(bool includeDeleted, String? nameLike) initial,
-    required TResult Function(bool includeDeleted, String? nameLike) loading,
-    required TResult Function(
-            List<Employee> employees, bool includeDeleted, String? nameLike)
-        loaded,
-    required TResult Function(
-            String message, bool includeDeleted, String? nameLike)
-        failure,
-  }) {
-    return initial(includeDeleted, nameLike);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(bool includeDeleted, String? nameLike)? initial,
-    TResult? Function(bool includeDeleted, String? nameLike)? loading,
-    TResult? Function(
-            List<Employee> employees, bool includeDeleted, String? nameLike)?
-        loaded,
-    TResult? Function(String message, bool includeDeleted, String? nameLike)?
-        failure,
-  }) {
-    return initial?.call(includeDeleted, nameLike);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(bool includeDeleted, String? nameLike)? initial,
-    TResult Function(bool includeDeleted, String? nameLike)? loading,
-    TResult Function(
-            List<Employee> employees, bool includeDeleted, String? nameLike)?
-        loaded,
-    TResult Function(String message, bool includeDeleted, String? nameLike)?
-        failure,
-    required TResult orElse(),
-  }) {
-    if (initial != null) {
-      return initial(includeDeleted, nameLike);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Failure value) failure,
-  }) {
-    return initial(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Failure value)? failure,
-  }) {
-    return initial?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Failure value)? failure,
-    required TResult orElse(),
-  }) {
-    if (initial != null) {
-      return initial(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _Initial implements EmployeesListState {
-  const factory _Initial({final bool includeDeleted, final String? nameLike}) =
-      _$InitialImpl;
-
-  @override
-  bool get includeDeleted;
-  @override
-  String? get nameLike;
-
-  /// Create a copy of EmployeesListState
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$InitialImplCopyWith<_$InitialImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class _$$LoadingImplCopyWith<$Res>
-    implements $EmployeesListStateCopyWith<$Res> {
-  factory _$$LoadingImplCopyWith(
-          _$LoadingImpl value, $Res Function(_$LoadingImpl) then) =
-      __$$LoadingImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({bool includeDeleted, String? nameLike});
-}
-
-/// @nodoc
-class __$$LoadingImplCopyWithImpl<$Res>
-    extends _$EmployeesListStateCopyWithImpl<$Res, _$LoadingImpl>
-    implements _$$LoadingImplCopyWith<$Res> {
-  __$$LoadingImplCopyWithImpl(
-      _$LoadingImpl _value, $Res Function(_$LoadingImpl) _then)
-      : super(_value, _then);
-
-  /// Create a copy of EmployeesListState
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? includeDeleted = null,
-    Object? nameLike = freezed,
-  }) {
-    return _then(_$LoadingImpl(
-      includeDeleted: null == includeDeleted
-          ? _value.includeDeleted
-          : includeDeleted // ignore: cast_nullable_to_non_nullable
-              as bool,
-      nameLike: freezed == nameLike
-          ? _value.nameLike
-          : nameLike // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$LoadingImpl implements _Loading {
-  const _$LoadingImpl({this.includeDeleted = false, this.nameLike = null});
 
-  @override
-  @JsonKey()
-  final bool includeDeleted;
-  @override
-  @JsonKey()
-  final String? nameLike;
+class _Initial implements EmployeesListState {
+  const _Initial({this.includeDeleted = false, this.nameLike = null});
+  
 
-  @override
-  String toString() {
-    return 'EmployeesListState.loading(includeDeleted: $includeDeleted, nameLike: $nameLike)';
-  }
+@override@JsonKey() final  bool includeDeleted;
+@override@JsonKey() final  String? nameLike;
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$LoadingImpl &&
-            (identical(other.includeDeleted, includeDeleted) ||
-                other.includeDeleted == includeDeleted) &&
-            (identical(other.nameLike, nameLike) ||
-                other.nameLike == nameLike));
-  }
+/// Create a copy of EmployeesListState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$InitialCopyWith<_Initial> get copyWith => __$InitialCopyWithImpl<_Initial>(this, _$identity);
 
-  @override
-  int get hashCode => Object.hash(runtimeType, includeDeleted, nameLike);
 
-  /// Create a copy of EmployeesListState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LoadingImplCopyWith<_$LoadingImpl> get copyWith =>
-      __$$LoadingImplCopyWithImpl<_$LoadingImpl>(this, _$identity);
 
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(bool includeDeleted, String? nameLike) initial,
-    required TResult Function(bool includeDeleted, String? nameLike) loading,
-    required TResult Function(
-            List<Employee> employees, bool includeDeleted, String? nameLike)
-        loaded,
-    required TResult Function(
-            String message, bool includeDeleted, String? nameLike)
-        failure,
-  }) {
-    return loading(includeDeleted, nameLike);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(bool includeDeleted, String? nameLike)? initial,
-    TResult? Function(bool includeDeleted, String? nameLike)? loading,
-    TResult? Function(
-            List<Employee> employees, bool includeDeleted, String? nameLike)?
-        loaded,
-    TResult? Function(String message, bool includeDeleted, String? nameLike)?
-        failure,
-  }) {
-    return loading?.call(includeDeleted, nameLike);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(bool includeDeleted, String? nameLike)? initial,
-    TResult Function(bool includeDeleted, String? nameLike)? loading,
-    TResult Function(
-            List<Employee> employees, bool includeDeleted, String? nameLike)?
-        loaded,
-    TResult Function(String message, bool includeDeleted, String? nameLike)?
-        failure,
-    required TResult orElse(),
-  }) {
-    if (loading != null) {
-      return loading(includeDeleted, nameLike);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Failure value) failure,
-  }) {
-    return loading(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Failure value)? failure,
-  }) {
-    return loading?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Failure value)? failure,
-    required TResult orElse(),
-  }) {
-    if (loading != null) {
-      return loading(this);
-    }
-    return orElse();
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Initial&&(identical(other.includeDeleted, includeDeleted) || other.includeDeleted == includeDeleted)&&(identical(other.nameLike, nameLike) || other.nameLike == nameLike));
 }
 
-abstract class _Loading implements EmployeesListState {
-  const factory _Loading({final bool includeDeleted, final String? nameLike}) =
-      _$LoadingImpl;
 
-  @override
-  bool get includeDeleted;
-  @override
-  String? get nameLike;
+@override
+int get hashCode => Object.hash(runtimeType,includeDeleted,nameLike);
 
-  /// Create a copy of EmployeesListState
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$LoadingImplCopyWith<_$LoadingImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+String toString() {
+  return 'EmployeesListState.initial(includeDeleted: $includeDeleted, nameLike: $nameLike)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$LoadedImplCopyWith<$Res>
-    implements $EmployeesListStateCopyWith<$Res> {
-  factory _$$LoadedImplCopyWith(
-          _$LoadedImpl value, $Res Function(_$LoadedImpl) then) =
-      __$$LoadedImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({List<Employee> employees, bool includeDeleted, String? nameLike});
+abstract mixin class _$InitialCopyWith<$Res> implements $EmployeesListStateCopyWith<$Res> {
+  factory _$InitialCopyWith(_Initial value, $Res Function(_Initial) _then) = __$InitialCopyWithImpl;
+@override @useResult
+$Res call({
+ bool includeDeleted, String? nameLike
+});
+
+
+
+
+}
+/// @nodoc
+class __$InitialCopyWithImpl<$Res>
+    implements _$InitialCopyWith<$Res> {
+  __$InitialCopyWithImpl(this._self, this._then);
+
+  final _Initial _self;
+  final $Res Function(_Initial) _then;
+
+/// Create a copy of EmployeesListState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? includeDeleted = null,Object? nameLike = freezed,}) {
+  return _then(_Initial(
+includeDeleted: null == includeDeleted ? _self.includeDeleted : includeDeleted // ignore: cast_nullable_to_non_nullable
+as bool,nameLike: freezed == nameLike ? _self.nameLike : nameLike // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
 }
 
-/// @nodoc
-class __$$LoadedImplCopyWithImpl<$Res>
-    extends _$EmployeesListStateCopyWithImpl<$Res, _$LoadedImpl>
-    implements _$$LoadedImplCopyWith<$Res> {
-  __$$LoadedImplCopyWithImpl(
-      _$LoadedImpl _value, $Res Function(_$LoadedImpl) _then)
-      : super(_value, _then);
 
-  /// Create a copy of EmployeesListState
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? employees = null,
-    Object? includeDeleted = null,
-    Object? nameLike = freezed,
-  }) {
-    return _then(_$LoadedImpl(
-      employees: null == employees
-          ? _value._employees
-          : employees // ignore: cast_nullable_to_non_nullable
-              as List<Employee>,
-      includeDeleted: null == includeDeleted
-          ? _value.includeDeleted
-          : includeDeleted // ignore: cast_nullable_to_non_nullable
-              as bool,
-      nameLike: freezed == nameLike
-          ? _value.nameLike
-          : nameLike // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$LoadedImpl implements _Loaded {
-  const _$LoadedImpl(
-      {required final List<Employee> employees,
-      this.includeDeleted = false,
-      this.nameLike = null})
-      : _employees = employees;
 
-  final List<Employee> _employees;
-  @override
-  List<Employee> get employees {
-    if (_employees is EqualUnmodifiableListView) return _employees;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_employees);
-  }
+class _Loading implements EmployeesListState {
+  const _Loading({this.includeDeleted = false, this.nameLike = null});
+  
 
-  @override
-  @JsonKey()
-  final bool includeDeleted;
-  @override
-  @JsonKey()
-  final String? nameLike;
+@override@JsonKey() final  bool includeDeleted;
+@override@JsonKey() final  String? nameLike;
 
-  @override
-  String toString() {
-    return 'EmployeesListState.loaded(employees: $employees, includeDeleted: $includeDeleted, nameLike: $nameLike)';
-  }
+/// Create a copy of EmployeesListState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LoadingCopyWith<_Loading> get copyWith => __$LoadingCopyWithImpl<_Loading>(this, _$identity);
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$LoadedImpl &&
-            const DeepCollectionEquality()
-                .equals(other._employees, _employees) &&
-            (identical(other.includeDeleted, includeDeleted) ||
-                other.includeDeleted == includeDeleted) &&
-            (identical(other.nameLike, nameLike) ||
-                other.nameLike == nameLike));
-  }
 
-  @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      const DeepCollectionEquality().hash(_employees),
-      includeDeleted,
-      nameLike);
 
-  /// Create a copy of EmployeesListState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LoadedImplCopyWith<_$LoadedImpl> get copyWith =>
-      __$$LoadedImplCopyWithImpl<_$LoadedImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(bool includeDeleted, String? nameLike) initial,
-    required TResult Function(bool includeDeleted, String? nameLike) loading,
-    required TResult Function(
-            List<Employee> employees, bool includeDeleted, String? nameLike)
-        loaded,
-    required TResult Function(
-            String message, bool includeDeleted, String? nameLike)
-        failure,
-  }) {
-    return loaded(employees, includeDeleted, nameLike);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(bool includeDeleted, String? nameLike)? initial,
-    TResult? Function(bool includeDeleted, String? nameLike)? loading,
-    TResult? Function(
-            List<Employee> employees, bool includeDeleted, String? nameLike)?
-        loaded,
-    TResult? Function(String message, bool includeDeleted, String? nameLike)?
-        failure,
-  }) {
-    return loaded?.call(employees, includeDeleted, nameLike);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(bool includeDeleted, String? nameLike)? initial,
-    TResult Function(bool includeDeleted, String? nameLike)? loading,
-    TResult Function(
-            List<Employee> employees, bool includeDeleted, String? nameLike)?
-        loaded,
-    TResult Function(String message, bool includeDeleted, String? nameLike)?
-        failure,
-    required TResult orElse(),
-  }) {
-    if (loaded != null) {
-      return loaded(employees, includeDeleted, nameLike);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Failure value) failure,
-  }) {
-    return loaded(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Failure value)? failure,
-  }) {
-    return loaded?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Failure value)? failure,
-    required TResult orElse(),
-  }) {
-    if (loaded != null) {
-      return loaded(this);
-    }
-    return orElse();
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loading&&(identical(other.includeDeleted, includeDeleted) || other.includeDeleted == includeDeleted)&&(identical(other.nameLike, nameLike) || other.nameLike == nameLike));
 }
 
-abstract class _Loaded implements EmployeesListState {
-  const factory _Loaded(
-      {required final List<Employee> employees,
-      final bool includeDeleted,
-      final String? nameLike}) = _$LoadedImpl;
 
-  List<Employee> get employees;
-  @override
-  bool get includeDeleted;
-  @override
-  String? get nameLike;
+@override
+int get hashCode => Object.hash(runtimeType,includeDeleted,nameLike);
 
-  /// Create a copy of EmployeesListState
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$LoadedImplCopyWith<_$LoadedImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+String toString() {
+  return 'EmployeesListState.loading(includeDeleted: $includeDeleted, nameLike: $nameLike)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$FailureImplCopyWith<$Res>
-    implements $EmployeesListStateCopyWith<$Res> {
-  factory _$$FailureImplCopyWith(
-          _$FailureImpl value, $Res Function(_$FailureImpl) then) =
-      __$$FailureImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String message, bool includeDeleted, String? nameLike});
+abstract mixin class _$LoadingCopyWith<$Res> implements $EmployeesListStateCopyWith<$Res> {
+  factory _$LoadingCopyWith(_Loading value, $Res Function(_Loading) _then) = __$LoadingCopyWithImpl;
+@override @useResult
+$Res call({
+ bool includeDeleted, String? nameLike
+});
+
+
+
+
+}
+/// @nodoc
+class __$LoadingCopyWithImpl<$Res>
+    implements _$LoadingCopyWith<$Res> {
+  __$LoadingCopyWithImpl(this._self, this._then);
+
+  final _Loading _self;
+  final $Res Function(_Loading) _then;
+
+/// Create a copy of EmployeesListState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? includeDeleted = null,Object? nameLike = freezed,}) {
+  return _then(_Loading(
+includeDeleted: null == includeDeleted ? _self.includeDeleted : includeDeleted // ignore: cast_nullable_to_non_nullable
+as bool,nameLike: freezed == nameLike ? _self.nameLike : nameLike // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
 }
 
-/// @nodoc
-class __$$FailureImplCopyWithImpl<$Res>
-    extends _$EmployeesListStateCopyWithImpl<$Res, _$FailureImpl>
-    implements _$$FailureImplCopyWith<$Res> {
-  __$$FailureImplCopyWithImpl(
-      _$FailureImpl _value, $Res Function(_$FailureImpl) _then)
-      : super(_value, _then);
 
-  /// Create a copy of EmployeesListState
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? message = null,
-    Object? includeDeleted = null,
-    Object? nameLike = freezed,
-  }) {
-    return _then(_$FailureImpl(
-      message: null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-      includeDeleted: null == includeDeleted
-          ? _value.includeDeleted
-          : includeDeleted // ignore: cast_nullable_to_non_nullable
-              as bool,
-      nameLike: freezed == nameLike
-          ? _value.nameLike
-          : nameLike // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$FailureImpl implements _Failure {
-  const _$FailureImpl(
-      {required this.message,
-      this.includeDeleted = false,
-      this.nameLike = null});
 
-  @override
-  final String message;
-  @override
-  @JsonKey()
-  final bool includeDeleted;
-  @override
-  @JsonKey()
-  final String? nameLike;
+class _Loaded implements EmployeesListState {
+  const _Loaded({required final  List<Employee> employees, this.includeDeleted = false, this.nameLike = null}): _employees = employees;
+  
 
-  @override
-  String toString() {
-    return 'EmployeesListState.failure(message: $message, includeDeleted: $includeDeleted, nameLike: $nameLike)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$FailureImpl &&
-            (identical(other.message, message) || other.message == message) &&
-            (identical(other.includeDeleted, includeDeleted) ||
-                other.includeDeleted == includeDeleted) &&
-            (identical(other.nameLike, nameLike) ||
-                other.nameLike == nameLike));
-  }
-
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, message, includeDeleted, nameLike);
-
-  /// Create a copy of EmployeesListState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$FailureImplCopyWith<_$FailureImpl> get copyWith =>
-      __$$FailureImplCopyWithImpl<_$FailureImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(bool includeDeleted, String? nameLike) initial,
-    required TResult Function(bool includeDeleted, String? nameLike) loading,
-    required TResult Function(
-            List<Employee> employees, bool includeDeleted, String? nameLike)
-        loaded,
-    required TResult Function(
-            String message, bool includeDeleted, String? nameLike)
-        failure,
-  }) {
-    return failure(message, includeDeleted, nameLike);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(bool includeDeleted, String? nameLike)? initial,
-    TResult? Function(bool includeDeleted, String? nameLike)? loading,
-    TResult? Function(
-            List<Employee> employees, bool includeDeleted, String? nameLike)?
-        loaded,
-    TResult? Function(String message, bool includeDeleted, String? nameLike)?
-        failure,
-  }) {
-    return failure?.call(message, includeDeleted, nameLike);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(bool includeDeleted, String? nameLike)? initial,
-    TResult Function(bool includeDeleted, String? nameLike)? loading,
-    TResult Function(
-            List<Employee> employees, bool includeDeleted, String? nameLike)?
-        loaded,
-    TResult Function(String message, bool includeDeleted, String? nameLike)?
-        failure,
-    required TResult orElse(),
-  }) {
-    if (failure != null) {
-      return failure(message, includeDeleted, nameLike);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Failure value) failure,
-  }) {
-    return failure(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Failure value)? failure,
-  }) {
-    return failure?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Failure value)? failure,
-    required TResult orElse(),
-  }) {
-    if (failure != null) {
-      return failure(this);
-    }
-    return orElse();
-  }
+ final  List<Employee> _employees;
+ List<Employee> get employees {
+  if (_employees is EqualUnmodifiableListView) return _employees;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_employees);
 }
 
-abstract class _Failure implements EmployeesListState {
-  const factory _Failure(
-      {required final String message,
-      final bool includeDeleted,
-      final String? nameLike}) = _$FailureImpl;
+@override@JsonKey() final  bool includeDeleted;
+@override@JsonKey() final  String? nameLike;
 
-  String get message;
-  @override
-  bool get includeDeleted;
-  @override
-  String? get nameLike;
+/// Create a copy of EmployeesListState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LoadedCopyWith<_Loaded> get copyWith => __$LoadedCopyWithImpl<_Loaded>(this, _$identity);
 
-  /// Create a copy of EmployeesListState
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$FailureImplCopyWith<_$FailureImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loaded&&const DeepCollectionEquality().equals(other._employees, _employees)&&(identical(other.includeDeleted, includeDeleted) || other.includeDeleted == includeDeleted)&&(identical(other.nameLike, nameLike) || other.nameLike == nameLike));
 }
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_employees),includeDeleted,nameLike);
+
+@override
+String toString() {
+  return 'EmployeesListState.loaded(employees: $employees, includeDeleted: $includeDeleted, nameLike: $nameLike)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LoadedCopyWith<$Res> implements $EmployeesListStateCopyWith<$Res> {
+  factory _$LoadedCopyWith(_Loaded value, $Res Function(_Loaded) _then) = __$LoadedCopyWithImpl;
+@override @useResult
+$Res call({
+ List<Employee> employees, bool includeDeleted, String? nameLike
+});
+
+
+
+
+}
+/// @nodoc
+class __$LoadedCopyWithImpl<$Res>
+    implements _$LoadedCopyWith<$Res> {
+  __$LoadedCopyWithImpl(this._self, this._then);
+
+  final _Loaded _self;
+  final $Res Function(_Loaded) _then;
+
+/// Create a copy of EmployeesListState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? employees = null,Object? includeDeleted = null,Object? nameLike = freezed,}) {
+  return _then(_Loaded(
+employees: null == employees ? _self._employees : employees // ignore: cast_nullable_to_non_nullable
+as List<Employee>,includeDeleted: null == includeDeleted ? _self.includeDeleted : includeDeleted // ignore: cast_nullable_to_non_nullable
+as bool,nameLike: freezed == nameLike ? _self.nameLike : nameLike // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _Failure implements EmployeesListState {
+  const _Failure({required this.message, this.includeDeleted = false, this.nameLike = null});
+  
+
+ final  String message;
+@override@JsonKey() final  bool includeDeleted;
+@override@JsonKey() final  String? nameLike;
+
+/// Create a copy of EmployeesListState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$FailureCopyWith<_Failure> get copyWith => __$FailureCopyWithImpl<_Failure>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Failure&&(identical(other.message, message) || other.message == message)&&(identical(other.includeDeleted, includeDeleted) || other.includeDeleted == includeDeleted)&&(identical(other.nameLike, nameLike) || other.nameLike == nameLike));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message,includeDeleted,nameLike);
+
+@override
+String toString() {
+  return 'EmployeesListState.failure(message: $message, includeDeleted: $includeDeleted, nameLike: $nameLike)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$FailureCopyWith<$Res> implements $EmployeesListStateCopyWith<$Res> {
+  factory _$FailureCopyWith(_Failure value, $Res Function(_Failure) _then) = __$FailureCopyWithImpl;
+@override @useResult
+$Res call({
+ String message, bool includeDeleted, String? nameLike
+});
+
+
+
+
+}
+/// @nodoc
+class __$FailureCopyWithImpl<$Res>
+    implements _$FailureCopyWith<$Res> {
+  __$FailureCopyWithImpl(this._self, this._then);
+
+  final _Failure _self;
+  final $Res Function(_Failure) _then;
+
+/// Create a copy of EmployeesListState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? message = null,Object? includeDeleted = null,Object? nameLike = freezed,}) {
+  return _then(_Failure(
+message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,includeDeleted: null == includeDeleted ? _self.includeDeleted : includeDeleted // ignore: cast_nullable_to_non_nullable
+as bool,nameLike: freezed == nameLike ? _self.nameLike : nameLike // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+// dart format on
