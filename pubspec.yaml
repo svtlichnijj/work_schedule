@@ -18,7 +18,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: ">=3.2.0 <4.0.0"
+  sdk: ">=3.8.0 <4.0.0"
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -51,9 +51,9 @@ dependencies:
   flutter_colorpicker: ^1.0.3 # for calendar_view/extension.dart
 
   freezed_annotation: ^3.1.0
-  #  freezed_annotation: ^3.1.0
-  json_annotation: ^4.9.0
+  json_annotation: ^4.12.0
   meta: ^1.17.0
+  flutter_native_splash: ^2.4.7
 
 dev_dependencies:
   flutter_test:
@@ -69,6 +69,7 @@ dev_dependencies:
   freezed: ^3.2.5
   #  freezed: ^3.0.0-0.0.dev
   json_serializable: ^6.9.0
+  build_web_compilers: ^4.8.0
 
 # For information on the generic Dart part of this file, see the
 # following pages: https://dart.dev/tools/pub/pubspec
@@ -82,7 +83,9 @@ flutter:
   uses-material-design: true
 
   # To add assets to your application, add an assets section, like this:
-  # assets:
+  assets:
+    - assets/images/loading/logo.png
+    - assets/images/loading/branding.png
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
 
