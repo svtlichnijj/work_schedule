@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:work_schedule/src/core/data/factory/data_layer.dart';
 import 'package:work_schedule/src/core/presentation/navigation/navigation.dart';
 import 'package:work_schedule/src/core/presentation/navigation/data_layer_scope.dart';
+import 'package:work_schedule/src/core/presentation/pages/splash_loading_page.dart';
 
 void main() {
-  WidgetsFlutterBinding.ensureInitialized();
+  final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   runApp(const AppBootstrapper());
 }
 
@@ -22,6 +25,7 @@ class _AppBootstrapperState extends State<AppBootstrapper> {
   void initState() {
     super.initState();
     _initDataLayer = DataLayer.init();
+    WidgetsBinding.instance.addPostFrameCallback((_) => FlutterNativeSplash.remove());
   }
 
   @override
@@ -34,15 +38,9 @@ class _AppBootstrapperState extends State<AppBootstrapper> {
             home: Scaffold(body: Center(child: Text('Initialization Error: ${snapshot.error.toString()}'))),
           );
         } else if (snapshot.hasData) {
-          return DataLayerScope(
-            dataLayer: snapshot.data!,
-            child: const MainApp(),
-          );
+          return DataLayerScope(dataLayer: snapshot.data!, child: const MainApp());
         } else {
-          return const MaterialApp(
-            debugShowCheckedModeBanner: false,
-            home: Scaffold(body: Center(child: CircularProgressIndicator())),
-          );
+          return const MaterialApp(debugShowCheckedModeBanner: false, home: SplashLoadingPage());
         }
       },
     );
@@ -66,9 +64,7 @@ class MainApp extends StatelessWidget {
             backgroundColor: const WidgetStatePropertyAll<Color>(Colors.brown),
           ),
         ),
-        tabBarTheme: const TabBarThemeData(
-          labelColor: Colors.brown,
-        ),
+        tabBarTheme: const TabBarThemeData(labelColor: Colors.brown),
       ),
     );
   }

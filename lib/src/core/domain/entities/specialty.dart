@@ -4,7 +4,7 @@ part 'specialty.freezed.dart';
 part 'specialty.g.dart';
 
 @freezed
-class Specialty with _$Specialty {
+sealed class Specialty with _$Specialty {
   const factory Specialty({
     int? id,
     required String name,

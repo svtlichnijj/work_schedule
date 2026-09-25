@@ -1,5 +1,5 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -9,231 +9,290 @@ part of 'employee.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
-
-Employee _$EmployeeFromJson(Map<String, dynamic> json) {
-  return _Employee.fromJson(json);
-}
 
 /// @nodoc
 mixin _$Employee {
-  int? get id => throw _privateConstructorUsedError;
-  String get name => throw _privateConstructorUsedError;
-  DateTime? get deletedAt => throw _privateConstructorUsedError;
-  Specialty get specialty => throw _privateConstructorUsedError;
+
+ int? get id; String get name; DateTime? get deletedAt; Specialty get specialty;
+/// Create a copy of Employee
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$EmployeeCopyWith<Employee> get copyWith => _$EmployeeCopyWithImpl<Employee>(this as Employee, _$identity);
 
   /// Serializes this Employee to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of Employee
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $EmployeeCopyWith<Employee> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Employee&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt)&&(identical(other.specialty, specialty) || other.specialty == specialty));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,name,deletedAt,specialty);
+
+@override
+String toString() {
+  return 'Employee(id: $id, name: $name, deletedAt: $deletedAt, specialty: $specialty)';
+}
+
+
 }
 
 /// @nodoc
-abstract class $EmployeeCopyWith<$Res> {
-  factory $EmployeeCopyWith(Employee value, $Res Function(Employee) then) =
-      _$EmployeeCopyWithImpl<$Res, Employee>;
-  @useResult
-  $Res call({int? id, String name, DateTime? deletedAt, Specialty specialty});
+abstract mixin class $EmployeeCopyWith<$Res>  {
+  factory $EmployeeCopyWith(Employee value, $Res Function(Employee) _then) = _$EmployeeCopyWithImpl;
+@useResult
+$Res call({
+ int? id, String name, DateTime? deletedAt, Specialty specialty
+});
 
-  $SpecialtyCopyWith<$Res> get specialty;
+
+$SpecialtyCopyWith<$Res> get specialty;
+
 }
-
 /// @nodoc
-class _$EmployeeCopyWithImpl<$Res, $Val extends Employee>
+class _$EmployeeCopyWithImpl<$Res>
     implements $EmployeeCopyWith<$Res> {
-  _$EmployeeCopyWithImpl(this._value, this._then);
+  _$EmployeeCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final Employee _self;
+  final $Res Function(Employee) _then;
 
-  /// Create a copy of Employee
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = freezed,
-    Object? name = null,
-    Object? deletedAt = freezed,
-    Object? specialty = null,
-  }) {
-    return _then(_value.copyWith(
-      id: freezed == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int?,
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      deletedAt: freezed == deletedAt
-          ? _value.deletedAt
-          : deletedAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      specialty: null == specialty
-          ? _value.specialty
-          : specialty // ignore: cast_nullable_to_non_nullable
-              as Specialty,
-    ) as $Val);
-  }
-
-  /// Create a copy of Employee
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $SpecialtyCopyWith<$Res> get specialty {
-    return $SpecialtyCopyWith<$Res>(_value.specialty, (value) {
-      return _then(_value.copyWith(specialty: value) as $Val);
-    });
-  }
+/// Create a copy of Employee
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? name = null,Object? deletedAt = freezed,Object? specialty = null,}) {
+  return _then(_self.copyWith(
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int?,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,deletedAt: freezed == deletedAt ? _self.deletedAt : deletedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,specialty: null == specialty ? _self.specialty : specialty // ignore: cast_nullable_to_non_nullable
+as Specialty,
+  ));
+}
+/// Create a copy of Employee
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$SpecialtyCopyWith<$Res> get specialty {
+  
+  return $SpecialtyCopyWith<$Res>(_self.specialty, (value) {
+    return _then(_self.copyWith(specialty: value));
+  });
+}
 }
 
-/// @nodoc
-abstract class _$$EmployeeImplCopyWith<$Res>
-    implements $EmployeeCopyWith<$Res> {
-  factory _$$EmployeeImplCopyWith(
-          _$EmployeeImpl value, $Res Function(_$EmployeeImpl) then) =
-      __$$EmployeeImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({int? id, String name, DateTime? deletedAt, Specialty specialty});
 
-  @override
-  $SpecialtyCopyWith<$Res> get specialty;
+/// Adds pattern-matching-related methods to [Employee].
+extension EmployeePatterns on Employee {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Employee value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Employee() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Employee value)  $default,){
+final _that = this;
+switch (_that) {
+case _Employee():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Employee value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Employee() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  String name,  DateTime? deletedAt,  Specialty specialty)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Employee() when $default != null:
+return $default(_that.id,_that.name,_that.deletedAt,_that.specialty);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  String name,  DateTime? deletedAt,  Specialty specialty)  $default,) {final _that = this;
+switch (_that) {
+case _Employee():
+return $default(_that.id,_that.name,_that.deletedAt,_that.specialty);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  String name,  DateTime? deletedAt,  Specialty specialty)?  $default,) {final _that = this;
+switch (_that) {
+case _Employee() when $default != null:
+return $default(_that.id,_that.name,_that.deletedAt,_that.specialty);case _:
+  return null;
+
+}
 }
 
-/// @nodoc
-class __$$EmployeeImplCopyWithImpl<$Res>
-    extends _$EmployeeCopyWithImpl<$Res, _$EmployeeImpl>
-    implements _$$EmployeeImplCopyWith<$Res> {
-  __$$EmployeeImplCopyWithImpl(
-      _$EmployeeImpl _value, $Res Function(_$EmployeeImpl) _then)
-      : super(_value, _then);
-
-  /// Create a copy of Employee
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = freezed,
-    Object? name = null,
-    Object? deletedAt = freezed,
-    Object? specialty = null,
-  }) {
-    return _then(_$EmployeeImpl(
-      id: freezed == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int?,
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      deletedAt: freezed == deletedAt
-          ? _value.deletedAt
-          : deletedAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      specialty: null == specialty
-          ? _value.specialty
-          : specialty // ignore: cast_nullable_to_non_nullable
-              as Specialty,
-    ));
-  }
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$EmployeeImpl extends _Employee {
-  const _$EmployeeImpl(
-      {this.id,
-      required this.name,
-      this.deletedAt = null,
-      required this.specialty})
-      : super._();
 
-  factory _$EmployeeImpl.fromJson(Map<String, dynamic> json) =>
-      _$$EmployeeImplFromJson(json);
+class _Employee extends Employee {
+  const _Employee({this.id, required this.name, this.deletedAt = null, required this.specialty}): super._();
+  factory _Employee.fromJson(Map<String, dynamic> json) => _$EmployeeFromJson(json);
 
-  @override
-  final int? id;
-  @override
-  final String name;
-  @override
-  @JsonKey()
-  final DateTime? deletedAt;
-  @override
-  final Specialty specialty;
+@override final  int? id;
+@override final  String name;
+@override@JsonKey() final  DateTime? deletedAt;
+@override final  Specialty specialty;
 
-  @override
-  String toString() {
-    return 'Employee(id: $id, name: $name, deletedAt: $deletedAt, specialty: $specialty)';
-  }
+/// Create a copy of Employee
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$EmployeeCopyWith<_Employee> get copyWith => __$EmployeeCopyWithImpl<_Employee>(this, _$identity);
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$EmployeeImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.deletedAt, deletedAt) ||
-                other.deletedAt == deletedAt) &&
-            (identical(other.specialty, specialty) ||
-                other.specialty == specialty));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, id, name, deletedAt, specialty);
-
-  /// Create a copy of Employee
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$EmployeeImplCopyWith<_$EmployeeImpl> get copyWith =>
-      __$$EmployeeImplCopyWithImpl<_$EmployeeImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$EmployeeImplToJson(
-      this,
-    );
-  }
+@override
+Map<String, dynamic> toJson() {
+  return _$EmployeeToJson(this, );
 }
 
-abstract class _Employee extends Employee {
-  const factory _Employee(
-      {final int? id,
-      required final String name,
-      final DateTime? deletedAt,
-      required final Specialty specialty}) = _$EmployeeImpl;
-  const _Employee._() : super._();
-
-  factory _Employee.fromJson(Map<String, dynamic> json) =
-      _$EmployeeImpl.fromJson;
-
-  @override
-  int? get id;
-  @override
-  String get name;
-  @override
-  DateTime? get deletedAt;
-  @override
-  Specialty get specialty;
-
-  /// Create a copy of Employee
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$EmployeeImplCopyWith<_$EmployeeImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Employee&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt)&&(identical(other.specialty, specialty) || other.specialty == specialty));
 }
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,name,deletedAt,specialty);
+
+@override
+String toString() {
+  return 'Employee(id: $id, name: $name, deletedAt: $deletedAt, specialty: $specialty)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$EmployeeCopyWith<$Res> implements $EmployeeCopyWith<$Res> {
+  factory _$EmployeeCopyWith(_Employee value, $Res Function(_Employee) _then) = __$EmployeeCopyWithImpl;
+@override @useResult
+$Res call({
+ int? id, String name, DateTime? deletedAt, Specialty specialty
+});
+
+
+@override $SpecialtyCopyWith<$Res> get specialty;
+
+}
+/// @nodoc
+class __$EmployeeCopyWithImpl<$Res>
+    implements _$EmployeeCopyWith<$Res> {
+  __$EmployeeCopyWithImpl(this._self, this._then);
+
+  final _Employee _self;
+  final $Res Function(_Employee) _then;
+
+/// Create a copy of Employee
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? name = null,Object? deletedAt = freezed,Object? specialty = null,}) {
+  return _then(_Employee(
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int?,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,deletedAt: freezed == deletedAt ? _self.deletedAt : deletedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,specialty: null == specialty ? _self.specialty : specialty // ignore: cast_nullable_to_non_nullable
+as Specialty,
+  ));
+}
+
+/// Create a copy of Employee
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$SpecialtyCopyWith<$Res> get specialty {
+  
+  return $SpecialtyCopyWith<$Res>(_self.specialty, (value) {
+    return _then(_self.copyWith(specialty: value));
+  });
+}
+}
+
+// dart format on

@@ -1,7 +1,7 @@
 part of 'employees_list_bloc.dart';
 
 @freezed
-class EmployeesListState with _$EmployeesListState {
+sealed class EmployeesListState with _$EmployeesListState {
   const factory EmployeesListState.initial({
     @Default(false) bool includeDeleted,
     @Default(null) String? nameLike,

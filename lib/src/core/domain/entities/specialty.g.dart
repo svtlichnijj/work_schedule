@@ -6,16 +6,15 @@ part of 'specialty.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$SpecialtyImpl _$$SpecialtyImplFromJson(Map<String, dynamic> json) =>
-    _$SpecialtyImpl(
-      id: (json['id'] as num?)?.toInt(),
-      name: json['name'] as String,
-      deletedAt: json['deletedAt'] == null
-          ? null
-          : DateTime.parse(json['deletedAt'] as String),
-    );
+_Specialty _$SpecialtyFromJson(Map<String, dynamic> json) => _Specialty(
+  id: (json['id'] as num?)?.toInt(),
+  name: json['name'] as String,
+  deletedAt: json['deletedAt'] == null
+      ? null
+      : DateTime.parse(json['deletedAt'] as String),
+);
 
-Map<String, dynamic> _$$SpecialtyImplToJson(_$SpecialtyImpl instance) =>
+Map<String, dynamic> _$SpecialtyToJson(_Specialty instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
