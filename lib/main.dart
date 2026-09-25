@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:work_schedule/src/core/data/factory/data_layer.dart';
 import 'package:work_schedule/src/core/presentation/navigation/navigation.dart';
 import 'package:work_schedule/src/core/presentation/navigation/data_layer_scope.dart';
 import 'package:work_schedule/src/core/presentation/pages/splash_loading_page.dart';
 
 void main() {
-  WidgetsFlutterBinding.ensureInitialized();
+  final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   runApp(const AppBootstrapper());
 }
 
@@ -23,6 +25,7 @@ class _AppBootstrapperState extends State<AppBootstrapper> {
   void initState() {
     super.initState();
     _initDataLayer = DataLayer.init();
+    WidgetsBinding.instance.addPostFrameCallback((_) => FlutterNativeSplash.remove());
   }
 
   @override
