@@ -1,6 +1,6 @@
 import 'package:work_schedule/src/core/data/data_sources/mixins/deleted_at_decoders.dart';
 import 'package:work_schedule/src/core/data/dtos/dtos.dart';
-import 'package:work_schedule/src/core/data/schemas/specialty_field_sqlite.dart';
+import 'package:work_schedule/src/core/data/schemas/specialty_field_sqflite.dart';
 
 class SpecialtyDto extends Dtos {
   final int id;
@@ -11,29 +11,26 @@ class SpecialtyDto extends Dtos {
 
   factory SpecialtyDto.fromMap(Map<String, dynamic> map) {
     return SpecialtyDto(
-      id: (map[SpecialtyFieldSqlite.id.key] as num).toInt(),
-      name: map[SpecialtyFieldSqlite.name.key] as String,
-      deletedAt: parseDeletedAt(map[SpecialtyFieldSqlite.deletedAt.key])?.millisecondsSinceEpoch,
+      id: (map[SpecialtyFieldSqflite.id.key] as num).toInt(),
+      name: map[SpecialtyFieldSqflite.name.key] as String,
+      deletedAt: parseDeletedAt(map[SpecialtyFieldSqflite.deletedAt.key])?.millisecondsSinceEpoch,
     );
   }
 
   factory SpecialtyDto.fromMapWithAlias(Map<String, dynamic> map) {
     return SpecialtyDto(
-      id: (map[SpecialtyFieldSqlite.id.withAlias] as num).toInt(),
-      name: map[SpecialtyFieldSqlite.name.withAlias] as String,
-      deletedAt: parseDeletedAt(map[SpecialtyFieldSqlite.deletedAt.withAlias])?.millisecondsSinceEpoch,
+      id: (map[SpecialtyFieldSqflite.id.withAlias] as num).toInt(),
+      name: map[SpecialtyFieldSqflite.name.withAlias] as String,
+      deletedAt: parseDeletedAt(map[SpecialtyFieldSqflite.deletedAt.withAlias])?.millisecondsSinceEpoch,
     );
   }
 
   @override
   Map<String, dynamic> toMap() {
-    Map<String, dynamic> map = {
-      SpecialtyFieldSqlite.name.key: name,
-      SpecialtyFieldSqlite.deletedAt.key: deletedAt,
-    };
+    Map<String, dynamic> map = {SpecialtyFieldSqflite.name.key: name, SpecialtyFieldSqflite.deletedAt.key: deletedAt};
 
     if (id > 0) {
-      map[SpecialtyFieldSqlite.id.key] = id;
+      map[SpecialtyFieldSqflite.id.key] = id;
     }
 
     return map;

@@ -2,7 +2,7 @@ import 'package:work_schedule/src/core/data/data_sources/mixins/deleted_at_decod
 import 'package:work_schedule/src/core/data/dtos/dtos.dart';
 import 'package:work_schedule/src/core/data/dtos/specialty_dto.dart';
 import 'package:work_schedule/src/core/data/schemas/employee_field_firebase.dart';
-import 'package:work_schedule/src/core/data/schemas/employee_field_sqlite.dart';
+import 'package:work_schedule/src/core/data/schemas/employee_field_sqflite.dart';
 import 'package:work_schedule/src/core/data/schemas/specialty_field_firebase.dart';
 
 class EmployeeDto extends Dtos {
@@ -16,20 +16,20 @@ class EmployeeDto extends Dtos {
 
   factory EmployeeDto.fromMap(Map<String, dynamic> map) {
     return EmployeeDto(
-      id: map[EmployeeFieldSqlite.id.key],
-      name: map[EmployeeFieldSqlite.name.key],
-      specialtyId: map[EmployeeFieldSqlite.specialtyId.key],
-      deletedAt: parseDeletedAt(map[EmployeeFieldSqlite.deletedAt.key])?.millisecondsSinceEpoch,
+      id: map[EmployeeFieldSqflite.id.key],
+      name: map[EmployeeFieldSqflite.name.key],
+      specialtyId: map[EmployeeFieldSqflite.specialtyId.key],
+      deletedAt: parseDeletedAt(map[EmployeeFieldSqflite.deletedAt.key])?.millisecondsSinceEpoch,
       specialty: SpecialtyDto.fromMap(map),
     );
   }
 
   factory EmployeeDto.fromMapWithSpecialty(Map<String, dynamic> map) {
     return EmployeeDto(
-      id: map[EmployeeFieldSqlite.id.withAlias],
-      name: map[EmployeeFieldSqlite.name.withAlias],
-      specialtyId: map[EmployeeFieldSqlite.specialtyId.withAlias],
-      deletedAt: parseDeletedAt(map[EmployeeFieldSqlite.deletedAt.withAlias])?.millisecondsSinceEpoch,
+      id: map[EmployeeFieldSqflite.id.withAlias],
+      name: map[EmployeeFieldSqflite.name.withAlias],
+      specialtyId: map[EmployeeFieldSqflite.specialtyId.withAlias],
+      deletedAt: parseDeletedAt(map[EmployeeFieldSqflite.deletedAt.withAlias])?.millisecondsSinceEpoch,
       specialty: SpecialtyDto.fromMapWithAlias(map),
     );
   }
@@ -47,13 +47,13 @@ class EmployeeDto extends Dtos {
   @override
   Map<String, dynamic> toMap() {
     Map<String, dynamic> map = {
-      EmployeeFieldSqlite.name.key: name,
-      EmployeeFieldSqlite.specialtyId.key: specialtyId,
-      EmployeeFieldSqlite.deletedAt.key: deletedAt,
+      EmployeeFieldSqflite.name.key: name,
+      EmployeeFieldSqflite.specialtyId.key: specialtyId,
+      EmployeeFieldSqflite.deletedAt.key: deletedAt,
     };
 
     if (id > 0) {
-      map[EmployeeFieldSqlite.id.key] = id;
+      map[EmployeeFieldSqflite.id.key] = id;
     }
 
     return map;
@@ -67,7 +67,7 @@ class EmployeeDto extends Dtos {
       SpecialtyFieldFirebase.alias: {
         SpecialtyFieldFirebase.id.key: specialty?.id,
         SpecialtyFieldFirebase.name.key: specialty?.name,
-      }
+      },
     };
 
     if (!id.isNegative) {

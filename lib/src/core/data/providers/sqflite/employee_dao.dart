@@ -4,8 +4,8 @@ import 'package:sqflite/sqflite.dart';
 import 'package:work_schedule/src/core/data/dtos/employee_dto.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/base_dao.dart';
 import 'package:work_schedule/src/core/data/schemas/database_tables.dart';
-import 'package:work_schedule/src/core/data/schemas/employee_field_sqlite.dart';
-import 'package:work_schedule/src/core/data/schemas/specialty_field_sqlite.dart';
+import 'package:work_schedule/src/core/data/schemas/employee_field_sqflite.dart';
+import 'package:work_schedule/src/core/data/schemas/specialty_field_sqflite.dart';
 
 class EmployeeDao extends BaseDao {
   @override
@@ -15,67 +15,67 @@ class EmployeeDao extends BaseDao {
   List<Map<String, dynamic>> _getEmployeesMap() {
     return [
       {
-        EmployeeFieldSqlite.id.withAlias: 1,
-        EmployeeFieldSqlite.name.withAlias: 'Ann',
-        EmployeeFieldSqlite.specialtyId.withAlias: 1,
-        SpecialtyFieldSqlite.id.withAlias: 1,
-        SpecialtyFieldSqlite.name.withAlias: 'Beautician'
+        EmployeeFieldSqflite.id.withAlias: 1,
+        EmployeeFieldSqflite.name.withAlias: 'Ann',
+        EmployeeFieldSqflite.specialtyId.withAlias: 1,
+        SpecialtyFieldSqflite.id.withAlias: 1,
+        SpecialtyFieldSqflite.name.withAlias: 'Beautician',
       },
       {
-        EmployeeFieldSqlite.id.withAlias: 2,
-        EmployeeFieldSqlite.name.withAlias: 'Lisa',
-        EmployeeFieldSqlite.specialtyId.withAlias: 2,
-        SpecialtyFieldSqlite.id.withAlias: 2,
-        SpecialtyFieldSqlite.name.withAlias: 'Manicure'
+        EmployeeFieldSqflite.id.withAlias: 2,
+        EmployeeFieldSqflite.name.withAlias: 'Lisa',
+        EmployeeFieldSqflite.specialtyId.withAlias: 2,
+        SpecialtyFieldSqflite.id.withAlias: 2,
+        SpecialtyFieldSqflite.name.withAlias: 'Manicure',
       },
       {
-        EmployeeFieldSqlite.id.withAlias: 3,
-        EmployeeFieldSqlite.name.withAlias: 'Sony',
-        EmployeeFieldSqlite.specialtyId.withAlias: 3,
-        SpecialtyFieldSqlite.id.withAlias: 3,
-        SpecialtyFieldSqlite.name.withAlias: 'Masseur'
+        EmployeeFieldSqflite.id.withAlias: 3,
+        EmployeeFieldSqflite.name.withAlias: 'Sony',
+        EmployeeFieldSqflite.specialtyId.withAlias: 3,
+        SpecialtyFieldSqflite.id.withAlias: 3,
+        SpecialtyFieldSqflite.name.withAlias: 'Masseur',
       },
       {
-        EmployeeFieldSqlite.id.withAlias: 4,
-        EmployeeFieldSqlite.name.withAlias: 'Ann2',
-        EmployeeFieldSqlite.specialtyId.withAlias: 3,
-        SpecialtyFieldSqlite.id.withAlias: 3,
-        SpecialtyFieldSqlite.name.withAlias: 'Masseur'
+        EmployeeFieldSqflite.id.withAlias: 4,
+        EmployeeFieldSqflite.name.withAlias: 'Ann2',
+        EmployeeFieldSqflite.specialtyId.withAlias: 3,
+        SpecialtyFieldSqflite.id.withAlias: 3,
+        SpecialtyFieldSqflite.name.withAlias: 'Masseur',
       },
       {
-        EmployeeFieldSqlite.id.withAlias: 5,
-        EmployeeFieldSqlite.name.withAlias: 'Lisa2',
-        EmployeeFieldSqlite.specialtyId.withAlias: 1,
-        SpecialtyFieldSqlite.id.withAlias: 1,
-        SpecialtyFieldSqlite.name.withAlias: 'Beautician'
+        EmployeeFieldSqflite.id.withAlias: 5,
+        EmployeeFieldSqflite.name.withAlias: 'Lisa2',
+        EmployeeFieldSqflite.specialtyId.withAlias: 1,
+        SpecialtyFieldSqflite.id.withAlias: 1,
+        SpecialtyFieldSqflite.name.withAlias: 'Beautician',
       },
       {
-        EmployeeFieldSqlite.id.withAlias: 6,
-        EmployeeFieldSqlite.name.withAlias: 'Sony2',
-        EmployeeFieldSqlite.specialtyId.withAlias: 2,
-        SpecialtyFieldSqlite.id.withAlias: 2,
-        SpecialtyFieldSqlite.name.withAlias: 'Manicure'
+        EmployeeFieldSqflite.id.withAlias: 6,
+        EmployeeFieldSqflite.name.withAlias: 'Sony2',
+        EmployeeFieldSqflite.specialtyId.withAlias: 2,
+        SpecialtyFieldSqflite.id.withAlias: 2,
+        SpecialtyFieldSqflite.name.withAlias: 'Manicure',
       },
       {
-        EmployeeFieldSqlite.id.withAlias: 7,
-        EmployeeFieldSqlite.name.withAlias: 'Ann3',
-        EmployeeFieldSqlite.specialtyId.withAlias: 2,
-        SpecialtyFieldSqlite.id.withAlias: 2,
-        SpecialtyFieldSqlite.name.withAlias: 'Manicure'
+        EmployeeFieldSqflite.id.withAlias: 7,
+        EmployeeFieldSqflite.name.withAlias: 'Ann3',
+        EmployeeFieldSqflite.specialtyId.withAlias: 2,
+        SpecialtyFieldSqflite.id.withAlias: 2,
+        SpecialtyFieldSqflite.name.withAlias: 'Manicure',
       },
       {
-        EmployeeFieldSqlite.id.withAlias: 8,
-        EmployeeFieldSqlite.name.withAlias: 'Lisa3',
-        EmployeeFieldSqlite.specialtyId.withAlias: 3,
-        SpecialtyFieldSqlite.id.withAlias: 3,
-        SpecialtyFieldSqlite.name.withAlias: 'Masseur'
+        EmployeeFieldSqflite.id.withAlias: 8,
+        EmployeeFieldSqflite.name.withAlias: 'Lisa3',
+        EmployeeFieldSqflite.specialtyId.withAlias: 3,
+        SpecialtyFieldSqflite.id.withAlias: 3,
+        SpecialtyFieldSqflite.name.withAlias: 'Masseur',
       },
       {
-        EmployeeFieldSqlite.id.withAlias: 9,
-        EmployeeFieldSqlite.name.withAlias: 'Sony3',
-        EmployeeFieldSqlite.specialtyId.withAlias: 1,
-        SpecialtyFieldSqlite.id.withAlias: 1,
-        SpecialtyFieldSqlite.name.withAlias: 'Beautician'
+        EmployeeFieldSqflite.id.withAlias: 9,
+        EmployeeFieldSqflite.name.withAlias: 'Sony3',
+        EmployeeFieldSqflite.specialtyId.withAlias: 1,
+        SpecialtyFieldSqflite.id.withAlias: 1,
+        SpecialtyFieldSqflite.name.withAlias: 'Beautician',
       },
     ];
   }
@@ -83,11 +83,11 @@ class EmployeeDao extends BaseDao {
   Future createTable(Database db) async {
     await db.execute('''
       CREATE TABLE $tableName (
-        ${EmployeeFieldSqlite.id.key} INTEGER PRIMARY KEY AUTOINCREMENT,
-        ${EmployeeFieldSqlite.name.key} TEXT NOT NULL,
-        ${EmployeeFieldSqlite.specialtyId.key} INTEGER NOT NULL,
+        ${EmployeeFieldSqflite.id.key} INTEGER PRIMARY KEY AUTOINCREMENT,
+        ${EmployeeFieldSqflite.name.key} TEXT NOT NULL,
+        ${EmployeeFieldSqflite.specialtyId.key} INTEGER NOT NULL,
         $rowCreateSoftDeleteColumn,
-        FOREIGN KEY (${EmployeeFieldSqlite.specialtyId.key}) REFERENCES ${DatabaseTables.specialties} (${SpecialtyFieldSqlite.id.key})
+        FOREIGN KEY (${EmployeeFieldSqflite.specialtyId.key}) REFERENCES ${DatabaseTables.specialties} (${SpecialtyFieldSqflite.id.key})
           ON DELETE NO ACTION ON UPDATE NO ACTION
       );
     ''');
@@ -151,7 +151,7 @@ class EmployeeDao extends BaseDao {
     List whereList = [];
 
     if (nameLike != null && nameLike.isNotEmpty) {
-      whereString = '${EmployeeFieldSqlite.name.key} LIKE ?';
+      whereString = '${EmployeeFieldSqflite.name.key} LIKE ?';
       whereList.add("%$nameLike%");
     }
 
@@ -174,34 +174,31 @@ class EmployeeDao extends BaseDao {
   String _querySelectWithSpecialties() {
     return '''
       SELECT 
-        ${EmployeeFieldSqlite.id.withAlias} AS '${EmployeeFieldSqlite.id.withAlias}',
-        ${EmployeeFieldSqlite.name.withAlias} AS '${EmployeeFieldSqlite.name.withAlias}',
-        ${EmployeeFieldSqlite.specialtyId.withAlias} AS '${EmployeeFieldSqlite.specialtyId.withAlias}',
-        ${EmployeeFieldSqlite.deletedAt.withAlias} AS '${EmployeeFieldSqlite.deletedAt.withAlias}',
-        ${SpecialtyFieldSqlite.id.withAlias} AS '${SpecialtyFieldSqlite.id.withAlias}',
-        ${SpecialtyFieldSqlite.name.withAlias} AS '${SpecialtyFieldSqlite.name.withAlias}',
-        ${SpecialtyFieldSqlite.deletedAt.withAlias} AS '${SpecialtyFieldSqlite.deletedAt.withAlias}'
-        FROM $tableName AS ${EmployeeFieldSqlite.alias}
-      INNER JOIN ${DatabaseTables.specialties} AS ${SpecialtyFieldSqlite.alias}
-        ON ${EmployeeFieldSqlite.specialtyId.withAlias} = ${SpecialtyFieldSqlite.id.withAlias}
+        ${EmployeeFieldSqflite.id.withAlias} AS '${EmployeeFieldSqflite.id.withAlias}',
+        ${EmployeeFieldSqflite.name.withAlias} AS '${EmployeeFieldSqflite.name.withAlias}',
+        ${EmployeeFieldSqflite.specialtyId.withAlias} AS '${EmployeeFieldSqflite.specialtyId.withAlias}',
+        ${EmployeeFieldSqflite.deletedAt.withAlias} AS '${EmployeeFieldSqflite.deletedAt.withAlias}',
+        ${SpecialtyFieldSqflite.id.withAlias} AS '${SpecialtyFieldSqflite.id.withAlias}',
+        ${SpecialtyFieldSqflite.name.withAlias} AS '${SpecialtyFieldSqflite.name.withAlias}',
+        ${SpecialtyFieldSqflite.deletedAt.withAlias} AS '${SpecialtyFieldSqflite.deletedAt.withAlias}'
+        FROM $tableName AS ${EmployeeFieldSqflite.alias}
+      INNER JOIN ${DatabaseTables.specialties} AS ${SpecialtyFieldSqflite.alias}
+        ON ${EmployeeFieldSqflite.specialtyId.withAlias} = ${SpecialtyFieldSqflite.id.withAlias}
     ''';
   }
 
-  Future<List<EmployeeDto>> fetchEmployeesWithSpecialties({
-    String? nameLike,
-    bool withDeleted = false,
-  }) async {
+  Future<List<EmployeeDto>> fetchEmployeesWithSpecialties({String? nameLike, bool withDeleted = false}) async {
     String rawQuery = _querySelectWithSpecialties();
     List arguments = [];
 
     if (nameLike != null && nameLike.isNotEmpty) {
-      rawQuery += ''' AND ${EmployeeFieldSqlite.name.key} LIKE ?
+      rawQuery += ''' AND ${EmployeeFieldSqflite.name.key} LIKE ?
       ''';
       arguments.add('%$nameLike%');
     }
 
     if (!withDeleted) {
-      rawQuery += ''' WHERE ${onWhereNotDeleted(alias: EmployeeFieldSqlite.alias)}
+      rawQuery += ''' WHERE ${onWhereNotDeleted(alias: EmployeeFieldSqflite.alias)}
       ''';
     }
 
@@ -213,7 +210,7 @@ class EmployeeDao extends BaseDao {
   Future<EmployeeDto> getEmployee(int employeeId) async {
     final map = await (await db).query(
       tableName,
-      where: '${onWhereNotDeleted()} AND ${EmployeeFieldSqlite.id.key} = ?',
+      where: '${onWhereNotDeleted()} AND ${EmployeeFieldSqflite.id.key} = ?',
       whereArgs: [employeeId],
     );
 
@@ -225,9 +222,10 @@ class EmployeeDao extends BaseDao {
   }
 
   Future<EmployeeDto> getEmployeeWithSpecialty(int employeeId) async {
-    String rawQuery = '''
+    String rawQuery =
+        '''
       ${_querySelectWithSpecialties()}
-      WHERE ${EmployeeFieldSqlite.id.withAlias} = ?
+      WHERE ${EmployeeFieldSqflite.id.withAlias} = ?
     ''';
     final List<Map<String, dynamic>> map = await (await db).rawQuery(rawQuery, [employeeId]);
 
@@ -238,7 +236,7 @@ class EmployeeDao extends BaseDao {
     await (await db).update(
       tableName,
       employee.toMap(),
-      where: '${EmployeeFieldSqlite.id.key} = ?',
+      where: '${EmployeeFieldSqflite.id.key} = ?',
       whereArgs: [employee.id],
     );
 
@@ -250,7 +248,7 @@ class EmployeeDao extends BaseDao {
     await (await db).update(
       tableName,
       {columnDeletedAt: DateTime.now().millisecondsSinceEpoch},
-      where: '${EmployeeFieldSqlite.id.key} = ?',
+      where: '${EmployeeFieldSqflite.id.key} = ?',
       whereArgs: [employeeId],
     );
     _notifyListeners();
@@ -260,18 +258,14 @@ class EmployeeDao extends BaseDao {
     await (await db).update(
       tableName,
       {columnDeletedAt: null},
-      where: '${EmployeeFieldSqlite.id.key} = ?',
+      where: '${EmployeeFieldSqflite.id.key} = ?',
       whereArgs: [employeeId],
     );
     _notifyListeners();
   }
 
   Future<void> deleteEmployee(int employeeId) async {
-    await (await db).delete(
-      tableName,
-      where: '${EmployeeFieldSqlite.id.key} = ?',
-      whereArgs: [employeeId],
-    );
+    await (await db).delete(tableName, where: '${EmployeeFieldSqflite.id.key} = ?', whereArgs: [employeeId]);
     _notifyListeners();
   }
 
