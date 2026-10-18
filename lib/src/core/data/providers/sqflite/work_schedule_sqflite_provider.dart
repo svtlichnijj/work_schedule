@@ -1,10 +1,16 @@
 import 'package:sqflite/sqflite.dart';
+import 'package:work_schedule/src/core/data/bootstrap/data_module.dart';
+import 'package:work_schedule/src/core/data/bootstrap/sqflite_schema_migrator.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/abstract_sqflite_provider.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/employee_dao.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/service_dao.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/specialty_dao.dart';
 
 class WorkScheduleSqfliteProvider extends AbstractSqfliteProvider {
+  final List<DataModule> modules;
+
+  WorkScheduleSqfliteProvider({this.modules = const []});
+
   @override
   String get databaseName => 'work_schedule.db';
 
@@ -27,4 +33,7 @@ class WorkScheduleSqfliteProvider extends AbstractSqfliteProvider {
     await serviceDao.createTable(db);
     await serviceDao.fillServices(databaseIn: db);
   }
+
+  @override
+  Future<void> onOpen(Database db) => SqfliteSchemaMigrator(modules).run(db);
 }

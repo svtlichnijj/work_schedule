@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'employees_list_bloc.dart';
@@ -9,6 +9,7 @@ part of 'employees_list_bloc.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$EmployeesListEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EmployeesListEvent);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EmployeesListEvent);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'EmployeesListEvent()';
+    return 'EmployeesListEvent()';
 }
 
 
@@ -209,7 +210,7 @@ class _Started implements EmployeesListEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started);
 }
 
 
@@ -218,7 +219,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'EmployeesListEvent.started()';
+    return 'EmployeesListEvent.started()';
 }
 
 
@@ -246,16 +247,18 @@ _$RefreshedCopyWith<_Refreshed> get copyWith => __$RefreshedCopyWithImpl<_Refres
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Refreshed&&(identical(other.nameLike, nameLike) || other.nameLike == nameLike));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Refreshed&&(identical(other.nameLike, nameLike) || other.nameLike == nameLike));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,nameLike);
+int get hashCode {
+    return Object.hash(runtimeType,nameLike);
+}
 
 @override
 String toString() {
-  return 'EmployeesListEvent.refreshed(nameLike: $nameLike)';
+    return 'EmployeesListEvent.refreshed(nameLike: $nameLike)';
 }
 
 
@@ -307,7 +310,7 @@ class _ToggleIncludeDeleted implements EmployeesListEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ToggleIncludeDeleted);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ToggleIncludeDeleted);
 }
 
 
@@ -316,7 +319,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'EmployeesListEvent.toggleIncludeDeleted()';
+    return 'EmployeesListEvent.toggleIncludeDeleted()';
 }
 
 
@@ -344,16 +347,18 @@ _$SoftDeletedCopyWith<_SoftDeleted> get copyWith => __$SoftDeletedCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SoftDeleted&&(identical(other.employeeId, employeeId) || other.employeeId == employeeId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SoftDeleted&&(identical(other.employeeId, employeeId) || other.employeeId == employeeId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,employeeId);
+int get hashCode {
+    return Object.hash(runtimeType,employeeId);
+}
 
 @override
 String toString() {
-  return 'EmployeesListEvent.softDeleted(employeeId: $employeeId)';
+    return 'EmployeesListEvent.softDeleted(employeeId: $employeeId)';
 }
 
 
@@ -410,16 +415,18 @@ _$RestoredCopyWith<_Restored> get copyWith => __$RestoredCopyWithImpl<_Restored>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Restored&&(identical(other.employeeId, employeeId) || other.employeeId == employeeId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Restored&&(identical(other.employeeId, employeeId) || other.employeeId == employeeId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,employeeId);
+int get hashCode {
+    return Object.hash(runtimeType,employeeId);
+}
 
 @override
 String toString() {
-  return 'EmployeesListEvent.restored(employeeId: $employeeId)';
+    return 'EmployeesListEvent.restored(employeeId: $employeeId)';
 }
 
 
@@ -471,16 +478,21 @@ $EmployeesListStateCopyWith<EmployeesListState> get copyWith => _$EmployeesListS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EmployeesListState&&(identical(other.includeDeleted, includeDeleted) || other.includeDeleted == includeDeleted)&&(identical(other.nameLike, nameLike) || other.nameLike == nameLike));
+  final _this = this as EmployeesListState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EmployeesListState&&(identical(other.includeDeleted, _this.includeDeleted) || other.includeDeleted == _this.includeDeleted)&&(identical(other.nameLike, _this.nameLike) || other.nameLike == _this.nameLike));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,includeDeleted,nameLike);
+int get hashCode {
+  final _this = this as EmployeesListState;
+  return Object.hash(runtimeType,_this.includeDeleted,_this.nameLike);
+}
 
 @override
 String toString() {
-  return 'EmployeesListState(includeDeleted: $includeDeleted, nameLike: $nameLike)';
+  final _this = this as EmployeesListState;
+  return 'EmployeesListState(includeDeleted: ${_this.includeDeleted}, nameLike: ${_this.nameLike})';
 }
 
 
@@ -681,16 +693,18 @@ _$InitialCopyWith<_Initial> get copyWith => __$InitialCopyWithImpl<_Initial>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Initial&&(identical(other.includeDeleted, includeDeleted) || other.includeDeleted == includeDeleted)&&(identical(other.nameLike, nameLike) || other.nameLike == nameLike));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Initial&&(identical(other.includeDeleted, includeDeleted) || other.includeDeleted == includeDeleted)&&(identical(other.nameLike, nameLike) || other.nameLike == nameLike));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,includeDeleted,nameLike);
+int get hashCode {
+    return Object.hash(runtimeType,includeDeleted,nameLike);
+}
 
 @override
 String toString() {
-  return 'EmployeesListState.initial(includeDeleted: $includeDeleted, nameLike: $nameLike)';
+    return 'EmployeesListState.initial(includeDeleted: $includeDeleted, nameLike: $nameLike)';
 }
 
 
@@ -749,16 +763,18 @@ _$LoadingCopyWith<_Loading> get copyWith => __$LoadingCopyWithImpl<_Loading>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loading&&(identical(other.includeDeleted, includeDeleted) || other.includeDeleted == includeDeleted)&&(identical(other.nameLike, nameLike) || other.nameLike == nameLike));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loading&&(identical(other.includeDeleted, includeDeleted) || other.includeDeleted == includeDeleted)&&(identical(other.nameLike, nameLike) || other.nameLike == nameLike));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,includeDeleted,nameLike);
+int get hashCode {
+    return Object.hash(runtimeType,includeDeleted,nameLike);
+}
 
 @override
 String toString() {
-  return 'EmployeesListState.loading(includeDeleted: $includeDeleted, nameLike: $nameLike)';
+    return 'EmployeesListState.loading(includeDeleted: $includeDeleted, nameLike: $nameLike)';
 }
 
 
@@ -801,7 +817,7 @@ as String?,
 
 
 class _Loaded implements EmployeesListState {
-  const _Loaded({required final  List<Employee> employees, this.includeDeleted = false, this.nameLike = null}): _employees = employees;
+  const _Loaded({required  List<Employee> employees, this.includeDeleted = false, this.nameLike = null}): _employees = employees;
   
 
  final  List<Employee> _employees;
@@ -824,16 +840,18 @@ _$LoadedCopyWith<_Loaded> get copyWith => __$LoadedCopyWithImpl<_Loaded>(this, _
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loaded&&const DeepCollectionEquality().equals(other._employees, _employees)&&(identical(other.includeDeleted, includeDeleted) || other.includeDeleted == includeDeleted)&&(identical(other.nameLike, nameLike) || other.nameLike == nameLike));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loaded&&const DeepCollectionEquality().equals(other.employees, _employees)&&(identical(other.includeDeleted, includeDeleted) || other.includeDeleted == includeDeleted)&&(identical(other.nameLike, nameLike) || other.nameLike == nameLike));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_employees),includeDeleted,nameLike);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_employees),includeDeleted,nameLike);
+}
 
 @override
 String toString() {
-  return 'EmployeesListState.loaded(employees: $employees, includeDeleted: $includeDeleted, nameLike: $nameLike)';
+    return 'EmployeesListState.loaded(employees: $employees, includeDeleted: $includeDeleted, nameLike: $nameLike)';
 }
 
 
@@ -894,16 +912,18 @@ _$FailureCopyWith<_Failure> get copyWith => __$FailureCopyWithImpl<_Failure>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Failure&&(identical(other.message, message) || other.message == message)&&(identical(other.includeDeleted, includeDeleted) || other.includeDeleted == includeDeleted)&&(identical(other.nameLike, nameLike) || other.nameLike == nameLike));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Failure&&(identical(other.message, message) || other.message == message)&&(identical(other.includeDeleted, includeDeleted) || other.includeDeleted == includeDeleted)&&(identical(other.nameLike, nameLike) || other.nameLike == nameLike));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,message,includeDeleted,nameLike);
+int get hashCode {
+    return Object.hash(runtimeType,message,includeDeleted,nameLike);
+}
 
 @override
 String toString() {
-  return 'EmployeesListState.failure(message: $message, includeDeleted: $includeDeleted, nameLike: $nameLike)';
+    return 'EmployeesListState.failure(message: $message, includeDeleted: $includeDeleted, nameLike: $nameLike)';
 }
 
 
