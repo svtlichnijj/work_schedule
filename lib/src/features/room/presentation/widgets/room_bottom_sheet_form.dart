@@ -9,6 +9,12 @@ class RoomBottomSheetForm extends ConsumerStatefulWidget {
 
   const RoomBottomSheetForm({super.key, this.room});
 
+  static Future<void> show(BuildContext context, {Room? room}) => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    builder: (_) => RoomBottomSheetForm(room: room),
+  );
+
   @override
   ConsumerState<RoomBottomSheetForm> createState() => _RoomBottomSheetFormState();
 }
