@@ -1,3 +1,4 @@
+import 'package:work_schedule/src/core/domain/validation/validation_exception.dart';
 import 'package:work_schedule/src/features/room/domain/entities/room.dart';
 
 abstract final class RoomValidator {
@@ -28,14 +29,5 @@ abstract final class RoomValidator {
   static List<String> validate(Room room) => [name(room.name), capacity(room.capacity)].nonNulls.toList();
 
   static String describe(Object error, {required String fallback}) =>
-      error is RoomValidationException ? error.toString() : '$fallback: $error';
-}
-
-class RoomValidationException implements Exception {
-  final List<String> messages;
-
-  const RoomValidationException(this.messages);
-
-  @override
-  String toString() => messages.join('\n');
+      error is ValidationException ? error.toString() : '$fallback: $error';
 }

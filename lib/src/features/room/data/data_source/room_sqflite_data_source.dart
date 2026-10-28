@@ -17,23 +17,19 @@ class RoomSqfliteDataSource implements RoomDataSource {
   Future<List<RoomDto>> fetchAll({bool withOccupied = false, bool withDeleted = false}) async {
     final (:queryWhere, :queryWhereArgs) = _buildWhereClause(withOccupied: withOccupied, withDeleted: withDeleted);
 
-    final rows = await (await _db).query(
+    final maps = await (await _db).query(
       tableName,
       where: queryWhere,
       whereArgs: queryWhereArgs.isEmpty ? null : queryWhereArgs,
       orderBy: RoomFieldSqflite.name.key,
     );
-    return rows.map(RoomDto.fromMap).toList();
+
+    return maps.map(RoomDto.fromMap).toList();
   }
 
   @override
   Future<RoomDto> fetchById(int id) async {
-    final List<Map<String, dynamic>> maps = await (await _db).query(
-      tableName,
-      where: '${RoomFieldSqflite.id.key} = ?',
-      whereArgs: [id],
-      limit: 1,
-    );
+    final maps = await (await _db).query(tableName, where: '${RoomFieldSqflite.id.key} = ?', whereArgs: [id], limit: 1);
 
     if (maps.isEmpty) {
       throw StateError('Room with id=$id not found');

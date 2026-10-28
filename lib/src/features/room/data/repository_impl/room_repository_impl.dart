@@ -1,3 +1,4 @@
+import 'package:work_schedule/src/core/domain/validation/validation_exception.dart';
 import 'package:work_schedule/src/features/room/data/data_source/room_data_source.dart';
 import 'package:work_schedule/src/features/room/data/dtos/room_dto.dart';
 import 'package:work_schedule/src/features/room/domain/entities/room.dart';
@@ -10,14 +11,11 @@ class RoomRepositoryImpl implements RoomRepository {
   RoomRepositoryImpl(this._ds);
 
   @override
-  Future<List<Room>> getAll({bool withOccupied = false, bool withDeleted = false}) async {
-    return RoomDto.toEntityList(await _ds.fetchAll(withOccupied: withOccupied, withDeleted: withDeleted));
-  }
+  Future<List<Room>> getAll({bool withOccupied = false, bool withDeleted = false}) async =>
+      RoomDto.toEntityList(await _ds.fetchAll(withOccupied: withOccupied, withDeleted: withDeleted));
 
   @override
-  Future<Room> getById(int id) async {
-    return RoomDto.toEntity(await _ds.fetchById(id));
-  }
+  Future<Room> getById(int id) async => RoomDto.toEntity(await _ds.fetchById(id));
 
   @override
   Future<int> create(Room room) {
@@ -43,25 +41,19 @@ class RoomRepositoryImpl implements RoomRepository {
   }
 
   @override
-  Future<void> softDelete(int id) async {
-    await _ds.softDelete(id);
-  }
+  Future<void> softDelete(int id) async => await _ds.softDelete(id);
 
   @override
-  Future<void> restore(int id) async {
-    await _ds.restore(id);
-  }
+  Future<void> restore(int id) async => await _ds.restore(id);
 
   @override
-  Future<void> delete(int id) async {
-    await _ds.delete(id);
-  }
+  Future<void> delete(int id) async => await _ds.delete(id);
 
   void _guard(Room room) {
     final errors = RoomValidator.validate(room);
 
     if (errors.isNotEmpty) {
-      throw RoomValidationException(errors);
+      throw ValidationException(errors);
     }
   }
 }

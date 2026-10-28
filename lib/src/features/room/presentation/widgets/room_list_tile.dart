@@ -33,18 +33,17 @@ class RoomListTile extends StatelessWidget {
 
   ListTile _roomTileDeleted() {
     return ListTile(
-      title: Row(
-        children: [
-          Expanded(
-            child: Text(room.name, style: const TextStyle(decoration: TextDecoration.lineThrough)),
-          ),
-          DeletedAtListLabel(deletedAt: room.deletedAt),
-        ],
-      ),
+      title: Text(room.name, style: const TextStyle(decoration: TextDecoration.lineThrough)),
       subtitle: _capacitySubTitle(),
-      trailing: IconButton(
-        icon: const Icon(Icons.restore_from_trash, color: Colors.orange),
-        onPressed: onRestore,
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          DeletedAtListLabel(deletedAt: room.deletedAt),
+          IconButton(
+            icon: const Icon(Icons.restore_from_trash, color: Colors.orange),
+            onPressed: onRestore,
+          ),
+        ],
       ),
       onTap: null,
     );
