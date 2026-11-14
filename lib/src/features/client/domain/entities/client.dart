@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+
 import 'package:work_schedule/src/features/client/domain/entities/client_contact.dart';
 
 part 'client.freezed.dart';

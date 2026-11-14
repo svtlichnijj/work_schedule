@@ -1,4 +1,5 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
 import 'package:work_schedule/src/bridge/riverpod/core_providers.dart';
 import 'package:work_schedule/src/core/data/factory/enums/backend.dart';
 import 'package:work_schedule/src/features/client/data/data_source/client_cfs_collection.dart';
@@ -15,6 +16,7 @@ part 'client_providers.g.dart';
 @Riverpod(keepAlive: true)
 ClientRepository clientRepository(Ref ref) {
   const ClientMapper mapper = ClientDirectMapper();
+
   return switch (ref.watch(backendProvider)) {
     Backend.sqflite => ClientRepositoryImpl(ClientSqfliteDataSource(ref.watch(sqliteConnectionProvider)), mapper),
     Backend.firestore => ClientRepositoryImpl(

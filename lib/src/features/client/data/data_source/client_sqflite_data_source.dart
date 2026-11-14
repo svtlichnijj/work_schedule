@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
 import 'package:sqflite/sqflite.dart';
+
 import 'package:work_schedule/src/core/data/providers/sqflite/abstract_sqflite_provider.dart';
 import 'package:work_schedule/src/features/client/data/data_source/client_data_source.dart';
 import 'package:work_schedule/src/features/client/data/dtos/client_contact_dto.dart';
@@ -218,10 +218,10 @@ class ClientSqfliteDataSource implements ClientDataSource {
   }
 
   @override
-  Future<void> softDelete(int id) async => await _setDeletedAt(id, DateTime.now().millisecondsSinceEpoch);
+  Future<void> softDelete(int id) => _setDeletedAt(id, DateTime.now().millisecondsSinceEpoch);
 
   @override
-  Future<void> restore(int id) async => await _setDeletedAt(id, null);
+  Future<void> restore(int id) => _setDeletedAt(id, null);
 
   @override
   Future<void> delete(int id) async {

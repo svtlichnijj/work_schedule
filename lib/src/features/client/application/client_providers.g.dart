@@ -53,7 +53,7 @@ final class ClientRepositoryProvider
   }
 }
 
-String _$clientRepositoryHash() => r'c1aff4f4e0f62d4e4798daa07822fb4441f6ff40';
+String _$clientRepositoryHash() => r'05eb77dd02527d78c6a9abd638e2d3ece9dbe180';
 
 @ProviderFor(clientById)
 final clientByIdProvider = ClientByIdFamily._();

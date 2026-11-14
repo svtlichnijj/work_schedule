@@ -41,13 +41,13 @@ class RoomRepositoryImpl implements RoomRepository {
   }
 
   @override
-  Future<void> softDelete(int id) async => await _ds.softDelete(id);
+  Future<void> softDelete(int id) => _ds.softDelete(id);
 
   @override
-  Future<void> restore(int id) async => await _ds.restore(id);
+  Future<void> restore(int id) => _ds.restore(id);
 
   @override
-  Future<void> delete(int id) async => await _ds.delete(id);
+  Future<void> delete(int id) => _ds.delete(id);
 
   void _guard(Room room) {
     final errors = RoomValidator.validate(room);

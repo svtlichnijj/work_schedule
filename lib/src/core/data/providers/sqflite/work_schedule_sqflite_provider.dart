@@ -1,4 +1,5 @@
 import 'package:sqflite/sqflite.dart';
+
 import 'package:work_schedule/src/core/data/bootstrap/data_module.dart';
 import 'package:work_schedule/src/core/data/bootstrap/sqflite_schema_migrator.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/abstract_sqflite_provider.dart';

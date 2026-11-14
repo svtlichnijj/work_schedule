@@ -53,10 +53,10 @@ class ClientRepositoryImpl implements ClientRepository {
   Future<void> softDelete(int id) => _source.softDelete(id);
 
   @override
-  Future<void> restore(int id) async => await _source.restore(id);
+  Future<void> restore(int id) => _source.restore(id);
 
   @override
-  Future<void> delete(int id) async => await _source.delete(id);
+  Future<void> delete(int id) => _source.delete(id);
 
   void _guard(Client client) {
     final errors = ClientValidator.validate(client);

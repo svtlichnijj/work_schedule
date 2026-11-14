@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:work_schedule/src/core/domain/blocs/common/bloc_transformer.dart';
 import 'package:work_schedule/src/core/domain/entities/service.dart';
 import 'package:work_schedule/src/core/domain/repositories/service_repository.dart';
@@ -24,11 +25,13 @@ class ServiceFormBloc extends Bloc<ServiceFormEvent, ServiceFormState> {
     emit(state.copyWith(status: ServiceFormStatus.validating));
     final error = await _validateNaming(event.serviceName);
 
-    emit(state.copyWith(
-      service: state.service.copyWith(name: event.serviceName),
-      status: error == null ? ServiceFormStatus.editing : ServiceFormStatus.failure,
-      errorText: error,
-    ));
+    emit(
+      state.copyWith(
+        service: state.service.copyWith(name: event.serviceName),
+        status: error == null ? ServiceFormStatus.editing : ServiceFormStatus.failure,
+        errorText: error,
+      ),
+    );
   }
 
   void _onDurationChanged(ServiceDurationChanged event, Emitter<ServiceFormState> emit) {
@@ -47,10 +50,7 @@ class ServiceFormBloc extends Bloc<ServiceFormEvent, ServiceFormState> {
         await _updateService(emit);
       }
     } catch (e) {
-      emit(state.copyWith(
-        status: ServiceFormStatus.failure,
-        message: 'Can\'t submit service!\n\n${e.toString()}',
-      ));
+      emit(state.copyWith(status: ServiceFormStatus.failure, message: 'Can\'t submit service!\n\n${e.toString()}'));
     }
   }
 
@@ -58,32 +58,40 @@ class ServiceFormBloc extends Bloc<ServiceFormEvent, ServiceFormState> {
     try {
       int serviceId = await _serviceRepository.createService(state.service);
       final newService = state.service.copyWith(id: serviceId);
-      emit(state.copyWith(
-        service: newService,
-        status: ServiceFormStatus.success,
-        message: 'Created service ${newService.toString()}',
-      ));
+      emit(
+        state.copyWith(
+          service: newService,
+          status: ServiceFormStatus.success,
+          message: 'Created service ${newService.toString()}',
+        ),
+      );
     } catch (e) {
-      emit(state.copyWith(
-        status: ServiceFormStatus.failure,
-        errorText: 'Can\'t create service: ${state.service.toString()}!\n\n${e.toString()}',
-      ));
+      emit(
+        state.copyWith(
+          status: ServiceFormStatus.failure,
+          errorText: 'Can\'t create service: ${state.service.toString()}!\n\n${e.toString()}',
+        ),
+      );
     }
   }
 
   Future<void> _updateService(Emitter<ServiceFormState> emit) async {
     try {
       Service serviceOut = await _serviceRepository.updateService(state.service);
-      emit(state.copyWith(
-        service: serviceOut,
-        status: ServiceFormStatus.success,
-        message: 'Updated service ${serviceOut.toString()}',
-      ));
+      emit(
+        state.copyWith(
+          service: serviceOut,
+          status: ServiceFormStatus.success,
+          message: 'Updated service ${serviceOut.toString()}',
+        ),
+      );
     } catch (e) {
-      emit(state.copyWith(
-        status: ServiceFormStatus.failure,
-        errorText: 'Can\'t update service: ${state.service.toString()}!\n\n${e.toString()}',
-      ));
+      emit(
+        state.copyWith(
+          status: ServiceFormStatus.failure,
+          errorText: 'Can\'t update service: ${state.service.toString()}!\n\n${e.toString()}',
+        ),
+      );
     }
   }
 

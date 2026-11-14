@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:work_schedule/src/core/domain/blocs/employee_details_cubit/employee_details_cubit.dart';
 import 'package:work_schedule/src/core/domain/entities/employee.dart';
 import 'package:work_schedule/src/core/presentation/widgets/common/text_container.dart';
@@ -17,9 +18,7 @@ class _EmployeePageState extends State<EmployeePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Employee page'),
-      ),
+      appBar: AppBar(title: const Text('Employee page')),
       body: BlocBuilder<EmployeeDetailsCubit, EmployeeDetailsState>(
         builder: (context, state) {
           if (state is EmployeeDetailsInitial) {
@@ -68,7 +67,7 @@ class _EmployeePageState extends State<EmployeePage> {
           const SizedBox(height: 8),
           TextContainer(text: 'Specialty:\t${employee.specialty.name}'),
           const SizedBox(height: 8),
-          Center(child: Text('#$employee'))
+          Center(child: Text('#$employee')),
         ],
       ),
     );

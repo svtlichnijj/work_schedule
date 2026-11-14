@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:work_schedule/src/core/data/factory/data_source_factory.dart';
 import 'package:work_schedule/src/core/domain/blocs/employee_details_cubit/employee_details_cubit.dart';
 import 'package:work_schedule/src/core/domain/blocs/employees_list_bloc/employees_list_bloc.dart';
@@ -42,7 +43,7 @@ class _EmployeesListTabState extends State<EmployeesListTab> {
           BlocProvider<EmployeesListBloc>(create: (context) => EmployeesListBloc(context.read<EmployeeRepository>())),
           BlocProvider<EmployeeDetailsCubit>(
             create: (context) => EmployeeDetailsCubit(context.read<EmployeeRepository>()),
-          )
+          ),
         ],
         child: Scaffold(
           body: const EmployeesListWidget(),

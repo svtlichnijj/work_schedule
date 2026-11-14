@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:work_schedule/src/features/client/domain/filters/client_filter.dart';
 
 class ClientFilterBar extends StatelessWidget {

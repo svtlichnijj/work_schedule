@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
+
 import 'package:work_schedule/firebase_options.dart';
 import 'package:work_schedule/src/core/data/bootstrap/data_module.dart';
 import 'package:work_schedule/src/core/data/bootstrap/firestore_migrator.dart';

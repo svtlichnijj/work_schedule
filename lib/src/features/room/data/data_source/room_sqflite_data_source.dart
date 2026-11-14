@@ -1,4 +1,5 @@
 import 'package:sqflite/sqflite.dart';
+
 import 'package:work_schedule/src/core/data/providers/sqflite/abstract_sqflite_provider.dart';
 import 'package:work_schedule/src/features/room/data/data_source/room_data_source.dart';
 import 'package:work_schedule/src/features/room/data/dtos/room_dto.dart';
@@ -10,7 +11,7 @@ class RoomSqfliteDataSource implements RoomDataSource {
 
   RoomSqfliteDataSource(this._sqlite);
 
-  Future<Database> get _db async => await _sqlite.database;
+  Future<Database> get _db => _sqlite.database;
   final String tableName = RoomSchema.tableName;
 
   @override

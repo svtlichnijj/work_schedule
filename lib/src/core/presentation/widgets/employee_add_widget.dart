@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:work_schedule/src/core/domain/blocs/employee_cubit/employee_change_cubit.dart';
 import 'package:work_schedule/src/core/domain/entities/employee.dart';
 import 'package:work_schedule/src/core/domain/entities/specialty.dart';
@@ -52,77 +53,71 @@ class EmployeeAddWidget extends StatelessWidget {
   }
 
   Widget _getEmployeeForm(BuildContext context) {
-    return BlocBuilder<EmployeeChangeCubit, EmployeeChangeState>(builder: (context, state) {
-      return Form(
-        canPop: false,
-        onPopInvokedWithResult: (didPop, result) async {
-          if (didPop) return;
-          bool? shouldPop = state.employee.isEqualsEmployees(employee);
+    return BlocBuilder<EmployeeChangeCubit, EmployeeChangeState>(
+      builder: (context, state) {
+        return Form(
+          canPop: false,
+          onPopInvokedWithResult: (didPop, result) async {
+            if (didPop) return;
+            bool? shouldPop = state.employee.isEqualsEmployees(employee);
 
-          if (!shouldPop) {
-            shouldPop = await showDialog<bool>(
-              context: context,
-              builder: (context) {
-                String dialogTitle = 'creation';
-                String dialogContext = 'the continuation of the creation of the Employee';
+            if (!shouldPop) {
+              shouldPop = await showDialog<bool>(
+                context: context,
+                builder: (context) {
+                  String dialogTitle = 'creation';
+                  String dialogContext = 'the continuation of the creation of the Employee';
 
-                if (!state.employee.isNew) {
-                  dialogTitle = 'editing';
-                  dialogContext = 'continuing to edit ${state.employee.name} (${state.employee.specialty.name})';
-                }
+                  if (!state.employee.isNew) {
+                    dialogTitle = 'editing';
+                    dialogContext = 'continuing to edit ${state.employee.name} (${state.employee.specialty.name})';
+                  }
 
-                return ActionYesNoIndexAlertDialog(
-                  title: 'Cancel $dialogTitle',
-                  content: 'Are you sure you want to cancel $dialogContext ?',
-                  falseText: 'Stay',
-                  trueText: 'Leave',
-                  callback: (isApprove) => {},
-                );
-              },
-            );
-          }
+                  return ActionYesNoIndexAlertDialog(
+                    title: 'Cancel $dialogTitle',
+                    content: 'Are you sure you want to cancel $dialogContext ?',
+                    falseText: 'Stay',
+                    trueText: 'Leave',
+                    callback: (isApprove) => {},
+                  );
+                },
+              );
+            }
 
-          if (shouldPop != null && shouldPop && context.mounted) {
-            Navigator.of(context).pop(result);
-          }
-        },
-        child: Column(
-          children: <Widget>[
-            Expanded(
-              child: ListView(
-                children: [
-                  _employeeNameField(context, state),
-                  _specialtiesDropdown(context, state),
-                ],
+            if (shouldPop != null && shouldPop && context.mounted) {
+              Navigator.of(context).pop(result);
+            }
+          },
+          child: Column(
+            children: <Widget>[
+              Expanded(
+                child: ListView(children: [_employeeNameField(context, state), _specialtiesDropdown(context, state)]),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(bottom: 45.0),
-              child: state.status == EmployeeFormStatus.submitting
-                  ? const ElevatedButton(
-                      onPressed: null,
-                      child: SizedBox(width: 24, height: 24, child: CircularProgressIndicator(color: Colors.white)),
-                    )
-                  : ElevatedButton(
-                      onPressed: () => context.read<EmployeeChangeCubit>().submitEmployee(),
-                      child: Text(
-                        context.read<EmployeeChangeCubit>().state.employee.isNew ? 'Add employee' : 'Edit employee',
+              Padding(
+                padding: const EdgeInsets.only(bottom: 45.0),
+                child: state.status == EmployeeFormStatus.submitting
+                    ? const ElevatedButton(
+                        onPressed: null,
+                        child: SizedBox(width: 24, height: 24, child: CircularProgressIndicator(color: Colors.white)),
+                      )
+                    : ElevatedButton(
+                        onPressed: () => context.read<EmployeeChangeCubit>().submitEmployee(),
+                        child: Text(
+                          context.read<EmployeeChangeCubit>().state.employee.isNew ? 'Add employee' : 'Edit employee',
+                        ),
                       ),
-                    ),
-            ),
-          ],
-        ),
-      );
-    });
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   Widget _employeeNameField(BuildContext context, EmployeeChangeState state) {
     return TextFormField(
       initialValue: state.employee.name,
-      decoration: InputDecoration(
-        label: const Text('Name'),
-        errorText: state.nameError,
-      ),
+      decoration: InputDecoration(label: const Text('Name'), errorText: state.nameError),
       onChanged: (String value) {
         context.read<EmployeeChangeCubit>().nameChanged(value);
       },
@@ -160,7 +155,7 @@ class EmployeeAddWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             SizedBox(child: Text(specialty.name, style: textStyle)),
-            if (specialty.isDeleted) const Icon(Icons.archive_outlined, color: Colors.grey, size: 18)
+            if (specialty.isDeleted) const Icon(Icons.archive_outlined, color: Colors.grey, size: 18),
           ],
         ),
       );
