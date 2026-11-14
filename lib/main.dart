@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+
 import 'package:work_schedule/src/app/app_data_modules.dart';
 import 'package:work_schedule/src/bridge/riverpod/riverpod_scope.dart';
 import 'package:work_schedule/src/core/data/factory/data_layer.dart';
@@ -59,6 +61,8 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       // debugShowCheckedModeBanner: false,
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      supportedLocales: [const Locale('uk', 'UA'), const Locale('en', 'US'), const Locale('en', 'GB')],
       home: Navigation(),
       theme: ThemeData(
         useMaterial3: true,

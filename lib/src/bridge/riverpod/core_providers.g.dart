@@ -185,3 +185,145 @@ final class FirestoreIdGeneratorProvider
 
 String _$firestoreIdGeneratorHash() =>
     r'9583d06f28e5224671981087513006a2a8d625de';
+
+@ProviderFor(dataSourceFactory)
+final dataSourceFactoryProvider = DataSourceFactoryProvider._();
+
+final class DataSourceFactoryProvider
+    extends
+        $FunctionalProvider<
+          DataSourceFactory,
+          DataSourceFactory,
+          DataSourceFactory
+        >
+    with $Provider<DataSourceFactory> {
+  DataSourceFactoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'dataSourceFactoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$dataSourceFactoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<DataSourceFactory> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  DataSourceFactory create(Ref ref) {
+    return dataSourceFactory(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(DataSourceFactory value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<DataSourceFactory>(value),
+    );
+  }
+}
+
+String _$dataSourceFactoryHash() => r'3e6846135cbd979258f2262486f63c0c6c0dbf5e';
+
+@ProviderFor(employeeRepository)
+final employeeRepositoryProvider = EmployeeRepositoryProvider._();
+
+final class EmployeeRepositoryProvider
+    extends
+        $FunctionalProvider<
+          EmployeeRepository,
+          EmployeeRepository,
+          EmployeeRepository
+        >
+    with $Provider<EmployeeRepository> {
+  EmployeeRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'employeeRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$employeeRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<EmployeeRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  EmployeeRepository create(Ref ref) {
+    return employeeRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(EmployeeRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<EmployeeRepository>(value),
+    );
+  }
+}
+
+String _$employeeRepositoryHash() =>
+    r'85c9107371a0e01ef4d1eaf2b97f19466fb93b07';
+
+@ProviderFor(serviceRepository)
+final serviceRepositoryProvider = ServiceRepositoryProvider._();
+
+final class ServiceRepositoryProvider
+    extends
+        $FunctionalProvider<
+          ServiceRepository,
+          ServiceRepository,
+          ServiceRepository
+        >
+    with $Provider<ServiceRepository> {
+  ServiceRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'serviceRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$serviceRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<ServiceRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ServiceRepository create(Ref ref) {
+    return serviceRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ServiceRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ServiceRepository>(value),
+    );
+  }
+}
+
+String _$serviceRepositoryHash() => r'c1c112fa8ffa643832d53a44da49402f656ee605';
