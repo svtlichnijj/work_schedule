@@ -6,7 +6,7 @@ abstract final class AppointmentValidator {
   static const int notesMaxLength = 500;
 
   static const String selectRequired = 'Select a value';
-  static const String endBeforeStart = 'End must be after start';
+  static const String durationInvalid = 'Duration must be positive';
   static String tooLong = 'Appointment is too long (max ${maxDuration.inHours} h)';
   static const String notesTooLong = 'Notes are too long (max $notesMaxLength)';
 
@@ -21,9 +21,9 @@ abstract final class AppointmentValidator {
 
   static String? requiredId(int? value) => (value == null || value <= 0) ? selectRequired : null;
 
-  static String? timeRange(DateTime start, DateTime end) {
-    if (!end.isAfter(start)) return endBeforeStart;
-    if (end.difference(start) > maxDuration) return tooLong;
+  static String? duration(Duration d) {
+    if (d <= Duration.zero) return durationInvalid;
+    if (d > maxDuration) return tooLong;
     return null;
   }
 
@@ -34,7 +34,7 @@ abstract final class AppointmentValidator {
     requiredId(a.serviceId),
     requiredId(a.clientId),
     requiredId(a.roomId),
-    timeRange(a.start, a.end),
+    duration(a.duration),
     notes(a.notes),
   ].nonNulls.toSet().toList();
 

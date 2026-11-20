@@ -14,7 +14,7 @@ class AppointmentDirectMapper implements AppointmentMapper {
     clientId: d.clientId,
     roomId: d.roomId,
     start: DateTime.fromMillisecondsSinceEpoch(d.startMs),
-    end: DateTime.fromMillisecondsSinceEpoch(d.endMs),
+    duration: Duration(milliseconds: d.endMs - d.startMs),
     status: AppointmentStatus.values.asNameMap()[d.status] ?? AppointmentStatus.scheduled,
     notes: d.notes,
     deletedAt: d.deletedAt == null ? null : DateTime.fromMillisecondsSinceEpoch(d.deletedAt!),

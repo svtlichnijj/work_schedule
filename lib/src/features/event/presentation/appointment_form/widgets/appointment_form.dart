@@ -93,14 +93,17 @@ class _AppointmentFormState extends ConsumerState<AppointmentForm> {
       clientId: _clientId!,
       roomId: _roomId!,
       start: _start,
-      end: _start.add(service.duration),
+      duration: service.duration,
       status: base?.status ?? AppointmentStatus.scheduled,
       notes: notes.isEmpty ? null : notes,
       deletedAt: base?.deletedAt,
     );
 
     final ok = await ref.read(appointmentFormControllerProvider.notifier).submit(appointment);
-    if (ok && mounted) Navigator.pop(context);
+
+    if (ok && mounted) {
+      Navigator.pop(context);
+    }
   }
 
   Widget _buildForm(AppointmentLookups l, bool saving, AsyncValue<void> submit) {

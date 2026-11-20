@@ -15,7 +15,7 @@ sealed class Appointment with _$Appointment {
     required int clientId,
     required int roomId,
     required DateTime start,
-    required DateTime end,
+    required Duration duration,
     @Default(AppointmentStatus.scheduled) AppointmentStatus status,
     String? notes,
     DateTime? deletedAt,
@@ -29,7 +29,7 @@ sealed class Appointment with _$Appointment {
 
   bool get blocksSlot => !isDeleted && !isCancelled;
 
-  Duration get duration => end.difference(start);
+  DateTime get end => start.add(duration);
 
   bool overlaps(Appointment other) => start.isBefore(other.end) && other.start.isBefore(end);
 }

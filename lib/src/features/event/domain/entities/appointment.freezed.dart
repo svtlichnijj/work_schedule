@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Appointment {
 
- int get id; int get employeeId; int get serviceId; int get clientId; int get roomId; DateTime get start; DateTime get end; AppointmentStatus get status; String? get notes; DateTime? get deletedAt;
+ int get id; int get employeeId; int get serviceId; int get clientId; int get roomId; DateTime get start; Duration get duration; AppointmentStatus get status; String? get notes; DateTime? get deletedAt;
 /// Create a copy of Appointment
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $AppointmentCopyWith<Appointment> get copyWith => _$AppointmentCopyWithImpl<Appo
 @override
 bool operator ==(Object other) {
   final _this = this as Appointment;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Appointment&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.employeeId, _this.employeeId) || other.employeeId == _this.employeeId)&&(identical(other.serviceId, _this.serviceId) || other.serviceId == _this.serviceId)&&(identical(other.clientId, _this.clientId) || other.clientId == _this.clientId)&&(identical(other.roomId, _this.roomId) || other.roomId == _this.roomId)&&(identical(other.start, _this.start) || other.start == _this.start)&&(identical(other.end, _this.end) || other.end == _this.end)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&(identical(other.deletedAt, _this.deletedAt) || other.deletedAt == _this.deletedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Appointment&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.employeeId, _this.employeeId) || other.employeeId == _this.employeeId)&&(identical(other.serviceId, _this.serviceId) || other.serviceId == _this.serviceId)&&(identical(other.clientId, _this.clientId) || other.clientId == _this.clientId)&&(identical(other.roomId, _this.roomId) || other.roomId == _this.roomId)&&(identical(other.start, _this.start) || other.start == _this.start)&&(identical(other.duration, _this.duration) || other.duration == _this.duration)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&(identical(other.deletedAt, _this.deletedAt) || other.deletedAt == _this.deletedAt));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Appointment;
-  return Object.hash(runtimeType,_this.id,_this.employeeId,_this.serviceId,_this.clientId,_this.roomId,_this.start,_this.end,_this.status,_this.notes,_this.deletedAt);
+  return Object.hash(runtimeType,_this.id,_this.employeeId,_this.serviceId,_this.clientId,_this.roomId,_this.start,_this.duration,_this.status,_this.notes,_this.deletedAt);
 }
 
 @override
 String toString() {
   final _this = this as Appointment;
-  return 'Appointment(id: ${_this.id}, employeeId: ${_this.employeeId}, serviceId: ${_this.serviceId}, clientId: ${_this.clientId}, roomId: ${_this.roomId}, start: ${_this.start}, end: ${_this.end}, status: ${_this.status}, notes: ${_this.notes}, deletedAt: ${_this.deletedAt})';
+  return 'Appointment(id: ${_this.id}, employeeId: ${_this.employeeId}, serviceId: ${_this.serviceId}, clientId: ${_this.clientId}, roomId: ${_this.roomId}, start: ${_this.start}, duration: ${_this.duration}, status: ${_this.status}, notes: ${_this.notes}, deletedAt: ${_this.deletedAt})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $AppointmentCopyWith<$Res>  {
   factory $AppointmentCopyWith(Appointment value, $Res Function(Appointment) _then) = _$AppointmentCopyWithImpl;
 @useResult
 $Res call({
- int id, int employeeId, int serviceId, int clientId, int roomId, DateTime start, DateTime end, AppointmentStatus status, String? notes, DateTime? deletedAt
+ int id, int employeeId, int serviceId, int clientId, int roomId, DateTime start, Duration duration, AppointmentStatus status, String? notes, DateTime? deletedAt
 });
 
 
@@ -68,7 +68,7 @@ class _$AppointmentCopyWithImpl<$Res>
 
 /// Create a copy of Appointment
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? employeeId = null,Object? serviceId = null,Object? clientId = null,Object? roomId = null,Object? start = null,Object? end = null,Object? status = null,Object? notes = freezed,Object? deletedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? employeeId = null,Object? serviceId = null,Object? clientId = null,Object? roomId = null,Object? start = null,Object? duration = null,Object? status = null,Object? notes = freezed,Object? deletedAt = freezed,}) {
   return _then(Appointment(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,employeeId: null == employeeId ? _self.employeeId : employeeId // ignore: cast_nullable_to_non_nullable
@@ -76,8 +76,8 @@ as int,serviceId: null == serviceId ? _self.serviceId : serviceId // ignore: cas
 as int,clientId: null == clientId ? _self.clientId : clientId // ignore: cast_nullable_to_non_nullable
 as int,roomId: null == roomId ? _self.roomId : roomId // ignore: cast_nullable_to_non_nullable
 as int,start: null == start ? _self.start : start // ignore: cast_nullable_to_non_nullable
-as DateTime,end: null == end ? _self.end : end // ignore: cast_nullable_to_non_nullable
-as DateTime,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as DateTime,duration: null == duration ? _self.duration : duration // ignore: cast_nullable_to_non_nullable
+as Duration,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as AppointmentStatus,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
 as String?,deletedAt: freezed == deletedAt ? _self.deletedAt : deletedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,
@@ -162,10 +162,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int employeeId,  int serviceId,  int clientId,  int roomId,  DateTime start,  DateTime end,  AppointmentStatus status,  String? notes,  DateTime? deletedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int employeeId,  int serviceId,  int clientId,  int roomId,  DateTime start,  Duration duration,  AppointmentStatus status,  String? notes,  DateTime? deletedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Appointment() when $default != null:
-return $default(_that.id,_that.employeeId,_that.serviceId,_that.clientId,_that.roomId,_that.start,_that.end,_that.status,_that.notes,_that.deletedAt);case _:
+return $default(_that.id,_that.employeeId,_that.serviceId,_that.clientId,_that.roomId,_that.start,_that.duration,_that.status,_that.notes,_that.deletedAt);case _:
   return orElse();
 
 }
@@ -183,10 +183,10 @@ return $default(_that.id,_that.employeeId,_that.serviceId,_that.clientId,_that.r
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int employeeId,  int serviceId,  int clientId,  int roomId,  DateTime start,  DateTime end,  AppointmentStatus status,  String? notes,  DateTime? deletedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int employeeId,  int serviceId,  int clientId,  int roomId,  DateTime start,  Duration duration,  AppointmentStatus status,  String? notes,  DateTime? deletedAt)  $default,) {final _that = this;
 switch (_that) {
 case _Appointment():
-return $default(_that.id,_that.employeeId,_that.serviceId,_that.clientId,_that.roomId,_that.start,_that.end,_that.status,_that.notes,_that.deletedAt);}
+return $default(_that.id,_that.employeeId,_that.serviceId,_that.clientId,_that.roomId,_that.start,_that.duration,_that.status,_that.notes,_that.deletedAt);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -200,10 +200,10 @@ return $default(_that.id,_that.employeeId,_that.serviceId,_that.clientId,_that.r
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int employeeId,  int serviceId,  int clientId,  int roomId,  DateTime start,  DateTime end,  AppointmentStatus status,  String? notes,  DateTime? deletedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int employeeId,  int serviceId,  int clientId,  int roomId,  DateTime start,  Duration duration,  AppointmentStatus status,  String? notes,  DateTime? deletedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _Appointment() when $default != null:
-return $default(_that.id,_that.employeeId,_that.serviceId,_that.clientId,_that.roomId,_that.start,_that.end,_that.status,_that.notes,_that.deletedAt);case _:
+return $default(_that.id,_that.employeeId,_that.serviceId,_that.clientId,_that.roomId,_that.start,_that.duration,_that.status,_that.notes,_that.deletedAt);case _:
   return null;
 
 }
@@ -215,7 +215,7 @@ return $default(_that.id,_that.employeeId,_that.serviceId,_that.clientId,_that.r
 
 
 class _Appointment extends Appointment {
-  const _Appointment({this.id = Appointment.newId, required this.employeeId, required this.serviceId, required this.clientId, required this.roomId, required this.start, required this.end, this.status = AppointmentStatus.scheduled, this.notes, this.deletedAt}): super._();
+  const _Appointment({this.id = Appointment.newId, required this.employeeId, required this.serviceId, required this.clientId, required this.roomId, required this.start, required this.duration, this.status = AppointmentStatus.scheduled, this.notes, this.deletedAt}): super._();
   
 
 @override@JsonKey() final  int id;
@@ -224,7 +224,7 @@ class _Appointment extends Appointment {
 @override final  int clientId;
 @override final  int roomId;
 @override final  DateTime start;
-@override final  DateTime end;
+@override final  Duration duration;
 @override@JsonKey() final  AppointmentStatus status;
 @override final  String? notes;
 @override final  DateTime? deletedAt;
@@ -239,18 +239,18 @@ _$AppointmentCopyWith<_Appointment> get copyWith => __$AppointmentCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Appointment&&(identical(other.id, id) || other.id == id)&&(identical(other.employeeId, employeeId) || other.employeeId == employeeId)&&(identical(other.serviceId, serviceId) || other.serviceId == serviceId)&&(identical(other.clientId, clientId) || other.clientId == clientId)&&(identical(other.roomId, roomId) || other.roomId == roomId)&&(identical(other.start, start) || other.start == start)&&(identical(other.end, end) || other.end == end)&&(identical(other.status, status) || other.status == status)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Appointment&&(identical(other.id, id) || other.id == id)&&(identical(other.employeeId, employeeId) || other.employeeId == employeeId)&&(identical(other.serviceId, serviceId) || other.serviceId == serviceId)&&(identical(other.clientId, clientId) || other.clientId == clientId)&&(identical(other.roomId, roomId) || other.roomId == roomId)&&(identical(other.start, start) || other.start == start)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.status, status) || other.status == status)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,employeeId,serviceId,clientId,roomId,start,end,status,notes,deletedAt);
+    return Object.hash(runtimeType,id,employeeId,serviceId,clientId,roomId,start,duration,status,notes,deletedAt);
 }
 
 @override
 String toString() {
-    return 'Appointment(id: $id, employeeId: $employeeId, serviceId: $serviceId, clientId: $clientId, roomId: $roomId, start: $start, end: $end, status: $status, notes: $notes, deletedAt: $deletedAt)';
+    return 'Appointment(id: $id, employeeId: $employeeId, serviceId: $serviceId, clientId: $clientId, roomId: $roomId, start: $start, duration: $duration, status: $status, notes: $notes, deletedAt: $deletedAt)';
 }
 
 
@@ -261,7 +261,7 @@ abstract mixin class _$AppointmentCopyWith<$Res> implements $AppointmentCopyWith
   factory _$AppointmentCopyWith(_Appointment value, $Res Function(_Appointment) _then) = __$AppointmentCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int employeeId, int serviceId, int clientId, int roomId, DateTime start, DateTime end, AppointmentStatus status, String? notes, DateTime? deletedAt
+ int id, int employeeId, int serviceId, int clientId, int roomId, DateTime start, Duration duration, AppointmentStatus status, String? notes, DateTime? deletedAt
 });
 
 
@@ -278,7 +278,7 @@ class __$AppointmentCopyWithImpl<$Res>
 
 /// Create a copy of Appointment
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? employeeId = null,Object? serviceId = null,Object? clientId = null,Object? roomId = null,Object? start = null,Object? end = null,Object? status = null,Object? notes = freezed,Object? deletedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? employeeId = null,Object? serviceId = null,Object? clientId = null,Object? roomId = null,Object? start = null,Object? duration = null,Object? status = null,Object? notes = freezed,Object? deletedAt = freezed,}) {
   return _then(_Appointment(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,employeeId: null == employeeId ? _self.employeeId : employeeId // ignore: cast_nullable_to_non_nullable
@@ -286,8 +286,8 @@ as int,serviceId: null == serviceId ? _self.serviceId : serviceId // ignore: cas
 as int,clientId: null == clientId ? _self.clientId : clientId // ignore: cast_nullable_to_non_nullable
 as int,roomId: null == roomId ? _self.roomId : roomId // ignore: cast_nullable_to_non_nullable
 as int,start: null == start ? _self.start : start // ignore: cast_nullable_to_non_nullable
-as DateTime,end: null == end ? _self.end : end // ignore: cast_nullable_to_non_nullable
-as DateTime,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as DateTime,duration: null == duration ? _self.duration : duration // ignore: cast_nullable_to_non_nullable
+as Duration,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as AppointmentStatus,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
 as String?,deletedAt: freezed == deletedAt ? _self.deletedAt : deletedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,
