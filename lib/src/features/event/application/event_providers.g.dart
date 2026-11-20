@@ -57,6 +57,53 @@ final class AppointmentRepositoryProvider
 String _$appointmentRepositoryHash() =>
     r'841ccaf25a5313bd0629d24a586f8c1279014a27';
 
+@ProviderFor(appointmentRules)
+final appointmentRulesProvider = AppointmentRulesProvider._();
+
+final class AppointmentRulesProvider
+    extends
+        $FunctionalProvider<
+          List<AppointmentRule>,
+          List<AppointmentRule>,
+          List<AppointmentRule>
+        >
+    with $Provider<List<AppointmentRule>> {
+  AppointmentRulesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'appointmentRulesProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$appointmentRulesHash();
+
+  @$internal
+  @override
+  $ProviderElement<List<AppointmentRule>> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  List<AppointmentRule> create(Ref ref) {
+    return appointmentRules(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(List<AppointmentRule> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<List<AppointmentRule>>(value),
+    );
+  }
+}
+
+String _$appointmentRulesHash() => r'93215ae5bedbc94fd3d07a7429b00360e51ba673';
+
 @ProviderFor(saveAppointment)
 final saveAppointmentProvider = SaveAppointmentProvider._();
 
@@ -97,7 +144,7 @@ final class SaveAppointmentProvider
   }
 }
 
-String _$saveAppointmentHash() => r'c380a573f13014239c1eb51219bde22cc1620453';
+String _$saveAppointmentHash() => r'd24e7084ed2c8d10d192dbf1a1e3cb1f5bdbd31f';
 
 @ProviderFor(appointmentById)
 final appointmentByIdProvider = AppointmentByIdFamily._();

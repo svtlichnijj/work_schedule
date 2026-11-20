@@ -10,6 +10,8 @@ import 'package:work_schedule/src/features/event/data/mappers/appointment_mapper
 import 'package:work_schedule/src/features/event/data/repository_impl/appointment_repository_impl.dart';
 import 'package:work_schedule/src/features/event/domain/entities/appointment.dart';
 import 'package:work_schedule/src/features/event/domain/repositories/appointment_repository.dart';
+import 'package:work_schedule/src/features/event/domain/rules/appointment_rule.dart';
+import 'package:work_schedule/src/features/event/domain/rules/resource_free_rules.dart';
 import 'package:work_schedule/src/features/event/domain/usecases/save_appointment.dart';
 
 part 'event_providers.g.dart';
@@ -31,7 +33,11 @@ AppointmentRepository appointmentRepository(Ref ref) {
 }
 
 @Riverpod(keepAlive: true)
-SaveAppointment saveAppointment(Ref ref) => SaveAppointment(ref.watch(appointmentRepositoryProvider));
+List<AppointmentRule> appointmentRules(Ref ref) => const [EmployeeFreeRule(), RoomFreeRule(), ClientFreeRule()];
+
+@Riverpod(keepAlive: true)
+SaveAppointment saveAppointment(Ref ref) =>
+    SaveAppointment(ref.watch(appointmentRepositoryProvider), ref.watch(appointmentRulesProvider));
 
 @riverpod
 Future<Appointment> appointmentById(Ref ref, int id) => ref.watch(appointmentRepositoryProvider).getById(id);

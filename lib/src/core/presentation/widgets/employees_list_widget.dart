@@ -38,8 +38,8 @@ class _EmployeesListWidgetState extends State<EmployeesListWidget> {
       },
       builder: (context, state) {
         return state.when(
-          initial: (_, __) => loadingData(),
-          loading: (_, __) => loadingData(),
+          initial: (_, nameLike) => loadingData(),
+          loading: (_, nameLike) => loadingData(),
           loaded: (List<Employee> employees, bool includeDeleted, String? nameLike) =>
               _getEmployeeCardWidget(employees, includeDeleted, nameLike),
           failure: (String message, bool includeDeleted, String? nameLike) =>
