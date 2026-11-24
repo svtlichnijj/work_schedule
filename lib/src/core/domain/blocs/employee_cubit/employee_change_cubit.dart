@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:work_schedule/src/core/domain/entities/employee.dart';
 import 'package:work_schedule/src/core/domain/entities/specialty.dart';
 import 'package:work_schedule/src/core/domain/repositories/employee_repository.dart';
@@ -16,9 +17,9 @@ class EmployeeChangeCubit extends Cubit<EmployeeChangeState> {
     required Employee initialEmployee,
     required EmployeeRepository employeeRepository,
     required SpecialtyRepository specialtyRepository,
-  })  : _employeeRepository = employeeRepository,
-        _specialtyRepository = specialtyRepository,
-        super(EmployeeChangeState(employee: initialEmployee, isAddingEmployee: initialEmployee.isEmpty)) {
+  }) : _employeeRepository = employeeRepository,
+       _specialtyRepository = specialtyRepository,
+       super(EmployeeChangeState(employee: initialEmployee, isAddingEmployee: initialEmployee.isEmpty)) {
     _fillSpecialties();
   }
 
@@ -35,44 +36,51 @@ class EmployeeChangeCubit extends Cubit<EmployeeChangeState> {
 
       emit(state.copyWith(status: EmployeeFormStatus.initial, message: ''));
     } catch (e) {
-      emit(state.copyWith(
-          status: EmployeeFormStatus.failure, message: 'Can\'t load specialties for Employee!\n\n${e.toString()}'));
+      emit(
+        state.copyWith(
+          status: EmployeeFormStatus.failure,
+          message: 'Can\'t load specialties for Employee!\n\n${e.toString()}',
+        ),
+      );
     }
   }
 
   void nameChanged(String name) {
     final nameError = _validateName(name);
-    emit(state.copyWith(
-      employee: state.employee.copyWith(name: name),
-      status: EmployeeFormStatus.initial,
-      message: '',
-      nameError: nameError,
-    ));
+    emit(
+      state.copyWith(
+        employee: state.employee.copyWith(name: name),
+        status: EmployeeFormStatus.initial,
+        message: '',
+        nameError: nameError,
+      ),
+    );
   }
 
   void specialtyChanged(int? specialtyId) {
     String undefinedSpecialtyMessage = '';
-    final newSpecialty = _specialties.firstWhere((specialty) => specialty.id == specialtyId, orElse: () {
-      undefinedSpecialtyMessage = 'Could not found Specialty by ID "$specialtyId"';
-      return Specialty.empty();
-    });
+    final newSpecialty = _specialties.firstWhere(
+      (specialty) => specialty.id == specialtyId,
+      orElse: () {
+        undefinedSpecialtyMessage = 'Could not found Specialty by ID "$specialtyId"';
+        return Specialty.empty();
+      },
+    );
 
     if (undefinedSpecialtyMessage.isNotEmpty) {
-      emit(state.copyWith(
-        status: EmployeeFormStatus.failure,
-        message: '',
-        specialtyError: undefinedSpecialtyMessage,
-      ));
+      emit(state.copyWith(status: EmployeeFormStatus.failure, message: '', specialtyError: undefinedSpecialtyMessage));
       return;
     }
 
     final specialtyError = _validateSpecialty(newSpecialty);
-    emit(state.copyWith(
-      employee: state.employee.copyWith(specialty: newSpecialty),
-      status: EmployeeFormStatus.initial,
-      message: '',
-      specialtyError: specialtyError,
-    ));
+    emit(
+      state.copyWith(
+        employee: state.employee.copyWith(specialty: newSpecialty),
+        status: EmployeeFormStatus.initial,
+        message: '',
+        specialtyError: specialtyError,
+      ),
+    );
   }
 
   Future<void> submitEmployee() async {
@@ -80,12 +88,14 @@ class EmployeeChangeCubit extends Cubit<EmployeeChangeState> {
     final specialtyError = _validateSpecialty(state.employee.specialty);
 
     if (nameError != null || specialtyError != null) {
-      emit(state.copyWith(
-        status: EmployeeFormStatus.failure,
-        message: 'Please correct the errors',
-        nameError: nameError,
-        specialtyError: specialtyError,
-      ));
+      emit(
+        state.copyWith(
+          status: EmployeeFormStatus.failure,
+          message: 'Please correct the errors',
+          nameError: nameError,
+          specialtyError: specialtyError,
+        ),
+      );
       return;
     }
 
@@ -104,32 +114,40 @@ class EmployeeChangeCubit extends Cubit<EmployeeChangeState> {
   Future<void> _createEmployee() async {
     try {
       int employeeId = await _employeeRepository.createEmployee(state.employee);
-      emit(state.copyWith(
-        employee: state.employee.copyWith(id: employeeId),
-        status: EmployeeFormStatus.success,
-        message: 'Created Employee #$employeeId',
-      ));
+      emit(
+        state.copyWith(
+          employee: state.employee.copyWith(id: employeeId),
+          status: EmployeeFormStatus.success,
+          message: 'Created Employee #$employeeId',
+        ),
+      );
     } catch (e) {
-      emit(state.copyWith(
-        status: EmployeeFormStatus.failure,
-        message: 'Can\'t create employee ${state.employee.toString()}!\n\n${e.toString()}',
-      ));
+      emit(
+        state.copyWith(
+          status: EmployeeFormStatus.failure,
+          message: 'Can\'t create employee ${state.employee.toString()}!\n\n${e.toString()}',
+        ),
+      );
     }
   }
 
   Future<void> _updateEmployee() async {
     try {
       Employee employee = await _employeeRepository.updateEmployee(state.employee);
-      emit(state.copyWith(
-        employee: state.employee.copyWith(id: employee.id),
-        status: EmployeeFormStatus.success,
-        message: 'Updated Employee #$employee',
-      ));
+      emit(
+        state.copyWith(
+          employee: state.employee.copyWith(id: employee.id),
+          status: EmployeeFormStatus.success,
+          message: 'Updated Employee #$employee',
+        ),
+      );
     } catch (e) {
-      emit(state.copyWith(
-        status: EmployeeFormStatus.failure,
-        message: 'Can\'t update employee ${state.employee.toString()}!\n\n${e.toString()}',
-      ));
+      emit(
+        state.copyWith(
+          status: EmployeeFormStatus.failure,
+          message: 'Can\'t update employee ${state.employee.toString()}!\n\n${e.toString()}',
+        ),
+      );
     }
   }
 

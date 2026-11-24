@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+
 import 'package:work_schedule/src/core/domain/entities/specialty.dart';
 
 part 'employee.freezed.dart';

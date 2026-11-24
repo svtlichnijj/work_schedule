@@ -1,10 +1,11 @@
 import 'dart:async';
 
 import 'package:sqflite/sqflite.dart';
+
 import 'package:work_schedule/src/core/data/dtos/specialty_dto.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/base_dao.dart';
 import 'package:work_schedule/src/core/data/schemas/database_tables.dart';
-import 'package:work_schedule/src/core/data/schemas/specialty_field_sqlite.dart';
+import 'package:work_schedule/src/core/data/schemas/specialty_field_sqflite.dart';
 
 class SpecialtyDao extends BaseDao {
   @override
@@ -16,17 +17,17 @@ class SpecialtyDao extends BaseDao {
 
   List<Map<String, dynamic>> _getSpecialtiesMap() {
     return [
-      {SpecialtyFieldSqlite.id.key: 1, SpecialtyFieldSqlite.name.key: 'Beautician'},
-      {SpecialtyFieldSqlite.id.key: 2, SpecialtyFieldSqlite.name.key: 'Manicure'},
-      {SpecialtyFieldSqlite.id.key: 3, SpecialtyFieldSqlite.name.key: 'Masseur'},
+      {SpecialtyFieldSqflite.id.key: 1, SpecialtyFieldSqflite.name.key: 'Beautician'},
+      {SpecialtyFieldSqflite.id.key: 2, SpecialtyFieldSqflite.name.key: 'Manicure'},
+      {SpecialtyFieldSqflite.id.key: 3, SpecialtyFieldSqflite.name.key: 'Masseur'},
     ];
   }
 
   Future createTable(Database db) async {
     await db.execute('''
       CREATE TABLE $tableName (
-        ${SpecialtyFieldSqlite.id.key} INTEGER PRIMARY KEY AUTOINCREMENT,
-        ${SpecialtyFieldSqlite.name.key} TEXT NOT NULL UNIQUE,
+        ${SpecialtyFieldSqflite.id.key} INTEGER PRIMARY KEY AUTOINCREMENT,
+        ${SpecialtyFieldSqflite.name.key} TEXT NOT NULL UNIQUE,
         $rowCreateSoftDeleteColumn
       );
     ''');
@@ -97,7 +98,7 @@ class SpecialtyDao extends BaseDao {
     List whereList = [];
 
     if (nameLike != null && nameLike.isNotEmpty) {
-      whereString = '${SpecialtyFieldSqlite.name.key} LIKE ?';
+      whereString = '${SpecialtyFieldSqflite.name.key} LIKE ?';
       whereList.add("%$nameLike%");
     }
 
@@ -120,7 +121,7 @@ class SpecialtyDao extends BaseDao {
   Future<SpecialtyDto> getSpecialty(int specialtyId) async {
     final map = await (await db).query(
       tableName,
-      where: '${onWhereNotDeleted()} AND ${SpecialtyFieldSqlite.id.key} = ?',
+      where: '${onWhereNotDeleted()} AND ${SpecialtyFieldSqflite.id.key} = ?',
       whereArgs: [specialtyId],
     );
 
@@ -135,7 +136,7 @@ class SpecialtyDao extends BaseDao {
     await (await db).update(
       tableName,
       specialty.toMap(),
-      where: '${SpecialtyFieldSqlite.id.key} = ?',
+      where: '${SpecialtyFieldSqflite.id.key} = ?',
       whereArgs: [specialty.id],
     );
 
@@ -147,7 +148,7 @@ class SpecialtyDao extends BaseDao {
     await (await db).update(
       tableName,
       {columnDeletedAt: DateTime.now().millisecondsSinceEpoch},
-      where: '${SpecialtyFieldSqlite.id.key} = ?',
+      where: '${SpecialtyFieldSqflite.id.key} = ?',
       whereArgs: [specialtyId],
     );
     _internalRefresh();
@@ -157,18 +158,14 @@ class SpecialtyDao extends BaseDao {
     await (await db).update(
       tableName,
       {columnDeletedAt: null},
-      where: '${SpecialtyFieldSqlite.id.key} = ?',
+      where: '${SpecialtyFieldSqflite.id.key} = ?',
       whereArgs: [specialtyId],
     );
     _internalRefresh();
   }
 
   Future<void> deleteSpecialty(int specialtyId) async {
-    await (await db).delete(
-      tableName,
-      where: '${SpecialtyFieldSqlite.id.key} = ?',
-      whereArgs: [specialtyId],
-    );
+    await (await db).delete(tableName, where: '${SpecialtyFieldSqflite.id.key} = ?', whereArgs: [specialtyId]);
     _internalRefresh();
   }
 

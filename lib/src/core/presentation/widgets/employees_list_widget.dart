@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/date_symbol_data_local.dart';
+
 import 'package:work_schedule/src/core/domain/blocs/employee_details_cubit/employee_details_cubit.dart';
 import 'package:work_schedule/src/core/domain/blocs/employees_list_bloc/employees_list_bloc.dart';
 import 'package:work_schedule/src/core/domain/entities/employee.dart';
@@ -37,8 +38,8 @@ class _EmployeesListWidgetState extends State<EmployeesListWidget> {
       },
       builder: (context, state) {
         return state.when(
-          initial: (_, __) => loadingData(),
-          loading: (_, __) => loadingData(),
+          initial: (_, nameLike) => loadingData(),
+          loading: (_, nameLike) => loadingData(),
           loaded: (List<Employee> employees, bool includeDeleted, String? nameLike) =>
               _getEmployeeCardWidget(employees, includeDeleted, nameLike),
           failure: (String message, bool includeDeleted, String? nameLike) =>
@@ -122,20 +123,25 @@ class _EmployeesListWidgetState extends State<EmployeesListWidget> {
           },
           child: Card(
             child: ListTile(
-                leading: Text(employee.id.toString()),
-                title: Row(children: [
-                  Expanded(child: Text(employee.name, style: const TextStyle(fontWeight: FontWeight.bold))),
-                  if (employee.isDeleted) DeletedAtListLabel(deletedAt: employee.deletedAt)
-                ]),
-                subtitle: Text(employee.specialty.name),
-                onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => BlocProvider.value(
-                          value: EmployeeDetailsCubit(RepositoryProvider.of<EmployeeRepository>(context)),
-                          child: EmployeePage(employeeId: employee.id as int),
-                        ),
-                      ),
-                    )),
+              leading: Text(employee.id.toString()),
+              title: Row(
+                children: [
+                  Expanded(
+                    child: Text(employee.name, style: const TextStyle(fontWeight: FontWeight.bold)),
+                  ),
+                  if (employee.isDeleted) DeletedAtListLabel(deletedAt: employee.deletedAt),
+                ],
+              ),
+              subtitle: Text(employee.specialty.name),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => BlocProvider.value(
+                    value: EmployeeDetailsCubit(RepositoryProvider.of<EmployeeRepository>(context)),
+                    child: EmployeePage(employeeId: employee.id as int),
+                  ),
+                ),
+              ),
+            ),
           ),
         );
       },

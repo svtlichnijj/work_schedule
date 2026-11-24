@@ -31,6 +31,15 @@ The CLI will ask for which platforms to generate the configuration (`android`, `
     ```shell
     dart run build_runner build --force-jit
     ```
+* build some folder
+    ```shell
+    dart run build_runner build --build-filter="lib/features/room/**"
+    ```
+* ios/macos fixed
+  ```shell
+  mkdir -p build/ios/SourcePackages/cloud_firestore-6.10.0
+  mkdir -p build/macos/SourcePackages/cloud_firestore-6.10.0
+  ```
 
 ### Packages
 * flutter_native_splash:

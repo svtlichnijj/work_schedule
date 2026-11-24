@@ -1,6 +1,6 @@
 import 'package:work_schedule/src/core/data/data_sources/mixins/deleted_at_decoders.dart';
 import 'package:work_schedule/src/core/data/dtos/dtos.dart';
-import 'package:work_schedule/src/core/data/schemas/service_field_sqlite.dart';
+import 'package:work_schedule/src/core/data/schemas/service_field_sqflite.dart';
 
 class ServiceDto extends Dtos {
   final int id;
@@ -12,23 +12,23 @@ class ServiceDto extends Dtos {
 
   factory ServiceDto.fromMap(Map<String, dynamic> map) {
     return ServiceDto(
-      id: (map[ServiceFieldSqlite.id.key] as num).toInt(),
-      name: map[ServiceFieldSqlite.name.key] as String,
-      duration: (map[ServiceFieldSqlite.duration.key] as num).toInt(),
-      deletedAt: parseDeletedAt(map[ServiceFieldSqlite.deletedAt.key])?.millisecondsSinceEpoch,
+      id: (map[ServiceFieldSqflite.id.key] as num).toInt(),
+      name: map[ServiceFieldSqflite.name.key] as String,
+      duration: (map[ServiceFieldSqflite.duration.key] as num).toInt(),
+      deletedAt: parseDeletedAt(map[ServiceFieldSqflite.deletedAt.key])?.millisecondsSinceEpoch,
     );
   }
 
   @override
   Map<String, dynamic> toMap() {
     Map<String, dynamic> map = {
-      ServiceFieldSqlite.name.key: name,
-      ServiceFieldSqlite.duration.key: duration,
-      ServiceFieldSqlite.deletedAt.key: deletedAt,
+      ServiceFieldSqflite.name.key: name,
+      ServiceFieldSqflite.duration.key: duration,
+      ServiceFieldSqflite.deletedAt.key: deletedAt,
     };
 
     if (id > 0) {
-      map[ServiceFieldSqlite.id.key] = id;
+      map[ServiceFieldSqflite.id.key] = id;
     }
 
     return map;

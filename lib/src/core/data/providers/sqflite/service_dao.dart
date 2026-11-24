@@ -1,8 +1,9 @@
 import 'package:sqflite/sqflite.dart';
+
 import 'package:work_schedule/src/core/data/dtos/service_dto.dart';
 import 'package:work_schedule/src/core/data/providers/sqflite/base_dao.dart';
 import 'package:work_schedule/src/core/data/schemas/database_tables.dart';
-import 'package:work_schedule/src/core/data/schemas/service_field_sqlite.dart';
+import 'package:work_schedule/src/core/data/schemas/service_field_sqflite.dart';
 
 class ServiceDao extends BaseDao {
   @override
@@ -10,18 +11,26 @@ class ServiceDao extends BaseDao {
 
   List<Map<String, dynamic>> _getServicesMap() {
     return [
-      {ServiceFieldSqlite.id.key: 1, ServiceFieldSqlite.name.key: 'Hour', ServiceFieldSqlite.duration.key: 3600},
-      {ServiceFieldSqlite.id.key: 2, ServiceFieldSqlite.name.key: 'Half-hour', ServiceFieldSqlite.duration.key: 1800},
-      {ServiceFieldSqlite.id.key: 3, ServiceFieldSqlite.name.key: 'Three-hour', ServiceFieldSqlite.duration.key: 10800},
+      {ServiceFieldSqflite.id.key: 1, ServiceFieldSqflite.name.key: 'Hour', ServiceFieldSqflite.duration.key: 3600},
+      {
+        ServiceFieldSqflite.id.key: 2,
+        ServiceFieldSqflite.name.key: 'Half-hour',
+        ServiceFieldSqflite.duration.key: 1800,
+      },
+      {
+        ServiceFieldSqflite.id.key: 3,
+        ServiceFieldSqflite.name.key: 'Three-hour',
+        ServiceFieldSqflite.duration.key: 10800,
+      },
     ];
   }
 
   Future createTable(Database db) async {
     await db.execute('''
       CREATE TABLE $tableName (
-        ${ServiceFieldSqlite.id.key} INTEGER PRIMARY KEY AUTOINCREMENT,
-        ${ServiceFieldSqlite.name.key} TEXT NOT NULL UNIQUE,
-        ${ServiceFieldSqlite.duration.key} INT UNSIGNED NOT NULL DEFAULT '0',
+        ${ServiceFieldSqflite.id.key} INTEGER PRIMARY KEY AUTOINCREMENT,
+        ${ServiceFieldSqflite.name.key} TEXT NOT NULL UNIQUE,
+        ${ServiceFieldSqflite.duration.key} INT UNSIGNED NOT NULL DEFAULT '0',
         $rowCreateSoftDeleteColumn
       );
     ''');
@@ -67,7 +76,7 @@ class ServiceDao extends BaseDao {
     List whereList = [];
 
     if (nameLike != null && nameLike.isNotEmpty) {
-      whereString = '${ServiceFieldSqlite.name.key} LIKE ?';
+      whereString = '${ServiceFieldSqflite.name.key} LIKE ?';
       whereList.add("%$nameLike%");
     }
 
@@ -90,7 +99,7 @@ class ServiceDao extends BaseDao {
   Future<ServiceDto> getService(int serviceId) async {
     final List<Map<String, dynamic>> map = await (await db).query(
       tableName,
-      where: '${onWhereNotDeleted()} AND ${ServiceFieldSqlite.id.key} = ?',
+      where: '${onWhereNotDeleted()} AND ${ServiceFieldSqflite.id.key} = ?',
       whereArgs: [serviceId],
     );
 
@@ -101,7 +110,7 @@ class ServiceDao extends BaseDao {
     await (await db).update(
       tableName,
       service.toMap(),
-      where: '${ServiceFieldSqlite.id.key} = ?',
+      where: '${ServiceFieldSqflite.id.key} = ?',
       whereArgs: [service.id],
     );
 
@@ -112,7 +121,7 @@ class ServiceDao extends BaseDao {
     await (await db).update(
       tableName,
       {columnDeletedAt: DateTime.now().millisecondsSinceEpoch},
-      where: '${ServiceFieldSqlite.id.key} = ?',
+      where: '${ServiceFieldSqflite.id.key} = ?',
       whereArgs: [serviceId],
     );
   }
@@ -121,16 +130,12 @@ class ServiceDao extends BaseDao {
     await (await db).update(
       tableName,
       {columnDeletedAt: null},
-      where: '${ServiceFieldSqlite.id.key} = ?',
+      where: '${ServiceFieldSqflite.id.key} = ?',
       whereArgs: [serviceId],
     );
   }
 
   Future<void> deleteService(int serviceId) async {
-    await (await db).delete(
-      tableName,
-      where: '${ServiceFieldSqlite.id.key} = ?',
-      whereArgs: [serviceId],
-    );
+    await (await db).delete(tableName, where: '${ServiceFieldSqflite.id.key} = ?', whereArgs: [serviceId]);
   }
 }

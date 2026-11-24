@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+
 import 'package:work_schedule/src/core/data/dtos/dtos.dart';
 import 'package:work_schedule/src/core/data/dtos/specialty_dto.dart';
 import 'package:work_schedule/src/core/data/providers/firebase/cloud_firestore/work_schedule_firestore_collection.dart';
@@ -9,8 +10,9 @@ import 'package:work_schedule/src/core/data/schemas/specialty_field_firebase.dar
 class SpecialtyCfsCollection extends WorkScheduleFirestoreCollection {
   static String get collectionName => 'specialties';
 
-  final CollectionReference<Map<String, dynamic>> _specialtyCollection =
-      FirebaseFirestore.instance.collection(collectionName);
+  final CollectionReference<Map<String, dynamic>> _specialtyCollection = FirebaseFirestore.instance.collection(
+    collectionName,
+  );
 
   final StreamController<List<SpecialtyDto>> _streamController = StreamController.broadcast();
   StreamSubscription? _firestoreSubscription;
@@ -46,9 +48,13 @@ class SpecialtyCfsCollection extends WorkScheduleFirestoreCollection {
 
     while (specialtyId == Dtos.idForCreating) {
       await Future.delayed(const Duration(seconds: 3));
-      specialtyId = await _specialtyCollection.doc(specialtyKey).get().then(
-          (DocumentSnapshot<Map<String, dynamic>> specialtySnapshot) =>
-              SpecialtyDto.fromMap(specialtySnapshot.data() ?? specialty.toMap()).id);
+      specialtyId = await _specialtyCollection
+          .doc(specialtyKey)
+          .get()
+          .then(
+            (DocumentSnapshot<Map<String, dynamic>> specialtySnapshot) =>
+                SpecialtyDto.fromMap(specialtySnapshot.data() ?? specialty.toMap()).id,
+          );
     }
 
     return specialtyId;
@@ -87,8 +93,10 @@ class SpecialtyCfsCollection extends WorkScheduleFirestoreCollection {
 
     if (orderByIn != null) {
       List<String> orderByValues = orderByIn.split(' ');
-      specialtyCollection =
-          specialtyCollection.orderBy(orderByValues[0], descending: orderByValues[1].toUpperCase() == 'DESC');
+      specialtyCollection = specialtyCollection.orderBy(
+        orderByValues[0],
+        descending: orderByValues[1].toUpperCase() == 'DESC',
+      );
     }
 
     return specialtyCollection;
@@ -100,15 +108,21 @@ class SpecialtyCfsCollection extends WorkScheduleFirestoreCollection {
     int? limitIn = 100,
     String? orderByIn = 'id DESC',
   }) async {
-    Query<Map<String, dynamic>> specialtyCollection =
-        prepareSpecialtyCollectionQuery(name: name, withDeleted: withDeleted, limitIn: limitIn, orderByIn: orderByIn);
+    Query<Map<String, dynamic>> specialtyCollection = prepareSpecialtyCollectionQuery(
+      name: name,
+      withDeleted: withDeleted,
+      limitIn: limitIn,
+      orderByIn: orderByIn,
+    );
 
-    return await specialtyCollection.get().then((QuerySnapshot<Map<String, dynamic>> specialtySnapshot) =>
-        specialtySnapshot
-            .docs
-            .map((QueryDocumentSnapshot<Map<String, dynamic>> specialtyDocumentSnapshot) =>
-                SpecialtyDto.fromMap(specialtyDocumentSnapshot.data()))
-            .toList());
+    return await specialtyCollection.get().then(
+      (QuerySnapshot<Map<String, dynamic>> specialtySnapshot) => specialtySnapshot.docs
+          .map(
+            (QueryDocumentSnapshot<Map<String, dynamic>> specialtyDocumentSnapshot) =>
+                SpecialtyDto.fromMap(specialtyDocumentSnapshot.data()),
+          )
+          .toList(),
+    );
   }
 
   Stream<List<SpecialtyDto>> getStreamOfSpecialties({
@@ -127,8 +141,10 @@ class SpecialtyCfsCollection extends WorkScheduleFirestoreCollection {
 
     _firestoreSubscription = specialtyStreamCollection.snapshots().listen((specialtySnapshot) {
       final dtos = specialtySnapshot.docs
-          .map((QueryDocumentSnapshot<Map<String, dynamic>> specialtyDocumentSnapshot) =>
-              SpecialtyDto.fromMap(specialtyDocumentSnapshot.data()))
+          .map(
+            (QueryDocumentSnapshot<Map<String, dynamic>> specialtyDocumentSnapshot) =>
+                SpecialtyDto.fromMap(specialtyDocumentSnapshot.data()),
+          )
           .toList();
       if (!_streamController.isClosed) {
         _streamController.add(dtos);
@@ -157,13 +173,15 @@ class SpecialtyCfsCollection extends WorkScheduleFirestoreCollection {
     Query<Map<String, dynamic>> specialtyCollection = prepareSpecialtyCollectionQuery(limitIn: 1, orderByIn: null);
     specialtyCollection = specialtyCollection.where('id', isEqualTo: specialtyId);
 
-    return await specialtyCollection.get().then((QuerySnapshot<Map<String, dynamic>> specialtySnapshot) =>
-        specialtySnapshot
-            .docs
-            .map((QueryDocumentSnapshot<Map<String, dynamic>> specialtyDocumentSnapshot) =>
-                SpecialtyDto.fromMap(specialtyDocumentSnapshot.data()))
-            .toList()
-            .last);
+    return await specialtyCollection.get().then(
+      (QuerySnapshot<Map<String, dynamic>> specialtySnapshot) => specialtySnapshot.docs
+          .map(
+            (QueryDocumentSnapshot<Map<String, dynamic>> specialtyDocumentSnapshot) =>
+                SpecialtyDto.fromMap(specialtyDocumentSnapshot.data()),
+          )
+          .toList()
+          .last,
+    );
   }
 
   Future<SpecialtyDto> updateSpecialty(SpecialtyDto specialty) async {
@@ -177,8 +195,10 @@ class SpecialtyCfsCollection extends WorkScheduleFirestoreCollection {
   }
 
   Future<void> softDeleteSpecialty(int specialtyId) async {
-    final QuerySnapshot specialtySnapshot =
-        await _specialtyCollection.where(SpecialtyFieldFirebase.id.key, isEqualTo: specialtyId).limit(1).get();
+    final QuerySnapshot specialtySnapshot = await _specialtyCollection
+        .where(SpecialtyFieldFirebase.id.key, isEqualTo: specialtyId)
+        .limit(1)
+        .get();
 
     if (specialtySnapshot.docs.isNotEmpty) {
       _specialtyCollection.doc(toSnakeCase(specialtySnapshot.docs.last.id)).update({columnDeletedAt: Timestamp.now()});
@@ -186,8 +206,10 @@ class SpecialtyCfsCollection extends WorkScheduleFirestoreCollection {
   }
 
   Future<void> restoreSpecialty(int specialtyId) async {
-    final QuerySnapshot specialtySnapshot =
-        await _specialtyCollection.where(SpecialtyFieldFirebase.id.key, isEqualTo: specialtyId).limit(1).get();
+    final QuerySnapshot specialtySnapshot = await _specialtyCollection
+        .where(SpecialtyFieldFirebase.id.key, isEqualTo: specialtyId)
+        .limit(1)
+        .get();
 
     if (specialtySnapshot.docs.isNotEmpty) {
       _specialtyCollection.doc(toSnakeCase(specialtySnapshot.docs.last.id)).update({columnDeletedAt: null});
@@ -195,8 +217,10 @@ class SpecialtyCfsCollection extends WorkScheduleFirestoreCollection {
   }
 
   Future<void> deleteSpecialty(int specialtyId) async {
-    final QuerySnapshot specialtySnapshot =
-        await _specialtyCollection.where(SpecialtyFieldFirebase.id.key, isEqualTo: specialtyId).limit(1).get();
+    final QuerySnapshot specialtySnapshot = await _specialtyCollection
+        .where(SpecialtyFieldFirebase.id.key, isEqualTo: specialtyId)
+        .limit(1)
+        .get();
 
     if (specialtySnapshot.docs.isNotEmpty) {
       _specialtyCollection.doc(toSnakeCase(specialtySnapshot.docs.last.id)).delete();

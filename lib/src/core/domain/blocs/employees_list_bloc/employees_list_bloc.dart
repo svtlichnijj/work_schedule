@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+
 import 'package:work_schedule/src/core/domain/entities/employee.dart';
 import 'package:work_schedule/src/core/domain/repositories/employee_repository.dart';
 
@@ -11,8 +12,8 @@ class EmployeesListBloc extends Bloc<EmployeesListEvent, EmployeesListState> {
   final EmployeeRepository _employeeRepository;
 
   EmployeesListBloc(EmployeeRepository employeeRepository)
-      : _employeeRepository = employeeRepository,
-        super(const EmployeesListState.initial()) {
+    : _employeeRepository = employeeRepository,
+      super(const EmployeesListState.initial()) {
     on<_Started>(_onStarted);
     on<_Refreshed>(_onRefreshed);
     on<_ToggleIncludeDeleted>(_onToggleIncludeDeleted);
@@ -32,8 +33,13 @@ class EmployeesListBloc extends Bloc<EmployeesListEvent, EmployeesListState> {
     try {
       await _getEmployees(emit, includeDeleted: state.includeDeleted, nameLike: currentNameLike);
     } catch (e) {
-      emit(EmployeesListState.failure(
-          message: e.toString(), includeDeleted: state.includeDeleted, nameLike: currentNameLike));
+      emit(
+        EmployeesListState.failure(
+          message: e.toString(),
+          includeDeleted: state.includeDeleted,
+          nameLike: currentNameLike,
+        ),
+      );
     }
   }
 
@@ -47,8 +53,13 @@ class EmployeesListBloc extends Bloc<EmployeesListEvent, EmployeesListState> {
       await _employeeRepository.softDeleteEmployee(event.employeeId);
       await _getEmployees(emit, includeDeleted: state.includeDeleted, nameLike: state.nameLike);
     } catch (e) {
-      emit(EmployeesListState.failure(
-          message: e.toString(), includeDeleted: state.includeDeleted, nameLike: state.nameLike));
+      emit(
+        EmployeesListState.failure(
+          message: e.toString(),
+          includeDeleted: state.includeDeleted,
+          nameLike: state.nameLike,
+        ),
+      );
     }
   }
 
@@ -57,8 +68,13 @@ class EmployeesListBloc extends Bloc<EmployeesListEvent, EmployeesListState> {
       await _employeeRepository.softRestoreEmployee(event.employeeId);
       await _getEmployees(emit, includeDeleted: state.includeDeleted);
     } catch (e) {
-      emit(EmployeesListState.failure(
-          message: e.toString(), includeDeleted: state.includeDeleted, nameLike: state.nameLike));
+      emit(
+        EmployeesListState.failure(
+          message: e.toString(),
+          includeDeleted: state.includeDeleted,
+          nameLike: state.nameLike,
+        ),
+      );
     }
   }
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:work_schedule/src/core/constants/enums/crud_menu_items.dart';
+
 import 'package:work_schedule/src/core/domain/blocs/service_action_cubit/service_action_cubit.dart';
 import 'package:work_schedule/src/core/domain/blocs/services_list_bloc/services_list_bloc.dart';
 import 'package:work_schedule/src/core/domain/entities/service.dart';
@@ -12,6 +12,7 @@ import 'package:work_schedule/src/core/presentation/widgets/common/deleted_at_li
 import 'package:work_schedule/src/core/presentation/widgets/common/filter_header.dart';
 import 'package:work_schedule/src/core/presentation/widgets/common/loading_data.dart';
 import 'package:work_schedule/src/core/presentation/widgets/common/show_snack_bar.dart';
+import 'package:work_schedule/src/core/presentation/widgets/enums/crud_menu_items.dart';
 
 class ServicesListWidget extends StatelessWidget {
   const ServicesListWidget({super.key});
@@ -55,17 +56,24 @@ class ServicesListWidget extends StatelessWidget {
 
         return Card(
           child: ListTile(
-            title: Row(children: [
-              Expanded(child: Text(service.name)),
-              if (service.isDeleted) DeletedAtListLabel(deletedAt: service.deletedAt)
-            ]),
+            title: Row(
+              children: [
+                Expanded(child: Text(service.name)),
+                if (service.isDeleted) DeletedAtListLabel(deletedAt: service.deletedAt),
+              ],
+            ),
             trailing: PopupMenuButton<CrudMenuItems>(
               icon: const Icon(Icons.more_vert),
               itemBuilder: (BuildContext context) {
                 return <PopupMenuEntry<CrudMenuItems>>[
                   const PopupMenuItem(
                     value: CrudMenuItems.edit,
-                    child: Row(children: [Icon(Icons.edit, color: Colors.green), Text('Edit')]),
+                    child: Row(
+                      children: [
+                        Icon(Icons.edit, color: Colors.green),
+                        Text('Edit'),
+                      ],
+                    ),
                   ),
                   PopupMenuItem(
                     value: service.isDeleted ? CrudMenuItems.restore : CrudMenuItems.delete,
@@ -83,9 +91,14 @@ class ServicesListWidget extends StatelessWidget {
 
   Future<void> actionPopUpItemSelected(BuildContext context, CrudMenuItems crudMenuItem, Service service) async {
     if (crudMenuItem == CrudMenuItems.edit) {
-      final bool? serviceEdited = await Navigator.of(context).push(MaterialPageRoute(
+      final bool? serviceEdited = await Navigator.of(context).push(
+        MaterialPageRoute(
           builder: (_) => RepositoryProvider.value(
-              value: context.read<ServiceRepository>(), child: ServiceAddPage(service: service))));
+            value: context.read<ServiceRepository>(),
+            child: ServiceAddPage(service: service),
+          ),
+        ),
+      );
 
       if (serviceEdited == true && context.mounted) {
         context.read<ServicesListBloc>().add(const ServicesListStarted(nameLike: null));

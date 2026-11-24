@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:work_schedule/src/core/domain/entities/employee.dart';
 import 'package:work_schedule/src/core/domain/repositories/employee_repository.dart';
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:work_schedule/src/core/data/factory/data_source_factory.dart';
 import 'package:work_schedule/src/core/domain/blocs/specialties_list_cubit/specialties_list_cubit.dart';
 import 'package:work_schedule/src/core/domain/blocs/specialty_cubit/specialty_cubit.dart';
@@ -32,12 +33,8 @@ class _SpecialtiesListTabState extends State<SpecialtiesListTab> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<SpecialtiesListCubit>(
-          create: (context) => SpecialtiesListCubit(_specialtyRepository),
-        ),
-        BlocProvider<SpecialtyCubit>(
-          create: (context) => SpecialtyCubit(_specialtyRepository),
-        ),
+        BlocProvider<SpecialtiesListCubit>(create: (context) => SpecialtiesListCubit(_specialtyRepository)),
+        BlocProvider<SpecialtyCubit>(create: (context) => SpecialtyCubit(_specialtyRepository)),
       ],
       child: Scaffold(
         body: const SpecialtiesListWidget(),

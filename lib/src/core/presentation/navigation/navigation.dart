@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+
 import 'package:work_schedule/src/core/presentation/navigation/bottom_navigation.dart';
 import 'package:work_schedule/src/core/presentation/navigation/tab_item.dart';
 import 'package:work_schedule/src/core/presentation/navigation/tab_navigator.dart';
@@ -92,11 +93,9 @@ class _NavigationState extends State<Navigation> with TickerProviderStateMixin<N
           bottomNavigationBar: ClipRect(
             child: SizeTransition(
               sizeFactor: _hide,
-              axisAlignment: -1.0,
-              child: ButtonNavigation(
-                currentTab: _currentTab,
-                onSelectTab: _selectTab,
-              ),
+              axis: Axis.vertical,
+              alignment: Alignment.topCenter,
+              child: ButtonNavigation(currentTab: _currentTab, onSelectTab: _selectTab),
             ),
           ),
         ),

@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import 'package:work_schedule/src/core/data/factory/data_layer.dart';
 
 class DataLayerScope extends InheritedWidget {

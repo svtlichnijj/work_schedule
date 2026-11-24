@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:work_schedule/src/core/domain/blocs/specialties_list_cubit/specialties_list_cubit.dart';
 import 'package:work_schedule/src/core/domain/blocs/specialty_cubit/specialty_cubit.dart';
 import 'package:work_schedule/src/core/domain/entities/specialty.dart';
@@ -90,10 +91,14 @@ class _SpecialtiesListWidgetState extends State<SpecialtiesListWidget> {
               child: Card(
                 child: ListTile(
                   leading: Text(specialty.id.toString()),
-                  title: Row(children: [
-                    Expanded(child: Text(specialty.name, style: const TextStyle(fontWeight: FontWeight.bold))),
-                    if (specialty.isDeleted) DeletedAtListLabel(deletedAt: specialty.deletedAt)
-                  ]),
+                  title: Row(
+                    children: [
+                      Expanded(
+                        child: Text(specialty.name, style: const TextStyle(fontWeight: FontWeight.bold)),
+                      ),
+                      if (specialty.isDeleted) DeletedAtListLabel(deletedAt: specialty.deletedAt),
+                    ],
+                  ),
                   trailing: const Icon(Icons.drive_file_rename_outline),
                   onTap: () {
                     showDialog(

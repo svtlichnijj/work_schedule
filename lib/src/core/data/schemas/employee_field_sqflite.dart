@@ -1,6 +1,6 @@
 import 'package:work_schedule/src/core/data/schemas/employee_field.dart';
 
-enum EmployeeFieldSqlite {
+enum EmployeeFieldSqflite {
   id(EmployeeField.id, 'id'),
   name(EmployeeField.name, 'name'),
   deletedAt(EmployeeField.deletedAt, 'deleted_at'),
@@ -10,7 +10,7 @@ enum EmployeeFieldSqlite {
   final String key;
   static const alias = 'employee';
 
-  const EmployeeFieldSqlite(this.base, this.key);
+  const EmployeeFieldSqflite(this.base, this.key);
 
   String get withAlias => '$alias.$key';
 }

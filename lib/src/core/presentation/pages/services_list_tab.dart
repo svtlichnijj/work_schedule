@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:work_schedule/src/core/data/factory/data_source_factory.dart';
 import 'package:work_schedule/src/core/domain/blocs/service_action_cubit/service_action_cubit.dart';
 import 'package:work_schedule/src/core/domain/blocs/services_list_bloc/services_list_bloc.dart';
@@ -35,12 +36,8 @@ class _ServicesListTabState extends State<ServicesListTab> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<ServicesListBloc>(
-          create: (_) => ServicesListBloc(_serviceRepository),
-        ),
-        BlocProvider<ServiceActionCubit>(
-          create: (_) => ServiceActionCubit(_serviceRepository),
-        ),
+        BlocProvider<ServicesListBloc>(create: (_) => ServicesListBloc(_serviceRepository)),
+        BlocProvider<ServiceActionCubit>(create: (_) => ServiceActionCubit(_serviceRepository)),
       ],
       child: MultiBlocListener(
         listeners: [
@@ -74,14 +71,9 @@ class _ServicesListTabState extends State<ServicesListTab> {
             return Scaffold(
               body: BlocProvider.value(
                 value: context.read<ServicesListBloc>(),
-                child: RepositoryProvider.value(
-                  value: _serviceRepository,
-                  child: const ServicesListWidget(),
-                ),
+                child: RepositoryProvider.value(value: _serviceRepository, child: const ServicesListWidget()),
               ),
-              floatingActionButton: ExpandableFab(
-                children: getExpandableFab(context, state),
-              ),
+              floatingActionButton: ExpandableFab(children: getExpandableFab(context, state)),
             );
           },
         ),
@@ -91,10 +83,7 @@ class _ServicesListTabState extends State<ServicesListTab> {
 
   List<ExpandableActionButton> getExpandableFab(BuildContext context, ServicesListState state) {
     List<ExpandableActionButton> expandableActionButton = [
-      ExpandableActionButton(
-        icon: const Icon(Icons.search),
-        onPressed: () => _showServiceSearchSheet(context),
-      ),
+      ExpandableActionButton(icon: const Icon(Icons.search), onPressed: () => _showServiceSearchSheet(context)),
     ];
 
     if (state is ServicesListFilterState &&
@@ -113,10 +102,8 @@ class _ServicesListTabState extends State<ServicesListTab> {
         onPressed: () async {
           final bool? serviceAdded = await Navigator.of(context).push(
             MaterialPageRoute(
-              builder: (_) => RepositoryProvider.value(
-                value: _serviceRepository,
-                child: const ServiceAddPage(service: null),
-              ),
+              builder: (_) =>
+                  RepositoryProvider.value(value: _serviceRepository, child: const ServiceAddPage(service: null)),
             ),
           );
 
@@ -154,9 +141,7 @@ class _ServicesListTabState extends State<ServicesListTab> {
               bool isServicesListFilterState = servicesListState is ServicesListFilterState;
 
               return Padding(
-                padding: EdgeInsets.only(
-                  bottom: MediaQuery.of(context).viewInsets.bottom,
-                ),
+                padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
                 child: Container(
                   color: Colors.transparent,
                   child: Container(
@@ -180,14 +165,13 @@ class _ServicesListTabState extends State<ServicesListTab> {
                                   autofocus: true,
                                   decoration: InputDecoration(
                                     hintText: 'Search for service...',
-                                    errorText: (isServicesListFilterState &&
+                                    errorText:
+                                        (isServicesListFilterState &&
                                             servicesListState.status == ServicesListFilterStatus.failed)
                                         ? servicesListState.errorText
                                         : null,
                                     labelText: 'Search *',
-                                    labelStyle: const TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                    ),
+                                    labelStyle: const TextStyle(fontWeight: FontWeight.w500),
                                     contentPadding: const EdgeInsets.all(16),
                                     suffix: isServicesListFilterState && servicesListState.isCheckingServiceName
                                         ? ConstrainedBox(
@@ -197,9 +181,9 @@ class _ServicesListTabState extends State<ServicesListTab> {
                                         : null,
                                   ),
                                   onChanged: (value) {
-                                    context
-                                        .read<ServicesListBloc>()
-                                        .add(ServicesListFilterNameChanged(serviceName: value));
+                                    context.read<ServicesListBloc>().add(
+                                      ServicesListFilterNameChanged(serviceName: value),
+                                    );
                                   },
                                   autocorrect: false,
                                   keyboardType: TextInputType.text,
@@ -212,18 +196,22 @@ class _ServicesListTabState extends State<ServicesListTab> {
                                       ? Theme.of(context).colorScheme.primary
                                       : Theme.of(context).disabledColor,
                                   radius: 18,
-                                  child: isServicesListFilterState &&
+                                  child:
+                                      isServicesListFilterState &&
                                           servicesListState.status == ServicesListFilterStatus.submitting
                                       ? const CircularProgressIndicator()
                                       : IconButton(
                                           icon: const Icon(Icons.search, size: 22, color: Colors.white),
                                           onPressed: isServicesListFilterState && servicesListState.canSubmit
-                                              ? () => context.read<ServicesListBloc>().add(ServicesListFilterSubmitted(
-                                                  serviceName: _serviceSearchNameFormController.text))
+                                              ? () => context.read<ServicesListBloc>().add(
+                                                  ServicesListFilterSubmitted(
+                                                    serviceName: _serviceSearchNameFormController.text,
+                                                  ),
+                                                )
                                               : null,
                                         ),
                                 ),
-                              )
+                              ),
                             ],
                           ),
                         ],

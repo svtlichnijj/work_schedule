@@ -1,6 +1,6 @@
 import 'package:work_schedule/src/core/data/schemas/specialty_field.dart';
 
-enum SpecialtyFieldSqlite {
+enum SpecialtyFieldSqflite {
   id(SpecialtyField.id, 'id'),
   name(SpecialtyField.name, 'name'),
   deletedAt(SpecialtyField.deletedAt, 'deleted_at');
@@ -9,7 +9,7 @@ enum SpecialtyFieldSqlite {
   final String key;
   static const alias = 'specialty';
 
-  const SpecialtyFieldSqlite(this.base, this.key);
+  const SpecialtyFieldSqflite(this.base, this.key);
 
   String get withAlias => '$alias.$key';
 }

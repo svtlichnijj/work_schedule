@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:work_schedule/src/core/domain/entities/specialty.dart';
 import 'package:work_schedule/src/core/domain/repositories/specialty_repository.dart';
 
@@ -21,11 +22,14 @@ class SpecialtiesListCubit extends Cubit<SpecialtiesListState> {
 
     _streamSubscription = _specialtyRepository
         .getStreamOfSpecialties(name: nameLike, withDeleted: state.includeDeleted)
-        .listen((listOfSpecialtiesEvent) {
-      emit(SpecialtiesListLoaded(listOfSpecialtiesEvent, includeDeleted: state.includeDeleted));
-    }, onError: (error) {
-      emit(SpecialtiesListError('Can\'t listen to specialties', includeDeleted: state.includeDeleted));
-    });
+        .listen(
+          (listOfSpecialtiesEvent) {
+            emit(SpecialtiesListLoaded(listOfSpecialtiesEvent, includeDeleted: state.includeDeleted));
+          },
+          onError: (error) {
+            emit(SpecialtiesListError('Can\'t listen to specialties', includeDeleted: state.includeDeleted));
+          },
+        );
   }
 
   Future<void> getSpecialtiesList(String? nameLike, bool? includeDeleted) async {
