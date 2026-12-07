@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:meta/meta.dart';
 import 'package:sqflite/sqflite.dart';
 
 import 'package:work_schedule/src/core/data/providers/sqflite/abstract_sqflite_provider.dart';
@@ -15,7 +16,7 @@ class ClientSqfliteDataSource implements ClientDataSource {
   final AbstractSqfliteProvider _sqlite;
   bool? _jsonSupported;
 
-  ClientSqfliteDataSource(this._sqlite);
+  ClientSqfliteDataSource(this._sqlite, {@visibleForTesting bool? jsonSupported}) : _jsonSupported = jsonSupported;
 
   Future<Database> get _db => _sqlite.database;
 
