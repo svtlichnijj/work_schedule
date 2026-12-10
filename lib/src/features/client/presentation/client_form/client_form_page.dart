@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import 'package:work_schedule/src/app/app_routes.dart';
 import 'package:work_schedule/src/features/client/application/client_providers.dart';
 import 'package:work_schedule/src/features/client/presentation/client_form/widgets/client_form_widget.dart';
 
@@ -10,7 +12,7 @@ class ClientFormPage extends ConsumerWidget {
   final int? clientId;
 
   static Future<void> open(BuildContext context, {int? clientId}) =>
-      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => ClientFormPage(clientId: clientId)));
+    context.push<void>(clientId == null ? AppRoutes.clientNew : AppRoutes.clientEdit(clientId));
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

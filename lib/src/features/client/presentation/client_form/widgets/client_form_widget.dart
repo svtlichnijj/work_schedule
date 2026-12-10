@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:work_schedule/src/app/app_routes.dart';
 import 'package:work_schedule/src/features/client/domain/entities/client.dart';
 import 'package:work_schedule/src/features/client/domain/entities/client_contact.dart';
 import 'package:work_schedule/src/features/client/domain/validation/client_validator.dart';
@@ -45,7 +46,10 @@ class _ClientFormState extends ConsumerState<ClientFormWidget> {
     _isActive = c?.isActive ?? true;
     _phoneNumber = TextEditingController(text: c?.phoneNumber ?? '');
     _notes = TextEditingController(text: c?.notes ?? '');
-    _contacts = [for (final x in c?.contacts ?? const <ClientContact>[]) _ContactDraft(type: x.type, value: x.value)];
+    _contacts = [
+      for (final x in c?.contacts ?? const <ClientContact>[])
+        _ContactDraft(type: x.type, value: x.value),
+    ];
   }
 
   @override
@@ -60,8 +64,18 @@ class _ClientFormState extends ConsumerState<ClientFormWidget> {
           TextButton(
             onPressed: saving ? null : _save,
             child: saving
-                ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Row(children: [Icon(Icons.save), SizedBox(width: 8), Text('Save')]),
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Row(
+                    children: [
+                      Icon(Icons.save),
+                      SizedBox(width: 8),
+                      Text('Save'),
+                    ],
+                  ),
           ),
         ],
       ),
@@ -80,7 +94,9 @@ class _ClientFormState extends ConsumerState<ClientFormWidget> {
             TextFormField(
               controller: _surname,
               enabled: !saving,
-              decoration: const InputDecoration(labelText: 'Surname (optional)'),
+              decoration: const InputDecoration(
+                labelText: 'Surname (optional)',
+              ),
               validator: ClientValidator.surname,
             ),
             const SizedBox(height: 16),
@@ -89,7 +105,9 @@ class _ClientFormState extends ConsumerState<ClientFormWidget> {
               enabled: !saving,
               keyboardType: TextInputType.phone,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              decoration: const InputDecoration(labelText: 'Phone (digits only, optional)'),
+              decoration: const InputDecoration(
+                labelText: 'Phone (digits only, optional)',
+              ),
               validator: ClientValidator.phoneNumber,
             ),
             const SizedBox(height: 16),
@@ -116,9 +134,12 @@ class _ClientFormState extends ConsumerState<ClientFormWidget> {
                   DropdownButton<ClientContactType>(
                     value: d.type,
                     items: [
-                      for (final t in ClientContactType.values) DropdownMenuItem(value: t, child: Text(_label(t))),
+                      for (final t in ClientContactType.values)
+                        DropdownMenuItem(value: t, child: Text(_label(t))),
                     ],
-                    onChanged: saving ? null : (t) => setState(() => d.type = t ?? d.type),
+                    onChanged: saving
+                        ? null
+                        : (t) => setState(() => d.type = t ?? d.type),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -128,13 +149,18 @@ class _ClientFormState extends ConsumerState<ClientFormWidget> {
                       validator: (v) => ClientValidator.contactValue(d.type, v),
                     ),
                   ),
-                  IconButton(icon: const Icon(Icons.close), onPressed: saving ? null : () => _removeContact(d)),
+                  IconButton(
+                    icon: const Icon(Icons.close),
+                    onPressed: saving ? null : () => _removeContact(d),
+                  ),
                 ],
               ),
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton.icon(
-                onPressed: saving ? null : () => setState(() => _contacts.add(_ContactDraft())),
+                onPressed: saving
+                    ? null
+                    : () => setState(() => _contacts.add(_ContactDraft())),
                 icon: const Icon(Icons.add),
                 label: const Text('Add contact'),
               ),
@@ -142,7 +168,10 @@ class _ClientFormState extends ConsumerState<ClientFormWidget> {
             if (submit.hasError) ...[
               const SizedBox(height: 8),
               Text(
-                ClientValidator.describe(submit.error!, fallback: ClientValidator.saveFailed),
+                ClientValidator.describe(
+                  submit.error!,
+                  fallback: ClientValidator.saveFailed,
+                ),
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             ],
@@ -162,12 +191,17 @@ class _ClientFormState extends ConsumerState<ClientFormWidget> {
       notes: _nullIfEmpty(_notes.text),
       isActive: _isActive,
       contacts: _contacts.isNotEmpty
-          ? [for (final d in _contacts) ClientContact(type: d.type, value: d.controller.text.trim())]
+          ? [
+              for (final d in _contacts)
+                ClientContact(type: d.type, value: d.controller.text.trim()),
+            ]
           : null,
     );
 
-    final ok = await ref.read(clientFormControllerProvider.notifier).submit(client);
-    if (ok && mounted) Navigator.pop(context);
+    final ok = await ref
+        .read(clientFormControllerProvider.notifier)
+        .submit(client);
+    if (ok && mounted) context.popOrGo(AppRoutes.assets);
   }
 
   String? _nullIfEmpty(String s) => s.trim().isEmpty ? null : s.trim();
