@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:work_schedule/src/app/app_data_modules.dart';
+import 'package:work_schedule/src/app/app_router.dart';
 import 'package:work_schedule/src/bridge/riverpod/riverpod_scope.dart';
 import 'package:work_schedule/src/core/data/factory/data_layer.dart';
-import 'package:work_schedule/src/core/presentation/navigation/navigation.dart';
 import 'package:work_schedule/src/core/presentation/navigation/data_layer_scope.dart';
 import 'package:work_schedule/src/core/presentation/pages/splash_loading_page.dart';
 
@@ -54,16 +55,16 @@ class _AppBootstrapperState extends State<AppBootstrapper> {
   }
 }
 
-class MainApp extends StatelessWidget {
+class MainApp extends ConsumerWidget {
   const MainApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MaterialApp.router(
+      routerConfig: ref.watch(appRouterProvider),
       // debugShowCheckedModeBanner: false,
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       supportedLocales: [const Locale('uk', 'UA'), const Locale('en', 'US'), const Locale('en', 'GB')],
-      home: Navigation(),
       theme: ThemeData(
         useMaterial3: true,
         primarySwatch: Colors.brown,

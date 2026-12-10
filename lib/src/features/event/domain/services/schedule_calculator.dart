@@ -61,6 +61,7 @@ class ScheduleCalculator {
     final busy = _busy(day, list).fold<Duration>(Duration.zero, (s, i) => s + i.end.difference(i.start));
     final total = _at(day, window.closes).difference(_at(day, window.opens));
     final ratio = total.inMinutes == 0 ? 0.0 : (busy.inMinutes / total.inMinutes).clamp(0.0, 1.0).toDouble();
+
     return DayLoad(count: list.where((a) => a.blocksSlot).length, busyRatio: ratio);
   }
 
@@ -79,14 +80,26 @@ class ScheduleCalculator {
       if (end.difference(start) >= minFree) result.add(TimeSlot.free(start, end));
     }
 
-    for (final a in items) {
-      if (a.blocksSlot) {
-        if (cursor.isBefore(to) && a.start.isAfter(cursor)) addFree(cursor, a.start.isBefore(to) ? a.start : to);
-        if (a.end.isAfter(cursor)) cursor = a.end;
+    final blockSlotItems = items.where((a) => a.blocksSlot);
+
+    for (final a in blockSlotItems) {
+      if (cursor.isBefore(to) && a.start.isAfter(cursor)) {
+        addFree(cursor, a.start.isBefore(to) ? a.start : to);
       }
+
       result.add(TimeSlot.appointment(a));
+
+      if (a.end.isAfter(cursor)) {
+        cursor = a.end;
+      }
     }
-    if (cursor.isBefore(to)) addFree(cursor, to);
+
+    if (cursor.isBefore(to)) {
+      addFree(cursor, to);
+    }
+
+    result.addAll(items.where((a) => !a.blocksSlot).map(TimeSlot.appointment));
+
     return result;
   }
 }

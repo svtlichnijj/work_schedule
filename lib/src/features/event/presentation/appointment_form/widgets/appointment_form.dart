@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import 'package:work_schedule/src/app/app_routes.dart';
 import 'package:work_schedule/src/features/event/application/appointment_lookup_providers.dart';
 import 'package:work_schedule/src/features/event/domain/entities/appointment.dart';
 import 'package:work_schedule/src/features/event/domain/entities/appointment_status.dart';
@@ -17,7 +18,14 @@ class AppointmentForm extends ConsumerStatefulWidget {
   final int? clientId;
   final int? roomId;
 
-  const AppointmentForm({super.key, this.initial, this.start, this.employeeId, this.clientId, this.roomId});
+  const AppointmentForm({
+    super.key,
+    this.initial,
+    this.start,
+    this.employeeId,
+    this.clientId,
+    this.roomId,
+  });
 
   @override
   ConsumerState<AppointmentForm> createState() => _AppointmentFormState();
@@ -64,7 +72,11 @@ class _AppointmentFormState extends ConsumerState<AppointmentForm> {
           TextButton(
             onPressed: saving || !lookups.hasValue ? null : _save,
             child: saving
-                ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
                 : const Text('Save'),
           ),
         ],
@@ -99,14 +111,18 @@ class _AppointmentFormState extends ConsumerState<AppointmentForm> {
       deletedAt: base?.deletedAt,
     );
 
-    final ok = await ref.read(appointmentFormControllerProvider.notifier).submit(appointment);
+    final ok = await ref
+        .read(appointmentFormControllerProvider.notifier)
+        .submit(appointment);
 
-    if (ok && mounted) {
-      Navigator.pop(context);
-    }
+    if (ok && mounted) context.popOrGo(AppRoutes.calendar);
   }
 
-  Widget _buildForm(AppointmentLookups l, bool saving, AsyncValue<void> submit) {
+  Widget _buildForm(
+    AppointmentLookups l,
+    bool saving,
+    AsyncValue<void> submit,
+  ) {
     final service = l.services[_serviceId];
     final end = service == null ? null : _start.add(service.duration);
 
@@ -131,11 +147,29 @@ class _AppointmentFormState extends ConsumerState<AppointmentForm> {
             (v) => setState(() => _serviceId = v),
           ),
           const SizedBox(height: 16),
-          _picker('Client', l.clientOptions(keep: _clientId), _clientId, saving, (v) => setState(() => _clientId = v)),
+          _picker(
+            'Client',
+            l.clientOptions(keep: _clientId),
+            _clientId,
+            saving,
+            (v) => setState(() => _clientId = v),
+          ),
           const SizedBox(height: 16),
-          _picker('Room', l.roomOptions(keep: _roomId), _roomId, saving, (v) => setState(() => _roomId = v)),
+          _picker(
+            'Room',
+            l.roomOptions(keep: _roomId),
+            _roomId,
+            saving,
+            (v) => setState(() => _roomId = v),
+          ),
           const SizedBox(height: 16),
-          _ScheduleRow(start: _start, end: end, enabled: !saving, onPickDate: _pickDate, onPickTime: _pickTime),
+          _ScheduleRow(
+            start: _start,
+            end: end,
+            enabled: !saving,
+            onPickDate: _pickDate,
+            onPickTime: _pickTime,
+          ),
           TextFormField(
             controller: _notes,
             enabled: !saving,
@@ -145,7 +179,10 @@ class _AppointmentFormState extends ConsumerState<AppointmentForm> {
           ),
           if (submit.hasError)
             Text(
-              AppointmentValidator.describe(submit.error!, fallback: AppointmentValidator.saveFailed),
+              AppointmentValidator.describe(
+                submit.error!,
+                fallback: AppointmentValidator.saveFailed,
+              ),
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
         ],
@@ -153,7 +190,13 @@ class _AppointmentFormState extends ConsumerState<AppointmentForm> {
     );
   }
 
-  Widget _picker(String label, Map<int, String> options, int? value, bool saving, ValueChanged<int?> onChanged) {
+  Widget _picker(
+    String label,
+    Map<int, String> options,
+    int? value,
+    bool saving,
+    ValueChanged<int?> onChanged,
+  ) {
     return IdPickerField(
       label: label,
       options: options,
@@ -172,7 +215,17 @@ class _AppointmentFormState extends ConsumerState<AppointmentForm> {
       lastDate: DateTime(2100),
       locale: const Locale('uk', 'UA'),
     );
-    if (d != null) setState(() => _start = DateTime(d.year, d.month, d.day, _start.hour, _start.minute));
+    if (d != null) {
+      setState(
+        () => _start = DateTime(
+          d.year,
+          d.month,
+          d.day,
+          _start.hour,
+          _start.minute,
+        ),
+      );
+    }
   }
 
   Future<void> _pickTime() async {
@@ -180,10 +233,23 @@ class _AppointmentFormState extends ConsumerState<AppointmentForm> {
       context: context,
       initialTime: TimeOfDay.fromDateTime(_start),
       builder: (BuildContext context, Widget? child) {
-        return MediaQuery(data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true), child: child!);
+        return MediaQuery(
+          data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+          child: child!,
+        );
       },
     );
-    if (t != null) setState(() => _start = DateTime(_start.year, _start.month, _start.day, t.hour, t.minute));
+    if (t != null) {
+      setState(
+        () => _start = DateTime(
+          _start.year,
+          _start.month,
+          _start.day,
+          t.hour,
+          t.minute,
+        ),
+      );
+    }
   }
 
   @override
@@ -233,7 +299,11 @@ class _ScheduleRow extends StatelessWidget {
             ),
           ],
         ),
-        Text(end == null ? 'Select a service to see the end time' : 'Ends at ${DateFormat.Hm().format(end!)}'),
+        Text(
+          end == null
+              ? 'Select a service to see the end time'
+              : 'Ends at ${DateFormat.Hm().format(end!)}',
+        ),
       ],
     );
   }
